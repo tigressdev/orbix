@@ -42,6 +42,9 @@ MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "
                                       "October", "November", "December"], 1)}
 # Words that appear in Google's airport names -> IATA. Longest match wins. Extend it when `parse` prints a '?Name' code.
 EXTRA_AIRPORTS = {
+    "Hangzhou": "HGH", "Queen Alia": "AMM", "Noi Bai": "HAN", "Haikou": "HAK", "Tan Son Nhat": "SGN", "Baiyun": "CAN", "Changshui": "KMG",
+    "Barcelona": "BCN", "Lisbon": "LIS", "Fiumicino": "FCO", "Malpensa": "MXP", "Helsinki": "HEL", "Tashkent": "TAS", "Almaty": "ALA",
+    "Tbilisi": "TBS", "Zhengzhou": "CGO", "Xiaoshan": "HGH", "Nanjing": "NKG", "Kunming": "KMG",
     "Madrid-Barajas": "MAD", "Adolfo": "MAD", "Ferenc Liszt": "BUD", "Beijing Capital": "PEK", "Daxing": "PKX", "Sheremetyevo": "SVO",
     "Vnukovo": "VKO", "Domodedovo": "DME", "Pudong": "PVG", "Hongqiao": "SHA", "Bao'an": "SZX", "Changi": "SIN", "Tianhe": "WUH",
     "Tianfu": "TFU", "Shuangliu": "CTU", "Xianyang": "XIY", "Dali": "DLU", "Istanbul Airport": "IST", "Sabiha": "SAW", "Havel": "PRG",

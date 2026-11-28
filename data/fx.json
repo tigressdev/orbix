@@ -96,5 +96,19 @@
   "per_usd": 82.1516,
   "rate_date": "2026-11-14",
   "source": "Central Bank of Russia"
+ },
+ {
+  "day": "2026-11-28",
+  "currency": "BRL",
+  "per_usd": 5.4984,
+  "rate_date": "2026-11-27",
+  "source": "Frankfurter (ECB reference rates)"
+ },
+ {
+  "day": "2026-11-28",
+  "currency": "RUB",
+  "per_usd": 82.2732,
+  "rate_date": "2026-11-28",
+  "source": "Central Bank of Russia"
  }
 ]
