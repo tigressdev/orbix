@@ -1,0 +1,46 @@
+name: CA720 watch (SerpApi)
+# CA720 BUD-PEK 2027-02-14 in USD via the SerpApi google_flights API (a paid, documented API; no scraping of Trip.com or airchina.hu).
+# MANUAL ONLY until you: (1) add the SERPAPI_KEY repository secret, (2) pick a plan, (3) uncomment the schedule.
+# Budget: each date = 1 billed search (cache hits within 1h are free). 7 runs/day x 1 date = ~210/month (fits Free: 250/month).
+# Adding the 3 control dates on every run = ~840/month (needs Starter, 1,000/month). Cron is UTC and GitHub may delay runs.
+# BRT 03,07,09,12,15,19,23 = UTC 06,10,12,15,18,22,02.
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "space-separated dates (default 2027-02-14)"
+        required: false
+        default: "2027-02-14"
+  # schedule:
+  #   - cron: '0 2,6,10,12,15,18,22 * * *'
+permissions:
+  contents: write
+concurrency: ca720-watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Attach history (data branch)
+        run: |
+          git fetch origin data || true
+          if git rev-parse --verify origin/data >/dev/null 2>&1; then git worktree add data_store origin/data; else git worktree add --orphan -b data data_store; fi
+          echo "ORBIX_OBS_LOG=$PWD/data_store/price_observations.jsonl" >> "$GITHUB_ENV"
+          echo "ORBIX_CA720_ALERT_LOG=$PWD/data_store/CA720_alerts.md" >> "$GITHUB_ENV"
+      - name: Snapshot + alerts
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          CA720_MAX_SEARCHES: "4"
+        run: |
+          python trip.py ca720 --dates ${{ github.event.inputs.dates || '2027-02-14' }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Persist history
+        if: always()
+        run: |
+          cd data_store
+          git config user.name "flight-watch-bot"; git config user.email "flight-watch-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "ca720: $(date -u +%FT%H:%MZ)"
+          git rev-parse --verify HEAD >/dev/null 2>&1 && git push origin HEAD:data || echo "nothing to persist"

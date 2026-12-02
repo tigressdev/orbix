@@ -1,0 +1,40 @@
+#!currency=USD
+# Cotacoes OBSERVADAS no Google Flights (mercado BR, USD, 1 adulto, so ida) em 2026-11-30, quinta rodada: China -> Moscou (trecho P0 com leitura mais antiga, 28/11).
+# Lidas com tools/gflights_extract.js depois de "N results returned" aparecer em cada pagina (contagem registrada abaixo de cada bloco). Mala despachada nao consta.
+@PKX MOSCOW 2027-03-12
+PKX>SVO 09:00 18:50 +0 375 1 14h50 China Southern ~ URC:4h05 ~ bag:carry=yes
+PKX>SVO 13:00 16:40 +0 451 0 8h40 China Southern ~ bag:carry=yes
+PEK>SVO 14:35 18:05 +0 456 0 8h30 Hainan ~ bag:carry=yes
+PKX>SVO 11:55 15:30 +0 474 0 8h35 China Eastern ~ bag:carry=yes
+PEK>DME 17:35 15:50 +1 483 1 27h15 Royal Jordanian ~ AMM:11h20 ~ bag:carry=yes
+PKX>SVO 19:45 07:45 +1 520 1 17h Etihad ~ AUH:1h55 ~ bag:carry=yes
+PKX>SVO 01:25 14:45 +0 579 1 18h20 Qatar Airways ~ DOH:2h20 ~ bag:carry=yes
+PEK>VKO 00:40 14:00 +0 581 1 18h20 Emirates, flydubai ~ DXB:2h30 ~ bag:carry=yes
+PEK>DME 00:40 14:35 +0 585 1 18h55 Emirates ~ DXB:3h05 ~ bag:carry=yes
+# 11 results returned; 9 flights extracted
+@PKX MOSCOW 2027-03-10
+PKX>SVO 13:00 16:40 +0 451 0 8h40 China Southern ~ bag:carry=yes
+PEK>SVO 14:35 18:05 +0 456 0 8h30 Hainan ~ bag:carry=yes
+PKX>SVO 11:55 15:30 +0 474 0 8h35 China Eastern ~ bag:carry=yes
+PEK>SVO 11:30 15:05 +0 480 0 8h35 Air China ~ bag:carry=yes
+PEK>SVO 14:15 17:40 +0 480 0 8h25 Air China ~ bag:carry=yes
+PKX>SVO 15:00 18:50 +1 412 1 32h50 China Southern ~ URC:22h10 ~ bag:carry=yes
+PEK>SVO 20:20 20:35 +1 414 1 29h15 Air China ~ URC:18h15 ~ bag:carry=yes
+PKX>SVO 19:45 19:30 +1 421 1 28h45 Etihad ~ AUH:13h30 ~ bag:carry=yes
+PEK>VKO 06:50 06:50 +1 581 1 29h Emirates, flydubai ~ DXB:12h55 ~ bag:carry=yes
+PKX>SVO 01:25 14:45 +0 585 1 18h20 Qatar Airways ~ DOH:2h20 ~ bag:carry=yes
+PEK>DME 00:40 14:35 +0 585 1 18h55 Emirates ~ DXB:3h05 ~ bag:carry=yes
+PEK>DME 06:50 20:00 +0 585 1 18h10 Emirates ~ DXB:2h20 ~ bag:carry=yes
+# 12 results returned; 12 flights extracted
+@PVG MOSCOW 2027-03-12
+PVG>SVO 08:10 16:40 +0 367 1 13h30 China Southern ~ PKX:2h25 ~ bag:carry=yes
+PVG>SVO 09:30 17:40 +0 388 1 13h10 Air China ~ PEK:2h35 ~ bag:carry=yes
+PVG>SVO 09:25 14:35 +0 635 0 10h10 China Eastern ~ bag:carry=yes
+SHA>SVO 08:40 18:50 +0 337 1 15h10 China Southern ~ URC:3h20 ~ bag:carry=yes
+PVG>SVO 18:20 08:00 +1 364 1 18h40 Qatar Airways ~ DOH:1h55 ~ bag:carry=yes
+SHA>SVO 08:30 18:05 +0 485 1 14h35 Hainan ~ PEK:3h50 ~ bag:carry=yes
+PVG>VKO 06:15 06:50 +1 581 1 29h35 Emirates, flydubai ~ DXB:12h30 ~ bag:carry=yes
+PVG>SVO 10:45 20:00 +0 583 1 14h15 Sichuan Airlines ~ TFU:2h40 ~ bag:carry=yes
+PVG>DME 06:15 20:00 +0 585 1 18h45 Emirates ~ DXB:1h55 ~ bag:carry=yes
+PVG>SVO 11:50 17:05 +0 705 0 10h15 China Eastern ~ bag:carry=yes
+# 11 results returned; 10 flights kept (omitted: PVG>SVO 16:40 Air China 2 stops via Xining+URC 19h15, USD 381, airport code not mapped)

@@ -1,0 +1,27 @@
+{
+  "_doc": "Joint procurement register (Quali-T). cost_brl = best known BRL figure: confirmed for purchased items, estimate otherwise (null = unknown, never zero). Partner-funded items are NOT part of the personal budget. No messages are sent and nothing is purchased from here.",
+  "travellers": ["Helen", "Dmitriy"],
+  "items": [
+    {"id": "CA898-CA897", "segment": "GRU-MAD 2027-02-11 / MAD-GRU 2027-03-25", "travellers": ["Helen"], "booking_owner": "Helen", "funding": "self",
+     "responsibility_status": "AGREED", "booking_status": "PURCHASED", "cost_brl": "3311.19", "evidence": "Trip.com order 2026-10-10 (tarifa 3017.65 + taxas 211.57 - 30.00 + IOF 111.97)", "outstanding_action": null},
+    {"id": "FR6713", "segment": "MAD-BUD 2027-02-12 06:00", "travellers": ["Helen"], "booking_owner": "Helen", "funding": "self",
+     "responsibility_status": "AGREED", "booking_status": "PURCHASED", "cost": "136.48 EUR", "cost_brl": "825.86",
+     "evidence": "Trip.com checkout 2026-12-02 19:35 BRT; BRL = historical Revolut basis (gross)", "outstanding_action": "reconcile Revolut settlement/IOF; verify ticket issuance and seat 26F"},
+    {"id": "HOTEL-BUD", "segment": "Budapest 2027-02-12..14 (2n)", "travellers": ["Helen"], "booking_owner": "Helen", "funding": "self",
+     "responsibility_status": "AGREED", "booking_status": "OPEN", "cost_brl": "1095.21", "estimate_basis": "Novotel flex EUR 181 via Revolut basis (02/12)", "deadline": null,
+     "outstanding_action": "choose hotel; check member/post-flight rate"},
+    {"id": "CA720", "segment": "BUD-PEK 2027-02-14 19:35", "travellers": ["Helen"], "booking_owner": "Helen", "funding": "self",
+     "responsibility_status": "AGREED", "booking_status": "OPEN", "cost_brl": null, "estimate_basis": "USD 688-723 (agencies) / HUF 226,400 official; buy trigger <= USD 550",
+     "outstanding_action": "monitor (orbix-ca720-daily); verify airchina.hu checkout total"},
+    {"id": "PVG-MOW", "segment": "PVG-SVO 2027-03-16", "travellers": ["Helen", "Dmitriy"], "booking_owner": "Dmitriy", "funding": "partner:Dmitriy",
+     "responsibility_status": "AGREED", "booking_status": "OPEN", "cost_brl": null, "dependency": "Shanghai stay ends 2027-03-16; China visa-free exit",
+     "deadline": null, "outstanding_action": "Dmitriy to choose and buy (nonstop MU 09:25/11:50 seen at USD 634 on GF 02/12); share options with him yourself", "_note": "responsibility as stated by the user; purchase not done"},
+    {"id": "MOW-MAD", "segment": "SVO-CMN-MAD by 2027-03-24 (Royal Air Maroc preferred)", "travellers": ["Helen"], "booking_owner": "Helen", "funding": "self",
+     "responsibility_status": "AGREED", "booking_status": "OPEN", "cost_brl": null, "estimate_basis": "GF 02/12: AT 22/03 USD 449 (01:35, 12h25) / USD 552 (08:20, 11h45)",
+     "outstanding_action": "confirm single ticket, checked bag, Morocco transit rule (official source)"},
+    {"id": "HOTEL-SHA", "segment": "Shanghai 2027-03-08..16 (8n, 2 adults)", "travellers": ["Helen", "Dmitriy"], "booking_owner": null, "funding": "unconfirmed",
+     "responsibility_status": "UNCONFIRMED", "booking_status": "OPEN", "cost_brl": null, "outstanding_action": "agree who pays (not imported: no record)"},
+    {"id": "MOSCOW-STAY", "segment": "Moscow 2027-03-16..~22 (hosted)", "travellers": ["Helen"], "booking_owner": null, "funding": "hosted",
+     "responsibility_status": "AGREED", "booking_status": "OPEN", "cost_brl": "0", "estimate_basis": "config lodging_usd.hosted (cost zero rule)", "outstanding_action": null}
+  ]
+}

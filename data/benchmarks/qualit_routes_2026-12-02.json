@@ -1,0 +1,493 @@
+{
+ "_doc": "Quali-T benchmark itineraries from real reads (evidence: evidence_Q1_qualit_benchmark_raw.txt and earlier evidence). checked_kg None = not shown by source; ticketing None = not shown.",
+ "itineraries": [
+  {
+   "id": "BUDPEK-CA720-trip",
+   "route": "BUD-PEK 14/02",
+   "source": "Trip.com",
+   "price": 723,
+   "currency": "USD",
+   "dep": "2027-02-14T19:35+01:00",
+   "arr": "2027-02-15T11:40+08:00",
+   "total_duration_min": 545,
+   "layovers": [],
+   "ticketing": null,
+   "checked_kg": 23,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "BUDPEK-CA720-gf",
+   "route": "BUD-PEK 14/02",
+   "source": "Google Flights",
+   "price": 688,
+   "currency": "USD",
+   "dep": "2027-02-14T19:35+01:00",
+   "arr": "2027-02-15T11:40+08:00",
+   "total_duration_min": 545,
+   "layovers": [],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "BUDPEK-LHCA-MUC-trip",
+   "route": "BUD-PEK 14/02",
+   "source": "Trip.com",
+   "price": 548,
+   "currency": "USD",
+   "dep": "2027-02-14T07:50+01:00",
+   "arr": "2027-02-15T05:00+08:00",
+   "total_duration_min": 850,
+   "layovers": [
+    {
+     "airport": "MUC",
+     "minutes": 205
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "BUDPEK-LHCA-FRA-trip",
+   "route": "BUD-PEK 14/02",
+   "source": "Trip.com",
+   "price": 554,
+   "currency": "USD",
+   "dep": "2027-02-14T10:00+01:00",
+   "arr": "2027-02-15T05:45+08:00",
+   "total_duration_min": 765,
+   "layovers": [
+    {
+     "airport": "FRA",
+     "minutes": 90
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "BUDPEK-W6OM-trip",
+   "route": "BUD-PEK 14/02",
+   "source": "Trip.com",
+   "price": 446,
+   "currency": "USD",
+   "dep": "2027-02-14T05:00+01:00",
+   "arr": "2027-02-15T10:30+08:00",
+   "total_duration_min": 1350,
+   "layovers": [
+    {
+     "airport": "IST",
+     "minutes": null
+    },
+    {
+     "airport": "ULN",
+     "minutes": null
+    }
+   ],
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": true,
+   "note": "2 stops self-transfer"
+  },
+  {
+   "id": "BUDPEK-TK-trip",
+   "route": "BUD-PEK 14/02",
+   "source": "Trip.com",
+   "price": 645,
+   "currency": "USD",
+   "dep": "2027-02-14T09:10+01:00",
+   "arr": "2027-02-15T05:10+08:00",
+   "total_duration_min": 780,
+   "layovers": [
+    {
+     "airport": "IST",
+     "minutes": 110
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": true,
+   "note": "USD read 2026-12-01 19:37"
+  },
+  {
+   "id": "BUDPEK-EK-trip",
+   "route": "BUD-PEK 14/02",
+   "source": "Trip.com",
+   "price": 660,
+   "currency": "USD",
+   "dep": "2027-02-14T15:10+01:00",
+   "arr": "2027-02-15T14:45+08:00",
+   "total_duration_min": 995,
+   "layovers": [
+    {
+     "airport": "DXB",
+     "minutes": 235
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": true,
+   "note": "USD read 2026-12-01 19:37"
+  },
+  {
+   "id": "PVGSVO-MU-0925",
+   "route": "PVG-SVO 16/03",
+   "source": "Google Flights",
+   "price": 634,
+   "currency": "USD",
+   "dep": "2027-03-16T09:25+08:00",
+   "arr": "2027-03-16T14:35+03:00",
+   "total_duration_min": 610,
+   "layovers": [],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "PVGSVO-MU-1150",
+   "route": "PVG-SVO 16/03",
+   "source": "Google Flights",
+   "price": 634,
+   "currency": "USD",
+   "dep": "2027-03-16T11:50+08:00",
+   "arr": "2027-03-16T17:05+03:00",
+   "total_duration_min": 615,
+   "layovers": [],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "PVGSVO-CZ-WUH",
+   "route": "PVG-SVO 16/03",
+   "source": "Google Flights",
+   "price": 355,
+   "currency": "USD",
+   "dep": "2027-03-16T10:45+08:00",
+   "arr": "2027-03-16T21:15+03:00",
+   "total_duration_min": 930,
+   "layovers": [
+    {
+     "airport": "WUH",
+     "minutes": 250
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "PVGSVO-CZ-PKX",
+   "route": "PVG-SVO 16/03",
+   "source": "Google Flights",
+   "price": 367,
+   "currency": "USD",
+   "dep": "2027-03-16T08:10+08:00",
+   "arr": "2027-03-16T17:00+03:00",
+   "total_duration_min": 830,
+   "layovers": [
+    {
+     "airport": "PKX",
+     "minutes": 145
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "PVGSVO-CA-PEK",
+   "route": "PVG-SVO 16/03",
+   "source": "Google Flights",
+   "price": 464,
+   "currency": "USD",
+   "dep": "2027-03-16T09:30+08:00",
+   "arr": "2027-03-16T17:55+03:00",
+   "total_duration_min": 805,
+   "layovers": [
+    {
+     "airport": "PEK",
+     "minutes": 155
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "PVGSVO-CZ-CAN-2025",
+   "route": "PVG-SVO 16/03",
+   "source": "Google Flights",
+   "price": 367,
+   "currency": "USD",
+   "dep": "2027-03-16T20:25+08:00",
+   "arr": "2027-03-17T13:00+03:00",
+   "total_duration_min": 1295,
+   "layovers": [
+    {
+     "airport": "CAN",
+     "minutes": 510
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "PVGSVO-CA-PEK-34h",
+   "route": "PVG-SVO 16/03",
+   "source": "Google Flights",
+   "price": 387,
+   "currency": "USD",
+   "dep": "2027-03-16T09:30+08:00",
+   "arr": "2027-03-17T15:05+03:00",
+   "total_duration_min": 2075,
+   "layovers": [
+    {
+     "airport": "PEK",
+     "minutes": 1430
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "PVGSVO-CZ-2stops",
+   "route": "PVG-SVO 16/03",
+   "source": "Google Flights",
+   "price": 474,
+   "currency": "USD",
+   "dep": "2027-03-16T12:25+08:00",
+   "arr": "2027-03-17T13:00+03:00",
+   "total_duration_min": 1775,
+   "layovers": [
+    {
+     "airport": "CSX",
+     "minutes": 195
+    },
+    {
+     "airport": "CAN",
+     "minutes": null
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "SVOMAD-AT-0135",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 449,
+   "currency": "USD",
+   "dep": "2027-03-22T01:35+03:00",
+   "arr": "2027-03-22T12:00+01:00",
+   "total_duration_min": 745,
+   "layovers": [
+    {
+     "airport": "CMN",
+     "minutes": 265
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "SVOMAD-AT-0820",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 552,
+   "currency": "USD",
+   "dep": "2027-03-22T08:20+03:00",
+   "arr": "2027-03-22T18:05+01:00",
+   "total_duration_min": 705,
+   "layovers": [
+    {
+     "airport": "CMN",
+     "minutes": 225
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "SVOMAD-AT-0135-long",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 449,
+   "currency": "USD",
+   "dep": "2027-03-22T01:35+03:00",
+   "arr": "2027-03-22T18:05+01:00",
+   "total_duration_min": 1110,
+   "layovers": [
+    {
+     "airport": "CMN",
+     "minutes": 630
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "SVOMAD-JU-BEG",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 490,
+   "currency": "USD",
+   "dep": "2027-03-22T04:00+03:00",
+   "arr": "2027-03-22T16:55+01:00",
+   "total_duration_min": 895,
+   "layovers": [
+    {
+     "airport": "BEG",
+     "minutes": 490
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "SVOMAD-QR-DOH",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 506,
+   "currency": "USD",
+   "dep": "2027-03-22T16:15+03:00",
+   "arr": "2027-03-23T06:35+01:00",
+   "total_duration_min": 980,
+   "layovers": [
+    {
+     "airport": "DOH",
+     "minutes": 150
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "SVOMAD-QR-23h",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 442,
+   "currency": "USD",
+   "dep": "2027-03-22T16:15+03:00",
+   "arr": "2027-03-23T13:50+01:00",
+   "total_duration_min": 1415,
+   "layovers": [
+    {
+     "airport": "DOH",
+     "minutes": 585
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "SVOMAD-EY-AUH",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 677,
+   "currency": "USD",
+   "dep": "2027-03-22T12:35+03:00",
+   "arr": "2027-03-23T07:25+01:00",
+   "total_duration_min": 1250,
+   "layovers": [
+    {
+     "airport": "AUH",
+     "minutes": 430
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "SVOMAD-JU-40h",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 514,
+   "currency": "USD",
+   "dep": "2027-03-22T20:55+03:00",
+   "arr": "2027-03-24T11:20+01:00",
+   "total_duration_min": 2425,
+   "layovers": [
+    {
+     "airport": "BEG",
+     "minutes": 2020
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": "regression: 40h cheap"
+  },
+  {
+   "id": "SVOMAD-AT-29h",
+   "route": "SVO-MAD 22/03",
+   "source": "Google Flights",
+   "price": 552,
+   "currency": "USD",
+   "dep": "2027-03-22T08:20+03:00",
+   "arr": "2027-03-23T12:00+01:00",
+   "total_duration_min": 1780,
+   "layovers": [
+    {
+     "airport": "CMN",
+     "minutes": 1300
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": ""
+  },
+  {
+   "id": "PEKDME-RJ-AMM-hist",
+   "route": "PEK-DME 12/03 (hist)",
+   "source": "Google Flights (2026-11-30)",
+   "price": 483,
+   "currency": "USD",
+   "dep": "2027-03-12T17:35+08:00",
+   "arr": "2027-03-13T15:50+03:00",
+   "total_duration_min": 1635,
+   "layovers": [
+    {
+     "airport": "AMM",
+     "minutes": 680
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": true,
+   "note": "regression: Jordan transit"
+  }
+ ]
+}

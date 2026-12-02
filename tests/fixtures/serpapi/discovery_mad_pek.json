@@ -1,0 +1,9 @@
+{"_fixture": "SYNTHETIC, shaped after https://serpapi.com/google-flights-results; prices invented for tests only, never imported",
+ "search_parameters": {"engine": "google_flights", "currency": "USD", "gl": "br", "type": "2"},
+ "best_flights": [
+  {"flights": [{"departure_airport": {"id": "MAD", "time": "2027-02-16 09:00"}, "arrival_airport": {"id": "AUH", "time": "2027-02-16 18:00"}, "airline": "Etihad", "flight_number": "EY 74", "travel_class": "Economy"},
+               {"departure_airport": {"id": "AUH", "time": "2027-02-16 21:00"}, "arrival_airport": {"id": "PEK", "time": "2027-02-17 09:00"}, "airline": "Etihad", "flight_number": "EY 888", "travel_class": "Economy"}],
+   "total_duration": 960, "price": 999, "extensions": ["Checked baggage for a fee"], "booking_token": "TOKEN_SYNTH_A", "departure_token": null}],
+ "other_flights": [
+  {"flights": [{"departure_airport": {"id": "MAD", "time": "2027-02-16 10:00"}, "arrival_airport": {"id": "PEK", "time": "2027-02-17 08:00"}, "airline": "Synthetic Air", "flight_number": "XX 1"}],
+   "total_duration": 780, "price": 1111}]}

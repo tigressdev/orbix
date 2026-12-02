@@ -1,0 +1,7 @@
+{"_fixture": "SYNTHETIC, shaped after https://serpapi.com/google-flights-booking-options",
+ "search_parameters": {"engine": "google_flights", "currency": "USD", "booking_token": "TOKEN_SYNTH_A"},
+ "booking_options": [
+  {"separate_tickets": false, "together": {"book_with": "Etihad", "airline": true, "price": 1001, "option_title": "Economy Value", "extensions": ["Free change"], "baggage_prices": ["1 free carry-on", "1st checked bag up to 23 kg free"], "booking_request": {"url": "https://example.invalid/book", "post_data": "x"}}},
+  {"separate_tickets": false, "together": {"book_with": "Synthetic OTA", "airline": false, "price": 950, "option_title": "Economy Basic", "baggage_prices": ["1 free carry-on", "1st checked bag: 60"], "local_prices": [{"currency": "BRL", "price": 5300}]}},
+  {"separate_tickets": false, "together": {"book_with": "Synthetic OTA", "airline": false, "price": 950, "option_title": "Economy Basic", "baggage_prices": ["1 free carry-on", "1st checked bag: 60"]}},
+  {"separate_tickets": false, "together": {"book_with": "Another OTA", "airline": false, "price": 940}}]}

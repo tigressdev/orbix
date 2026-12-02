@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { ChartNoAxesCombined, Compass, Globe2, GitBranch, Landmark, Lightbulb, Route, SlidersHorizontal, Moon, Sun, LogOut } from 'lucide-react';
+import { ChartNoAxesCombined, Compass, Globe2, GitBranch, Landmark, Lightbulb, Plane, Radar, Route, SlidersHorizontal, Moon, Sun, LogOut } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { useStudio } from '@/stores/studio';
@@ -22,6 +22,8 @@ const DESKTOP_NAV = [
   { to: '/', label: 'Journey', icon: Route, end: true }, { to: '/explore', label: 'Explore', icon: Compass }, { to: '/atlas', label: 'Atlas', icon: Globe2 },
   { to: '/more/sacred', label: 'Sacred Atlas', icon: Landmark },
   { to: '/more/scenarios', label: 'Scenarios', icon: GitBranch }, { to: '/pulse', label: 'Price Pulse', icon: ChartNoAxesCombined },
+  { to: '/more/concierge', label: 'Flight Concierge', icon: Plane },
+  { to: '/more/intel', label: 'Opportunities', icon: Radar },
   { to: '/more/insights', label: 'Insights', icon: Lightbulb }, { to: '/more/preferences', label: 'Preferences', icon: SlidersHorizontal },
 ];
 

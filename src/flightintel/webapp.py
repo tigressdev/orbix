@@ -19,6 +19,8 @@ from .itineraries import load_legs, manual_legs, merge_legs
 WEB = ROOT / "public"
 PROVIDERS_REAL = ("serpapi", "browser", "manual")
 MAX_STATE_BYTES = 1_500_000
+INTEL_ROUTES = {"/api/intel/opportunities": "opportunities", "/api/intel/pareto": "pareto", "/api/intel/payments": "payments",
+                "/api/intel/concierge": "concierge"}
 CENTRAL = "USD"      # the engine, the API and the stored budget all speak US dollars; the UI converts for display
 
 
@@ -376,6 +378,9 @@ def dispatch(app, method, path, headers, body=b"", allowed_hosts=None, static=Tr
                 return _json(200, app.quote_requests())
             if path == "/api/trends":
                 return _json(200, app.trends())
+            if path in INTEL_ROUTES:                     # Travel Intelligence (read-only; Decimal as string, null = UNKNOWN)
+                from .intel import api as intel_api
+                return _json(200, getattr(intel_api, INTEL_ROUTES[path])())
             if static and (path == "/" or path.startswith("/assets/")):
                 rel = "index.html" if path == "/" else path.lstrip("/")
                 p = (WEB / rel).resolve()

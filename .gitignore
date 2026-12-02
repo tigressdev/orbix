@@ -26,3 +26,6 @@ frontend/e2e/shots/
 
 # quote requests made in the app (local only; read by tools/fare_collector.py)
 data/queue/
+
+# personal financial ledger (Revolut balances, cost basis): never commit
+data/finance/
