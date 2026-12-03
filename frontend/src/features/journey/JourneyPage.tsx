@@ -5,12 +5,12 @@ import { Check, ChevronDown, Gift, Plane, Plus, Trash2, Undo2, Users } from 'luc
 import { Button, Card, Chip, Skeleton } from '@/components/ui/primitives';
 import { Sheet } from '@/components/ui/Sheet';
 import { ExplorePanel } from '@/features/explore/ExplorePanel';
-import { useBudget, useChapters, useEvaluation, useMetaOrThrow, useMoney } from '@/hooks/useStudioData';
+import { PlanTimeline } from './PlanTimeline';
+import { useBudget, useChapters, useMetaOrThrow, useMoney } from '@/hooks/useStudioData';
 import { useStudio } from '@/stores/studio';
 import { daysBetween, day, dur, plural, range, stops, time } from '@/lib/format';
 import { hotelFullRate, hotelRate, hotelSplit } from '@/lib/lodging';
 import { AirlineBadge } from '@/components/shared/AirlineLogo';
-import { ScenarioSwitcher } from '@/features/compare/ScenarioSwitcher';
 import type { TreeNode } from '@/types';
 
 const AtlasMap = lazy(() => import('@/features/atlas/AtlasMap'));
@@ -20,7 +20,6 @@ export default function JourneyPage() {
   const m = useMoney();
   const { sc, nodes } = useChapters();
   const budget = useBudget();
-  const ev = useEvaluation();
   const viewOnly = useStudio((s) => s.viewOnly);
   const undo = useStudio((s) => s.undo);
   const undoRemove = useStudio((s) => s.undoRemove);
@@ -28,28 +27,29 @@ export default function JourneyPage() {
   const confirmed = meta.bookings;
   const legNodes = nodes.filter((n) => n.leg);
   const last = legNodes[legNodes.length - 1];
-  const nextCity = budget.summary?.missing_required[0];
-  const bday = (ev.of(sc.id, sc.focusId) as { metrics?: { birthday?: { status: string; city: string | null } } } | undefined)?.metrics?.birthday;
-  const nm = (c: string) => meta.cities[c]?.name ?? c;
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <section aria-labelledby="hero-title">
         <p className="eyebrow">Your journey · 2027</p>
         <h1 id="hero-title" className="display mt-1 text-[44px] font-semibold leading-[1.02] tracking-tight sm:text-6xl">Across continents.</h1>
-        <p className="mt-2 text-[15px] text-ink-2">Madrid → China → Russia → Madrid</p>
+        <p className="mt-2 text-[15px] text-ink-2">Madrid → Budapest → Beijing → Nanjing → Southern China → Shanghai → Moscow → Madrid · 11 Feb – 25 Mar</p>
       </section>
 
       <Suspense fallback={<Skeleton className="h-52 w-full" />}><div className="h-52 overflow-hidden rounded-2xl border border-line"><AtlasMap compact /></div></Suspense>
 
       <section className="grid grid-cols-2 gap-3" aria-label="Journey at a glance">
-        <Card><p className="eyebrow">Confirmed</p><p className="display mt-1 text-lg font-semibold leading-tight">{confirmed[0] ? `${day(confirmed[0].dep_local)} · ${confirmed[0].origin} → ${confirmed[0].destination}` : '—'}</p><p className="num text-xs text-ink-2">{confirmed[0] ? `${confirmed[0].flight} · arrives ${time(confirmed[0].arr_local)}` : ''}</p>{confirmed[1] && <p className="num mt-1 text-xs text-ink-2">Return {day(confirmed[1].dep_local)} {time(confirmed[1].dep_local)}</p>}</Card>
-        <Card><p className="eyebrow">Left to plan</p><p className="num display mt-1 text-lg font-semibold">{budget.summary ? m(budget.remaining) : '…'}</p><p className="text-xs text-ink-2">{plural(legNodes.length, 'segment', 'segments')} · {nextCity ? `next: ${nm(nextCity)}` : budget.summary?.complete ? 'branch complete' : 'keep exploring'}</p></Card>
-        <Card className="col-span-2 flex items-center gap-3"><Gift size={20} className="shrink-0 text-gold" aria-hidden /><div className="min-w-0"><p className="eyebrow">14 March</p><p className="text-[15px] font-medium">{bday && bday.city ? `You would be in ${nm(bday.city)}` : 'Protected: no flights that day'}</p></div></Card>
+        <Card><p className="eyebrow">Purchased</p><p className="display mt-1 text-lg font-semibold leading-tight">CA898 · FR6713 · CA897</p><p className="num text-xs text-ink-2">{confirmed[0] ? `${day(confirmed[0].dep_local)} ${confirmed[0].origin} → ${confirmed[0].destination} ${time(confirmed[0].arr_local)}` : ''} · MAD → BUD 12 Feb 06:00{confirmed[1] ? ` · return ${day(confirmed[1].dep_local)}` : ''}</p></Card>
+        <Card><p className="eyebrow">Next acquisition</p><p className="display mt-1 text-lg font-semibold leading-tight">CA720 · 14 Feb</p><p className="text-xs text-ink-2">Budapest → Beijing nonstop · buy at USD 550 or less</p></Card>
+        <Card className="col-span-2 flex items-center gap-3"><Gift size={20} className="shrink-0 text-gold" aria-hidden /><div className="min-w-0"><p className="eyebrow">14 March</p><p className="text-[15px] font-medium">Birthday in Shanghai · no flights that day</p></div></Card>
       </section>
 
+      <PlanTimeline />
+
+      <details className="group rounded-2xl border border-line bg-surface p-3">
+        <summary className="cursor-pointer list-none text-sm font-semibold">Exploration workspace <span className="font-normal text-ink-2">· flexible-date search and free-form branches ({plural(legNodes.length, 'segment', 'segments')}, {budget.summary ? m(budget.remaining) : '…'} left on this branch)</span></summary>
+        <div className="mt-3 flex flex-col gap-5">
       <RouteDateSearch />
-      <ScenarioSwitcher />
       {sc.research && <Card className="text-sm"><p className="font-semibold text-risk">Research scenario — incomplete</p><p>{sc.research.note}</p>{sc.research.arrivalDate && <p>Hypothetical China arrival: {sc.research.arrivalDate}</p>}</Card>}
 
       <section aria-label="Itinerary timeline">
@@ -65,6 +65,8 @@ export default function JourneyPage() {
         <Button variant="primary" size="lg" className="w-full" disabled={viewOnly} onClick={() => setExplore({ parent: last?.id ?? sc.rootId })}><Plus size={18} aria-hidden />Explore next</Button>
         {undo && !viewOnly && <Button className="mt-2 w-full" onClick={undoRemove}><Undo2 size={16} aria-hidden />Undo remove</Button>}
       </section>
+        </div>
+      </details>
 
       <Sheet open={!!explore} onOpenChange={(o) => !o && setExplore(null)} title="Where next?" description="The journey stays visible behind. Pick a destination, then a flight.">
         {explore && <ExplorePanel parentNodeId={explore.parent} onAdded={() => setExplore(null)} />}

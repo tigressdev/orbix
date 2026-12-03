@@ -19,6 +19,9 @@ from .itineraries import load_legs, manual_legs, merge_legs
 WEB = ROOT / "public"
 PROVIDERS_REAL = ("serpapi", "browser", "manual")
 MAX_STATE_BYTES = 1_500_000
+INTEL_ROUTES = {"/api/intel/opportunities": "opportunities", "/api/intel/pareto": "pareto", "/api/intel/payments": "payments",
+                "/api/intel/concierge": "concierge", "/api/intel/plan": "plan",
+                "/api/intel/explore": "explore"}
 CENTRAL = "USD"      # the engine, the API and the stored budget all speak US dollars; the UI converts for display
 
 
@@ -376,6 +379,9 @@ def dispatch(app, method, path, headers, body=b"", allowed_hosts=None, static=Tr
                 return _json(200, app.quote_requests())
             if path == "/api/trends":
                 return _json(200, app.trends())
+            if path in INTEL_ROUTES:                     # Travel Intelligence (read-only; Decimal as string, null = UNKNOWN)
+                from .intel import api as intel_api
+                return _json(200, getattr(intel_api, INTEL_ROUTES[path])())
             if static and (path == "/" or path.startswith("/assets/")):
                 rel = "index.html" if path == "/" else path.lstrip("/")
                 p = (WEB / rel).resolve()
@@ -391,6 +397,13 @@ def dispatch(app, method, path, headers, body=b"", allowed_hosts=None, static=Tr
                       ("POST", "/api/discover"): app.discover, ("POST", "/api/quote-requests"): app.quote_requests}
             if (method, path) == ("PUT", "/api/state"):
                 return _json(200, app.put_state(user, data))
+            if (method, path) == ("POST", "/api/intel/investigate"):     # concierge research request (local queue only)
+                if hosted():
+                    raise PermissionError("the investigation queue is local-only (not available on the hosted app)")
+                from .intel import investigation_queue as IQ
+                tid = IQ.enqueue("RESEARCH_REQUEST", str(data["product"])[:200], str(data.get("detail", ""))[:500],
+                                 [str(x)[:200] for x in data.get("steps", [])][:8])
+                return _json(200, {"task_id": tid, "duplicate": tid is None})
             fn = routes.get((method, path))
             return _json(200, fn(data)) if fn else _json(404, {"error": "not found"})
         return _json(405, {"error": "method not allowed"})

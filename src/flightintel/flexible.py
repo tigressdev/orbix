@@ -1,6 +1,6 @@
 """Flexible Route Intelligence: quote coverage per date, chronologically compatible multi-leg combinations for a
 corridor (e.g. Moscow -> Tel Aviv -> Madrid), and the search jobs needed to fill the gaps. Shared by Journey,
-Explore, Sacred Atlas and Price Pulse through /api/flex/*. Standard library only.
+Explore and Price Pulse through /api/flex/*. Standard library only.
 
 Rules that never bend here:
   - only OBSERVED offers are combined; a missing fare is reported as missing, never as zero;

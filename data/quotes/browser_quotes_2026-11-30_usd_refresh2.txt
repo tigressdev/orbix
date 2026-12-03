@@ -1,0 +1,810 @@
+#!currency=USD
+# Cotacoes OBSERVADAS no Google Flights (mercado BR, USD, 1 adulto, so ida) em 2026-11-30. Segunda rodada: lacunas ainda sem cotacao (China domestica, Singapura, ida via hubs europeus, retornos restantes).
+@PKX CHENGDU 2027-02-19
+PKX>TFU 09:00 11:55 +0 128 0 2h55 CUA ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 137 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 147 0 3h CUA ~ bag:carry=yes
+PEK>TFU 12:30 15:30 +0 181 0 3h Air China ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 06:55 10:00 +0 335 0 3h05 Shenzhen ~ bag:carry=yes
+PKX>TFU 12:00 15:00 +0 364 0 3h China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PEK CHENGDU 2027-02-25
+PEK>TFU 20:15 23:00 +0 134 0 2h45 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 145 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PKX>TFU 09:00 11:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 147 0 3h CUA ~ bag:carry=yes
+PEK>TFU 12:30 15:30 +0 149 0 3h Air China ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 06:55 10:00 +0 335 0 3h05 Shenzhen ~ bag:carry=yes
+PKX>TFU 12:00 15:00 +0 364 0 3h China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX CHENGDU 2027-02-26
+PKX>TFU 09:00 11:55 +0 128 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 147 0 3h CUA ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 159 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 12:30 15:30 +0 172 0 3h Air China ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 237 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 237 0 2h45 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 06:55 10:00 +0 335 0 3h05 Shenzhen ~ bag:carry=yes
+PKX>TFU 12:00 15:00 +0 364 0 3h China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PEK CHENGDU 2027-02-27
+PEK>TFU 20:15 23:00 +0 126 0 2h45 Sichuan Airlines ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 128 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 128 0 3h CUA ~ bag:carry=yes
+PKX>TFU 09:00 11:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PEK>TFU 12:30 15:30 +0 149 0 3h Air China ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 159 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 06:55 10:00 +0 335 0 3h05 Shenzhen ~ bag:carry=yes
+PKX>TFU 12:00 15:00 +0 364 0 3h China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX CHENGDU 2027-02-28
+PKX>TFU 09:00 11:55 +0 128 0 2h55 CUA ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 129 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 134 0 2h45 Sichuan Airlines ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 147 0 3h CUA ~ bag:carry=yes
+PEK>TFU 11:40 15:05 +0 149 0 3h25 Air China ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 06:55 10:00 +0 335 0 3h05 Shenzhen ~ bag:carry=yes
+PKX>TFU 12:00 15:00 +0 364 0 3h China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX CHENGDU 2027-03-02
+PKX>TFU 09:00 11:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 147 0 3h CUA ~ bag:carry=yes
+PKX>TFU 19:35 00:05 +1 147 1 4h30 CUA ~ UYN:50m ~ bag:carry=yes
+PKX>TFU 07:15 17:00 +0 183 1 9h45 Air China ~ YCU:6h10 ~ bag:carry=yes
+PEK>TFU 12:55 17:00 +1 183 1 28h05 Air China ~ YCU:24h15 ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 Sichuan Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX CHENGDU 2027-03-03
+PKX>TFU 09:00 11:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 147 0 3h CUA ~ bag:carry=yes
+PKX>TFU 19:35 23:55 +0 147 1 4h20 CUA ~ UYN:50m ~ bag:carry=yes
+PEK>TFU 11:40 17:00 +0 183 1 5h20 Air China ~ YCU:1h15 ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 12:30 15:30 +0 287 0 3h Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX CHENGDU 2027-03-04
+PKX>TFU 09:00 11:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 147 0 3h CUA ~ bag:carry=yes
+PKX>TFU 19:35 00:05 +1 147 1 4h30 CUA ~ UYN:50m ~ bag:carry=yes
+PKX>TFU 07:15 17:00 +0 183 1 9h45 Air China ~ YCU:6h10 ~ bag:carry=yes
+PEK>TFU 12:55 17:00 +1 183 1 28h05 Air China ~ YCU:24h15 ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 Sichuan Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX CHENGDU 2027-03-05
+PKX>TFU 09:00 11:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:00 20:55 +0 147 0 2h55 CUA ~ bag:carry=yes
+PKX>TFU 18:50 21:50 +0 147 0 3h CUA ~ bag:carry=yes
+PKX>TFU 19:35 23:55 +0 147 1 4h20 CUA ~ UYN:50m ~ bag:carry=yes
+PEK>TFU 11:40 17:00 +0 183 1 5h20 Air China ~ YCU:1h15 ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 China Eastern ~ bag:carry=yes
+PEK>TFU 08:30 11:20 +0 189 0 2h50 Sichuan Airlines ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 China Eastern ~ bag:carry=yes
+PEK>TFU 20:15 23:00 +0 189 0 2h45 Sichuan Airlines ~ bag:carry=yes
+PKX>TFU 11:00 14:10 +0 313 0 3h10 China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX WUHAN 2027-02-28
+PKX>WUH 12:55 19:20 +0 137 1 6h25 China Eastern ~ PVG:2h05 ~ bag:carry=yes
+PKX>WUH 08:00 12:55 +0 139 1 4h55 China Eastern ~ SHA:1h15 ~ bag:carry=yes
+PEK>WUH 12:55 16:30 +1 234 1 27h35 Air China ~ LFQ:24h45 ~ bag:carry=yes
+PEK>WUH 10:55 13:10 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 09:25 11:45 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 12:40 15:05 +0 237 0 2h25 Air China ~ bag:carry=yes
+PEK>WUH 12:55 16:30 +0 237 1 3h35 Air China ~ LFQ:45m ~ bag:carry=yes
+PEK>WUH 15:00 17:20 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 18:00 20:05 +0 237 0 2h05 Air China ~ bag:carry=yes
+PEK>WUH 19:45 22:00 +0 237 0 2h15 Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PEK WUHAN 2027-03-02
+PEK>WUH 12:55 16:30 +1 234 1 27h35 Air China ~ LFQ:24h45 ~ bag:carry=yes
+PEK>WUH 10:55 13:10 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 12:50 15:05 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 07:55 10:15 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 09:25 11:45 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 15:00 17:20 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 17:45 19:55 +0 237 0 2h10 Air China ~ bag:carry=yes
+PEK>WUH 19:45 22:00 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 20:40 23:05 +0 237 0 2h25 Air China ~ bag:carry=yes
+PKX>WUH 20:55 23:00 +0 237 0 2h05 Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PEK WUHAN 2027-03-03
+PEK>WUH 12:55 16:30 +1 234 1 27h35 Air China ~ LFQ:24h45 ~ bag:carry=yes
+PEK>WUH 09:25 11:45 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 10:55 13:10 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 12:40 15:05 +0 237 0 2h25 Air China ~ bag:carry=yes
+PEK>WUH 08:00 10:15 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 12:55 16:30 +0 237 1 3h35 Air China ~ LFQ:45m ~ bag:carry=yes
+PEK>WUH 15:00 17:20 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 17:45 19:55 +0 237 0 2h10 Air China ~ bag:carry=yes
+PEK>WUH 20:45 23:05 +0 237 0 2h20 Air China ~ bag:carry=yes
+PKX>WUH 21:00 23:00 +0 237 0 2h Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PEK WUHAN 2027-03-04
+PEK>WUH 12:55 16:30 +1 234 1 27h35 Air China ~ LFQ:24h45 ~ bag:carry=yes
+PEK>WUH 10:55 13:10 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 12:50 15:05 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 07:55 10:15 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 09:25 11:45 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 12:55 16:30 +0 237 1 3h35 Air China ~ LFQ:45m ~ bag:carry=yes
+PEK>WUH 15:00 17:20 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 17:45 19:55 +0 237 0 2h10 Air China ~ bag:carry=yes
+PEK>WUH 19:45 22:00 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 20:50 23:05 +0 237 0 2h15 Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PEK WUHAN 2027-03-05
+PEK>WUH 12:55 16:30 +1 234 1 27h35 Air China ~ LFQ:24h45 ~ bag:carry=yes
+PEK>WUH 09:25 11:45 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 10:55 13:10 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 12:50 15:05 +0 237 0 2h15 Air China ~ bag:carry=yes
+PEK>WUH 07:55 10:15 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 12:55 16:30 +0 237 1 3h35 Air China ~ LFQ:45m ~ bag:carry=yes
+PEK>WUH 15:00 17:20 +0 237 0 2h20 Air China ~ bag:carry=yes
+PEK>WUH 18:00 20:05 +0 237 0 2h05 Air China ~ bag:carry=yes
+PEK>WUH 20:50 23:05 +0 237 0 2h15 Air China ~ bag:carry=yes
+PKX>WUH 21:00 23:00 +0 237 0 2h Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX XIAN 2027-02-19
+PKX>XIY 07:00 08:55 +0 111 0 1h55 Air China ~ bag:carry=yes
+PEK>XIY 06:45 09:20 +0 114 0 2h35 Air China ~ bag:carry=yes
+PEK>XIY 07:05 09:25 +0 114 0 2h20 Air China ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 123 0 2h05 China Eastern ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 126 0 2h05 XiamenAir ~ bag:carry=yes
+PEK>XIY 08:25 11:00 +0 161 0 2h35 Air China ~ bag:carry=yes
+PEK>XIY 20:15 22:35 +0 161 0 2h20 Air China ~ bag:carry=yes
+PKX>XIY 10:00 12:15 +0 164 0 2h15 China Eastern ~ bag:carry=yes
+PKX>XIY 10:55 13:15 +0 164 0 2h20 China Eastern ~ bag:carry=yes
+PKX>XIY 12:55 14:55 +0 164 0 2h China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX XIAN 2027-02-27
+PKX>XIY 07:00 08:55 +0 111 0 1h55 Air China ~ bag:carry=yes
+PEK>XIY 06:45 09:20 +0 114 0 2h35 Air China ~ bag:carry=yes
+PEK>XIY 07:05 09:25 +0 114 0 2h20 Air China ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 123 0 2h05 China Eastern ~ bag:carry=yes
+PKX>XIY 21:30 00:05 +1 123 0 2h35 China Eastern ~ bag:carry=yes
+PKX>XIY 22:55 00:55 +1 123 0 2h China Eastern ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 126 0 2h05 XiamenAir ~ bag:carry=yes
+PKX>XIY 21:30 00:05 +1 126 0 2h35 XiamenAir ~ bag:carry=yes
+PKX>XIY 22:55 00:55 +1 126 0 2h XiamenAir ~ bag:carry=yes
+PKX>XIY 19:55 22:15 +0 135 0 2h20 China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX XIAN 2027-02-28
+PKX>XIY 07:00 08:55 +0 111 0 1h55 Air China ~ bag:carry=yes
+PEK>XIY 06:45 09:20 +0 114 0 2h35 Air China ~ bag:carry=yes
+PEK>XIY 07:05 09:25 +0 114 0 2h20 Air China ~ bag:carry=yes
+PKX>XIY 12:55 14:55 +0 123 0 2h China Eastern ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 123 0 2h05 China Eastern ~ bag:carry=yes
+PKX>XIY 21:30 00:05 +1 123 0 2h35 China Eastern ~ bag:carry=yes
+PKX>XIY 22:55 00:55 +1 123 0 2h China Eastern ~ bag:carry=yes
+PKX>XIY 12:55 14:55 +0 126 0 2h XiamenAir ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 126 0 2h05 XiamenAir ~ bag:carry=yes
+PKX>XIY 21:30 00:05 +1 126 0 2h35 XiamenAir ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX XIAN 2027-03-03
+PKX>XIY 07:00 08:55 +0 111 0 1h55 Air China ~ bag:carry=yes
+PEK>XIY 06:45 09:20 +0 114 0 2h35 Air China ~ bag:carry=yes
+PEK>XIY 07:05 09:25 +0 114 0 2h20 Air China ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 123 0 2h05 China Eastern ~ bag:carry=yes
+PKX>XIY 21:30 00:05 +1 123 0 2h35 China Eastern ~ bag:carry=yes
+PKX>XIY 22:55 00:55 +1 123 0 2h China Eastern ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 126 0 2h05 XiamenAir ~ bag:carry=yes
+PKX>XIY 21:30 00:05 +1 126 0 2h35 XiamenAir ~ bag:carry=yes
+PKX>XIY 22:55 00:55 +1 126 0 2h XiamenAir ~ bag:carry=yes
+PKX>XIY 08:45 10:55 +0 135 0 2h10 China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX XIAN 2027-03-04
+PKX>XIY 07:00 08:55 +0 111 0 1h55 Air China ~ bag:carry=yes
+PEK>XIY 06:45 09:20 +0 114 0 2h35 Air China ~ bag:carry=yes
+PEK>XIY 07:05 09:25 +0 114 0 2h20 Air China ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 123 0 2h05 China Eastern ~ bag:carry=yes
+PKX>XIY 22:55 00:55 +1 123 0 2h China Eastern ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 126 0 2h05 XiamenAir ~ bag:carry=yes
+PKX>XIY 22:55 00:55 +1 126 0 2h XiamenAir ~ bag:carry=yes
+PKX>XIY 08:45 10:55 +0 135 0 2h10 China Eastern ~ bag:carry=yes
+PKX>XIY 08:45 10:55 +0 138 0 2h10 XiamenAir ~ bag:carry=yes
+PEK>XIY 08:25 11:00 +0 161 0 2h35 Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PKX XIAN 2027-03-05
+PKX>XIY 07:00 08:55 +0 111 0 1h55 Air China ~ bag:carry=yes
+PEK>XIY 06:45 09:20 +0 114 0 2h35 Air China ~ bag:carry=yes
+PEK>XIY 07:05 09:25 +0 114 0 2h20 Air China ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 123 0 2h05 China Eastern ~ bag:carry=yes
+PKX>XIY 08:00 10:05 +0 126 0 2h05 XiamenAir ~ bag:carry=yes
+PEK>XIY 08:25 11:00 +0 161 0 2h35 Air China ~ bag:carry=yes
+PKX>XIY 08:45 10:55 +0 164 0 2h10 China Eastern ~ bag:carry=yes
+PKX>XIY 10:00 12:15 +0 164 0 2h15 China Eastern ~ bag:carry=yes
+PKX>XIY 10:55 13:15 +0 164 0 2h20 China Eastern ~ bag:carry=yes
+PKX>XIY 12:55 14:55 +0 164 0 2h China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@BEG BEIJING 2027-02-16
+BEG>PEK 13:15 14:45 +1 666 1 18h30 flydubai, Emirates ~ DXB:5h55 ~ bag:carry=yes
+BEG>PEK 22:25 22:30 +1 666 1 17h05 flydubai, Emirates ~ DXB:4h25 ~ bag:carry=yes
+BEG>PEK 11:00 04:00 +1 694 0 10h Hainan ~ bag:carry=yes
+BEG>PKX 06:50 08:45 +1 818 2 18h55 Austrian, Etihad ~ VIE:2h30,AUH:2h ~ bag:carry=yes
+BEG>PEK 13:30 12:25 +1 977 1 15h55 Lufthansa ~ MUC:4h15 ~ bag:carry=yes
+BEG>PEK 20:20 16:15 +1 1308 1 12h55 Turkish Airlines ~ IST:2h ~ bag:carry=yes
+BEG>PEK 11:05 05:20 +1 3130 1 11h15 Austrian, Air China ~ VIE:45m ~ bag:carry=yes
+# 7 flights, 0 skipped
+@BEG BEIJING 2027-02-17
+BEG>PKX 11:00 11:00 +1 418 1 17h China Southern ~ CAN:3h ~ bag:carry=yes
+BEG>PEK 22:25 22:30 +1 666 1 17h05 flydubai, Emirates ~ DXB:4h25 ~ bag:carry=yes
+BEG>PKX 11:55 14:45 +1 684 1 19h50 Qatar Airways ~ DOH:7h10 ~ bag:carry=yes
+BEG>PEK 17:05 16:55 +1 721 1 16h50 Air Serbia, Air France ~ CDG:2h55 ~ bag:carry=yes
+BEG>PEK 12:35 16:55 +1 763 2 21h20 KLM, Air France ~ AMS:1h25,CDG:4h50 ~ bag:carry=yes
+BEG>PEK 12:35 16:55 +1 763 2 21h20 KLM, Air France ~ AMS:2h45,CDG:3h30 ~ bag:carry=yes
+BEG>PEK 12:35 16:55 +1 763 2 21h20 KLM, Air France ~ AMS:4h25,CDG:1h45 ~ bag:carry=yes
+BEG>PEK 20:20 16:15 +1 917 1 12h55 Turkish Airlines ~ IST:2h ~ bag:carry=yes
+# 8 flights, 0 skipped
+@BEG MADRID 2027-03-13
+BEG>MAD 13:25 16:55 +0 105 0 3h30 Air Serbia ~ bag:carry=yes
+BEG>MAD 13:30 23:35 +0 139 1 10h05 Lufthansa, Lufthansa City Airlines ~ MUC:5h55 ~ bag:carry=yes
+BEG>MAD 20:05 09:20 +1 158 1 13h15 SWISS ~ ZRH:8h55 ~ bag:carry=yes
+BEG>MAD 06:40 13:05 +0 254 1 6h25 Air Serbia, Air Europa ~ FCO:2h15 ~ bag:carry=yes
+BEG>MAD 06:45 12:45 +0 255 1 6h Air Serbia, Air Europa ~ MXP:1h45 ~ bag:carry=yes
+BEG>MAD 07:10 13:35 +0 258 1 6h25 Air Serbia, Air Europa ~ MUC:2h ~ bag:carry=yes
+BEG>MAD 06:50 13:30 +0 270 1 6h40 Air Serbia, Air Europa ~ ZRH:2h20 ~ bag:carry=yes
+BEG>MAD 06:05 12:10 +0 334 1 6h05 KLM ~ AMS:1h ~ bag:carry=yes
+# 8 flights, 0 skipped
+@TFU MOSCOW 2027-03-16
+TFU>SVO 11:45 21:15 +0 356 1 14h30 China Southern ~ WUH:3h30 ~ bag:carry=yes
+TFU>SVO 18:30 16:40 +1 367 1 27h10 China Southern ~ PKX:15h50 ~ bag:carry=yes
+TFU>SVO 08:10 18:50 +0 372 1 15h40 China Southern ~ URC:5h40 ~ bag:carry=yes
+TFU>SVO 08:00 15:30 +0 383 1 12h30 China Eastern ~ PKX:1h25 ~ bag:carry=yes
+TFU>SVO 13:05 20:35 +0 385 1 12h30 Air China ~ URC:1h45 ~ bag:carry=yes
+TFU>SVO 08:30 17:55 +0 390 1 14h25 Air China ~ PEK:2h55 ~ bag:carry=yes
+TFU>SVO 09:00 18:05 +0 485 1 14h05 Hainan ~ PEK:2h50 ~ bag:carry=yes
+TFU>SVO 16:40 20:00 +0 554 0 8h20 Sichuan Airlines ~ bag:carry=yes
+TFU>DME 01:15 14:35 +1 2751 2 42h20 Malaysia Airlines, Emirates ~ KUL:3h55,DXB:19h15 ~ bag:carry=yes
+# 9 flights, 0 skipped
+@GVA BEIJING 2027-02-16
+GVA>PKX 21:15 08:45 +2 564 1 28h30 Etihad ~ AUH:14h45 ~ bag:carry=yes
+GVA>PKX 09:35 08:45 +1 722 1 16h10 Etihad ~ AUH:2h15 ~ bag:carry=yes
+GVA>PKX 16:50 11:55 +2 732 1 36h05 Royal Air Maroc ~ CMN:20h35 ~ bag:carry=yes
+GVA>PEK 14:05 14:40 +1 767 1 17h35 EgyptAir ~ CAI:4h20 ~ bag:carry=yes
+GVA>PEK 14:45 14:45 +1 918 1 17h Emirates ~ DXB:3h15 ~ bag:carry=yes
+GVA>PEK 20:40 22:30 +1 918 1 18h50 Emirates ~ DXB:4h55 ~ bag:carry=yes
+GVA>PEK 18:25 16:15 +1 932 1 14h50 Turkish Airlines ~ IST:2h30 ~ bag:carry=yes
+GVA>PEK 09:15 05:45 +1 1029 1 13h30 Lufthansa, Air China ~ FRA:2h45 ~ bag:carry=yes
+GVA>PEK 09:35 05:20 +1 3478 1 12h45 Austrian, Air China ~ VIE:1h50 ~ bag:carry=yes
+# 9 flights, 0 skipped
+@GVA BEIJING 2027-02-17
+GVA>PKX 09:35 08:45 +1 564 1 16h10 Etihad ~ AUH:2h15 ~ bag:carry=yes
+GVA>PKX 21:15 08:45 +2 564 1 28h30 Etihad ~ AUH:14h45 ~ bag:carry=yes
+GVA>PEK 10:55 18:20 +1 675 1 24h25 China Eastern ~ PVG:10h20 ~ bag:carry=yes
+GVA>PEK 10:55 10:25 +1 679 1 16h30 China Eastern ~ PVG:2h15 ~ bag:carry=yes
+GVA>PEK 10:05 10:45 +1 716 2 17h40 SWISS, Cathay Pacific ~ ZRH:55m,HKG:1h05 ~ bag:carry=yes
+GVA>PKX 16:50 11:55 +2 732 1 36h05 Royal Air Maroc ~ CMN:20h35 ~ bag:carry=yes
+GVA>PKX 10:55 10:55 +1 856 1 17h China Eastern, CUA ~ PVG:2h45 ~ bag:carry=yes
+GVA>PEK 18:15 16:55 +1 870 1 15h40 Air France ~ CDG:3h10 ~ bag:carry=yes
+GVA>PEK 11:50 09:55 +1 878 1 15h05 KLM ~ AMS:2h20 ~ bag:carry=yes
+GVA>PEK 14:45 14:45 +1 918 1 17h Emirates ~ DXB:3h15 ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@IST MADRID 2027-03-08
+IST>MAD 11:40 11:25 +1 134 1 25h45 TAROM ~ OTP:19h55 ~ bag:carry=yes
+IST>MAD 09:55 19:15 +0 142 1 11h20 Wizz Air ~ BUD:5h45 ~ bag:carry=no
+IST>MAD 05:25 16:55 +0 148 1 13h30 Air Serbia ~ BEG:8h15 ~ bag:carry=yes
+IST>MAD 11:30 17:25 +0 171 1 7h55 Aegean ~ ATH:2h35 ~ bag:carry=yes
+IST>MAD 16:45 19:00 +0 223 0 4h15 Air Europa ~ bag:carry=yes
+IST>MAD 20:55 23:35 +0 227 0 4h40 Turkish Airlines ~ bag:carry=no
+IST>MAD 14:20 16:55 +0 254 0 4h35 Turkish Airlines ~ bag:carry=no
+SAW>MAD 23:10 13:15 +1 258 1 16h05 Pegasus ~ ADB:10h45 ~ bag:carry=no
+IST>MAD 10:25 12:55 +0 288 0 4h30 Turkish Airlines ~ bag:carry=no
+SAW>MAD 09:15 11:40 +0 291 0 4h25 Pegasus ~ bag:carry=no
+# 10 flights (cheapest 10 of 11 kept), 0 skipped
+@SAW MADRID 2027-03-11
+SAW>MAD 21:15 15:30 +1 128 1 20h15 AJet ~ ESB:14h05 ~ bag:carry=no
+IST>MAD 11:40 12:40 +1 134 1 27h TAROM ~ OTP:21h40 ~ bag:carry=yes
+IST>MAD 05:25 17:30 +0 148 1 14h05 Air Serbia ~ BEG:8h50 ~ bag:carry=yes
+SAW>MAD 09:15 11:40 +0 161 0 4h25 Pegasus ~ bag:carry=no
+IST>MAD 16:45 19:00 +0 171 0 4h15 Air Europa ~ bag:carry=yes
+IST>MAD 13:55 16:25 +0 227 0 4h30 Turkish Airlines ~ bag:carry=no
+IST>MAD 07:55 10:25 +0 227 0 4h30 Turkish Airlines ~ bag:carry=no
+IST>MAD 10:35 13:15 +0 227 0 4h40 Turkish Airlines ~ bag:carry=no
+IST>MAD 19:05 23:55 +0 231 1 6h50 Lufthansa ~ FRA:1h05 ~ bag:carry=yes
+# 9 flights, 0 skipped
+@IST MADRID 2027-03-13
+IST>MAD 23:35 11:25 +1 109 1 13h50 TAROM ~ OTP:8h ~ bag:carry=yes
+SAW>MAD 21:25 15:30 +1 128 1 20h05 AJet ~ ESB:13h55 ~ bag:carry=no
+IST>MAD 05:25 16:55 +0 130 1 13h30 Air Serbia ~ BEG:8h15 ~ bag:carry=yes
+SAW>MAD 09:15 11:40 +0 150 0 4h25 Pegasus ~ bag:carry=no
+IST>MAD 16:45 19:00 +0 204 0 4h15 Air Europa ~ bag:carry=yes
+IST>MAD 10:35 13:15 +0 227 0 4h40 Turkish Airlines ~ bag:carry=no
+IST>MAD 07:55 10:25 +0 227 0 4h30 Turkish Airlines ~ bag:carry=no
+IST>MAD 13:55 16:25 +0 227 0 4h30 Turkish Airlines ~ bag:carry=no
+# 8 flights, 0 skipped
+@KRK BEIJING 2027-02-17
+KRK>PKX 06:40 14:45 +1 665 2 25h05 LOT, Qatar Airways ~ IST:2h40,DOH:8h ~ bag:carry=yes
+KRK>PKX 06:40 14:45 +1 665 2 25h05 LOT, Qatar Airways ~ IST:9h,DOH:1h40 ~ bag:carry=yes
+KRK>PKX 10:15 14:45 +1 677 2 21h30 Scandinavian Airlines, Qatar Airways ~ CPH:3h10,DOH:3h ~ bag:carry=yes
+KRK>PEK 12:10 14:45 +1 762 1 19h35 flydubai, Emirates ~ DXB:6h25 ~ bag:carry=yes
+KRK>PKX 09:15 14:45 +1 774 2 22h30 Finnair, Qatar Airways ~ HEL:2h45,DOH:4h ~ bag:carry=yes
+KRK>PEK 09:15 05:10 +1 790 1 12h55 Turkish Airlines ~ IST:1h25 ~ bag:carry=yes
+KRK>PEK 11:55 09:55 +1 983 1 15h KLM ~ AMS:2h ~ bag:carry=yes
+KRK>PEK 14:00 16:55 +1 1005 2 19h55 KLM, Air France ~ AMS:1h55,CDG:3h30 ~ bag:carry=yes
+KRK>PEK 14:00 16:55 +1 1005 2 19h55 KLM, Air France ~ AMS:3h35,CDG:1h45 ~ bag:carry=yes
+KRK>PEK 12:50 11:45 +1 2743 1 15h55 Lufthansa, Air China ~ FRA:4h45 ~ bag:carry=yes
+# 10 flights (cheapest 10 of 11 kept), 0 skipped
+@MAD BEIJING 2027-02-16
+MAD>PKX 09:45 08:45 +1 429 1 16h Etihad ~ AUH:1h45 ~ bag:carry=yes
+MAD>PEK 10:55 10:25 +1 508 1 16h30 Sichuan Airlines ~ TFU:2h ~ bag:carry=yes
+MAD>PKX 06:00 11:25 +1 567 2 22h25 Air France, China Eastern ~ CDG:4h10,PVG:2h20 ~ bag:carry=yes
+MAD>PKX 13:20 15:30 +1 594 1 19h10 Iberia, China Southern ~ LHR:6h35 ~ bag:carry=yes
+MAD>PKX 17:20 15:30 +1 595 1 15h10 Iberia, China Southern ~ LHR:2h40 ~ bag:carry=yes
+MAD>PEK 06:15 06:25 +1 600 1 17h10 Turkish Airlines ~ IST:4h ~ bag:carry=yes
+MAD>PEK 11:20 15:30 +1 626 1 21h10 Cathay Pacific ~ HKG:5h15 ~ bag:carry=yes
+MAD>PEK 07:20 04:40 +1 670 1 14h20 Air Europa, Hainan ~ BRU:2h30 ~ bag:carry=yes
+MAD>PEK 13:20 11:45 +1 671 1 15h25 Lufthansa, Air China ~ FRA:3h25 ~ bag:carry=yes
+MAD>PEK 00:40 18:45 +0 958 0 11h05 Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@MAD CHENGDU 2027-02-13
+MAD>TFU 22:30 16:30 +2 860 1 35h Cathay Pacific, Air China ~ HKG:19h40 ~ bag:carry=yes
+MAD>TFU 17:55 05:20 +2 966 1 28h25 Turkish Airlines, Sichuan Airlines ~ IST:15h35 ~ bag:carry=yes
+MAD>TFU 21:45 05:10 +2 1086 2 24h25 Emirates, Sichuan Airlines ~ DXB:1h15,BKK:7h05 ~ bag:carry=yes
+MAD>TFU 21:45 05:10 +2 1086 2 24h25 Emirates, Sichuan Airlines ~ DXB:1h50,BKK:6h30 ~ bag:carry=yes
+MAD>TFU 07:25 15:05 +1 1106 2 24h40 Lufthansa City Airlines, Air China ~ MUC:2h35,PEK:6h40 ~ bag:carry=yes
+MAD>TFU 00:40 10:00 +1 1523 1 26h20 Air China, Shenzhen ~ PEK:12h10 ~ bag:carry=yes
+MAD>TFU 12:20 15:05 +1 1523 1 19h45 Air China ~ PEK:5h20 ~ bag:carry=yes
+MAD>TFU 17:55 15:40 +1 1918 1 14h45 Turkish Airlines ~ IST:2h ~ bag:carry=yes
+MAD>TFU 21:25 23:20 +1 1976 1 18h55 Korean Air ~ ICN:2h ~ bag:carry=yes
+# 9 flights, 0 skipped
+@MAD PRAGUE 2027-02-13
+MAD>PRG 06:10 09:10 +0 67 0 3h Ryanair ~ bag:carry=no
+MAD>PRG 17:45 19:15 +1 87 1 25h30 Air Serbia ~ BEG:20h40 ~ bag:carry=yes
+MAD>PRG 12:25 08:35 +1 136 1 20h10 TAROM ~ OTP:13h25 ~ bag:carry=yes
+MAD>PRG 13:05 18:25 +0 137 1 5h20 KLM ~ AMS:1h20 ~ bag:carry=no
+MAD>PRG 12:10 18:25 +0 146 1 6h15 Tap Air Portugal ~ LIS:1h20 ~ bag:carry=yes
+MAD>PRG 07:25 13:05 +0 189 1 5h40 Lufthansa City Airlines, Lufthansa ~ MUC:2h20 ~ bag:carry=no
+MAD>PRG 06:25 10:50 +0 194 1 4h25 Brussels Airlines ~ BRU:35m ~ bag:carry=no
+MAD>PRG 12:00 14:55 +0 198 0 2h55 Iberia ~ bag:carry=yes
+MAD>PRG 17:15 22:10 +0 217 1 4h55 Lufthansa ~ FRA:1h20 ~ bag:carry=no
+MAD>PRG 12:00 16:05 +0 232 1 4h05 Lufthansa City Airlines, Lufthansa ~ MUC:45m ~ bag:carry=yes
+# 10 flights, 0 skipped
+@MAD SHENZHEN 2027-02-13
+MAD>SZX 21:45 22:00 +1 813 1 17h15 Emirates ~ DXB:3h05 ~ bag:carry=yes
+MAD>SZX 10:50 21:15 +1 928 2 27h25 China Southern ~ CAN:8h50,KWE:2h30 ~ bag:carry=yes
+MAD>SZX 10:50 21:15 +1 928 2 27h25 China Southern ~ CAN:4h25,KWE:7h05 ~ bag:carry=yes
+MAD>SZX 10:50 14:30 +1 961 2 20h40 China Southern ~ CAN:3h10,HAK:2h15 ~ bag:carry=yes
+MAD>SZX 10:50 14:30 +1 961 2 20h40 China Southern ~ CAN:4h10,HAK:1h15 ~ bag:carry=yes
+MAD>SZX 12:00 18:25 +1 1068 2 23h25 Lufthansa City Airlines, Lufthansa, Air China ~ MUC:4h45,PEK:2h35 ~ bag:carry=yes
+MAD>SZX 07:25 18:25 +1 1068 2 28h Lufthansa City Airlines, Air China ~ MUC:2h35,PEK:10h ~ bag:carry=yes
+MAD>SZX 15:20 01:15 +2 1099 2 26h55 Qatar Airways, Malaysia Airlines ~ DOH:1h45,KUL:7h05 ~ bag:carry=yes
+MAD>SZX 13:20 18:25 +1 1646 2 22h05 Lufthansa, Air China ~ FRA:3h25,PEK:3h20 ~ bag:carry=yes
+# 9 flights, 0 skipped
+@MAD VIENNA 2027-02-13
+MAD>VIE 09:45 12:45 +0 40 0 3h Ryanair ~ bag:carry=no
+MAD>VIE 19:55 22:55 +0 68 0 3h Iberia ~ bag:carry=yes
+MAD>VIE 17:45 14:30 +1 81 1 20h45 Air Serbia ~ BEG:15h55 ~ bag:carry=yes
+MAD>VIE 12:10 18:50 +0 107 1 6h40 Tap Air Portugal ~ LIS:1h45 ~ bag:carry=yes
+MAD>VIE 08:40 11:40 +0 132 0 3h Iberia ~ bag:carry=yes
+MAD>VIE 06:05 11:20 +0 138 1 5h15 KLM ~ AMS:1h ~ bag:carry=no
+MAD>VIE 17:00 22:50 +0 138 1 5h50 KLM ~ AMS:1h30 ~ bag:carry=no
+MAD>VIE 10:50 16:15 +0 142 1 5h25 KLM ~ AMS:1h10 ~ bag:carry=yes
+MAD>VIE 16:00 19:05 +0 149 0 3h05 Iberia ~ bag:carry=yes
+MAD>VIE 12:00 16:35 +0 547 1 4h35 Lufthansa City Airlines, Austrian ~ MUC:1h ~ bag:carry=yes
+# 10 flights, 0 skipped
+@MAD WUHAN 2027-02-13
+MAD>WUH 06:25 11:45 +1 559 2 22h20 Brussels Airlines, Air China ~ BRU:3h10,PEK:4h40 ~ bag:carry=yes
+MAD>WUH 06:25 16:30 +1 559 3 27h05 Brussels Airlines, Air China ~ BRU:3h10,PEK:8h10,LFQ:45m ~ bag:carry=yes
+MAD>WUH 13:20 21:35 +1 658 2 25h15 Iberia, China Southern ~ LHR:6h35,PKX:4h ~ bag:carry=yes
+MAD>WUH 15:50 23:25 +1 658 2 24h35 Iberia, China Southern ~ LHR:4h15,PKX:5h50 ~ bag:carry=yes
+MAD>WUH 06:25 10:15 +1 734 2 20h50 Brussels Airlines, Air China ~ BRU:3h10,PEK:3h10 ~ bag:carry=yes
+MAD>WUH 15:05 19:45 +1 758 2 21h40 Iberia, China Southern ~ LHR:4h55,PKX:2h15 ~ bag:carry=yes
+MAD>WUH 21:15 21:30 +1 832 1 17h15 China Eastern ~ WNZ:2h30 ~ bag:carry=yes
+MAD>WUH 10:50 11:10 +1 832 1 17h20 China Southern ~ CAN:3h10 ~ bag:carry=yes
+MAD>WUH 06:00 12:55 +1 832 2 23h55 Air France, China Eastern ~ CDG:4h10 ~ bag:carry=yes
+MAD>WUH 18:10 19:45 +1 899 2 18h35 British Airways, China Southern ~ LHR:2h05,PKX:2h15 ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@MAD XIAN 2027-02-13
+MAD>XIY 16:25 11:45 +2 667 2 36h20 Air France, China Eastern ~ CDG:17h50,PVG:2h ~ bag:carry=yes
+MAD>XIY 16:15 22:50 +1 722 2 23h35 Iberia, China Southern ~ AMS:1h40,PKX:7h20 ~ bag:carry=yes
+MAD>XIY 22:30 14:40 +2 733 1 33h10 Cathay Pacific ~ HKG:17h05 ~ bag:carry=yes
+MAD>XIY 13:05 18:55 +1 772 2 22h50 KLM, China Eastern ~ AMS:1h25,PVG:4h25 ~ bag:carry=yes
+MAD>XIY 21:15 00:05 +2 842 1 19h50 China Eastern ~ WNZ:3h45 ~ bag:carry=yes
+MAD>XIY 16:25 18:55 +1 901 2 19h30 Air France, China Eastern ~ CDG:1h30,PVG:1h20 ~ bag:carry=yes
+MAD>XIY 10:50 11:40 +1 933 1 17h50 China Southern ~ CAN:2h45 ~ bag:carry=yes
+MAD>XIY 07:25 16:55 +1 1095 2 26h30 Lufthansa City Airlines, Air China ~ MUC:2h35,PEK:9h25 ~ bag:carry=yes
+MAD>XIY 12:20 12:45 +1 1111 1 17h25 Air China ~ PEK:3h50 ~ bag:carry=yes
+MAD>XIY 00:40 22:35 +0 1120 1 14h55 Air China ~ PEK:1h30 ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@MAD ZURICH 2027-02-13
+MAD>ZRH 16:35 18:55 +0 68 0 2h20 Iberia ~ bag:carry=yes
+MAD>ZRH 20:10 22:30 +0 68 0 2h20 Iberia ~ bag:carry=yes
+MAD>ZRH 19:30 21:50 +0 83 0 2h20 SWISS ~ bag:carry=yes
+MAD>ZRH 17:45 08:45 +1 87 1 15h Air Serbia ~ BEG:9h50 ~ bag:carry=yes
+MAD>ZRH 10:05 12:20 +0 108 0 2h15 SWISS ~ bag:carry=yes
+MAD>ZRH 15:10 17:30 +0 114 0 2h20 Air Europa ~ bag:carry=yes
+MAD>ZRH 07:40 10:00 +0 140 0 2h20 Air Europa ~ bag:carry=yes
+MAD>ZRH 11:50 14:10 +0 140 0 2h20 Iberia ~ bag:carry=yes
+MAD>ZRH 08:45 11:10 +0 163 0 2h25 Iberia ~ bag:carry=yes
+# 9 flights, 0 skipped
+@VKO BELGRADE 2027-03-24
+VKO>BEG 06:00 12:25 +0 316 1 8h25 AJet ~ SAW:2h05 ~ bag:carry=no
+VKO>BEG 14:00 19:30 +0 385 1 7h30 Turkish Airlines ~ IST:1h45 ~ bag:carry=yes
+VKO>BEG 02:05 08:00 +0 385 1 7h55 Turkish Airlines ~ IST:1h55 ~ bag:carry=yes
+VKO>BEG 07:55 14:40 +0 385 1 8h45 Turkish Airlines ~ IST:2h55 ~ bag:carry=yes
+SVO>BEG 00:40 01:55 +0 412 0 3h15 Air Serbia ~ bag:carry=yes
+SVO>BEG 14:00 15:15 +0 458 0 3h15 Air Serbia ~ bag:carry=yes
+VKO>BEG 02:40 08:00 +0 505 1 7h20 Turkish Airlines ~ IST:1h15 ~ bag:carry=yes
+DME>BEG 15:45 14:15 +2 813 2 48h30 EgyptAir, Aegean ~ CAI:22h25,ATH:16h40 ~ bag:carry=yes
+# 8 flights, 0 skipped
+@SHA SHENZHEN 2027-03-05
+SHA>SZX 09:35 12:20 +0 86 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 10:50 13:35 +0 86 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 13:05 15:50 +0 86 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 07:30 10:10 +0 86 0 2h40 Spring ~ bag:carry=yes
+SHA>SZX 17:15 19:50 +0 104 0 2h35 Spring ~ bag:carry=yes
+SHA>SZX 21:30 00:20 +1 104 0 2h50 Spring ~ bag:carry=yes
+SHA>SZX 08:15 10:35 +0 154 0 2h20 Juneyao Airlines ~ bag:carry=yes
+SHA>SZX 09:45 12:05 +0 170 0 2h20 Juneyao Airlines ~ bag:carry=yes
+SHA>SZX 09:05 11:30 +0 178 0 2h25 Juneyao Airlines ~ bag:carry=yes
+SHA>SZX 11:40 14:15 +0 178 0 2h35 Juneyao Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@SHA SHENZHEN 2027-03-06
+SHA>SZX 10:50 13:35 +0 86 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 13:05 15:50 +0 86 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 17:15 19:50 +0 86 0 2h35 Spring ~ bag:carry=yes
+SHA>SZX 19:10 22:00 +0 86 0 2h50 Spring ~ bag:carry=yes
+SHA>SZX 21:30 00:20 +1 86 0 2h50 Spring ~ bag:carry=yes
+SHA>SZX 07:30 10:10 +0 101 0 2h40 Spring ~ bag:carry=yes
+SHA>SZX 12:35 14:55 +0 179 0 2h20 Shenzhen ~ bag:carry=yes
+SHA>SZX 11:40 14:15 +0 179 0 2h35 Shenzhen ~ bag:carry=yes
+PVG>SZX 12:15 14:50 +0 179 0 2h35 Shenzhen ~ bag:carry=yes
+PVG>SZX 13:25 16:10 +0 179 0 2h45 Shenzhen ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@SHA SHENZHEN 2027-03-07
+SHA>SZX 09:35 12:20 +0 86 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 10:50 13:35 +0 86 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 17:15 19:50 +0 86 0 2h35 Spring ~ bag:carry=yes
+SHA>SZX 07:30 10:10 +0 86 0 2h40 Spring ~ bag:carry=yes
+SHA>SZX 21:30 00:20 +1 86 0 2h50 Spring ~ bag:carry=yes
+SHA>SZX 13:05 15:50 +0 104 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 09:05 11:30 +0 179 0 2h25 Shenzhen ~ bag:carry=yes
+SHA>SZX 11:40 14:15 +0 194 0 2h35 Shenzhen ~ bag:carry=yes
+PVG>SZX 12:15 14:50 +0 194 0 2h35 Shenzhen ~ bag:carry=yes
+SHA>SZX 12:35 14:55 +0 194 0 2h20 Shenzhen ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@SHA SHENZHEN 2027-03-12
+SHA>SZX 07:30 10:10 +0 106 0 2h40 Spring ~ bag:carry=yes
+SHA>SZX 09:35 12:20 +0 124 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 10:50 13:35 +0 124 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 13:05 15:50 +0 143 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 08:15 10:35 +0 154 0 2h20 Juneyao Airlines ~ bag:carry=yes
+SHA>SZX 17:15 19:50 +0 161 0 2h35 Spring ~ bag:carry=yes
+SHA>SZX 09:45 12:05 +0 170 0 2h20 Juneyao Airlines ~ bag:carry=yes
+SHA>SZX 21:30 00:20 +1 179 0 2h50 Spring ~ bag:carry=yes
+SHA>SZX 08:15 10:35 +0 196 0 2h20 XiamenAir ~ bag:carry=yes
+SHA>SZX 15:10 17:35 +0 209 0 2h25 Juneyao Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@SHA SHENZHEN 2027-03-13
+SHA>SZX 10:50 13:35 +0 106 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 13:05 15:50 +0 106 0 2h45 Spring ~ bag:carry=yes
+SHA>SZX 17:15 19:50 +0 106 0 2h35 Spring ~ bag:carry=yes
+SHA>SZX 07:30 10:10 +0 106 0 2h40 Spring ~ bag:carry=yes
+SHA>SZX 21:30 00:20 +1 106 0 2h50 Spring ~ bag:carry=yes
+SHA>SZX 19:10 22:00 +0 124 0 2h50 Spring ~ bag:carry=yes
+PVG>SZX 09:00 11:40 +0 290 0 2h40 China Eastern ~ bag:carry=yes
+PVG>SZX 15:00 17:50 +0 290 0 2h50 China Eastern ~ bag:carry=yes
+PVG>SZX 22:10 01:15 +1 290 0 3h05 China Eastern ~ bag:carry=yes
+PVG>SZX 09:00 11:40 +0 292 0 2h40 XiamenAir ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PVG SINGAPORE 2027-03-02
+PVG>SIN 23:30 05:30 +1 98 0 6h Spring ~ bag:carry=yes
+PVG>SIN 10:30 16:40 +0 113 0 6h10 Spring ~ bag:carry=yes
+PVG>SIN 01:35 10:20 +0 119 1 8h45 AirAsia X, AirAsia ~ KUL:1h35 ~ bag:carry=yes
+PVG>SIN 09:30 15:10 +0 125 0 5h40 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 16:15 22:10 +0 125 0 5h55 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 17:20 23:20 +0 130 0 6h Air China ~ bag:carry=yes
+SHA>SIN 20:10 00:05 +2 135 1 27h55 Shandong ~ TNA:19h55 ~ bag:carry=yes
+PVG>SIN 08:20 14:10 +0 139 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 10:15 16:15 +0 153 0 6h Air China ~ bag:carry=yes
+PVG>SIN 00:10 06:00 +0 161 0 5h50 Singapore Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PVG SINGAPORE 2027-03-03
+PVG>SIN 10:30 16:40 +0 113 0 6h10 Spring ~ bag:carry=yes
+PVG>SIN 23:30 05:30 +1 113 0 6h Spring ~ bag:carry=yes
+PVG>SIN 01:35 10:20 +0 119 1 8h45 AirAsia X, AirAsia ~ KUL:1h35 ~ bag:carry=yes
+PVG>SIN 09:30 15:10 +0 127 0 5h40 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 16:15 22:10 +0 127 0 5h55 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 17:20 23:20 +0 131 0 6h Air China ~ bag:carry=yes
+SHA>SIN 20:10 00:05 +2 135 1 27h55 Shandong ~ TNA:19h55 ~ bag:carry=yes
+PVG>SIN 08:20 14:10 +0 139 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 00:10 06:00 +0 139 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 10:15 16:15 +0 155 0 6h Air China ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PVG SINGAPORE 2027-03-04
+PVG>SIN 10:30 16:40 +0 113 0 6h10 Spring ~ bag:carry=yes
+PVG>SIN 23:30 05:30 +1 113 0 6h Spring ~ bag:carry=yes
+PVG>SIN 01:35 10:20 +0 119 1 8h45 AirAsia X, AirAsia ~ KUL:1h35 ~ bag:carry=yes
+PVG>SIN 09:30 15:10 +0 125 0 5h40 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 16:15 22:10 +0 125 0 5h55 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 17:20 23:20 +0 131 0 6h Air China ~ bag:carry=yes
+SHA>SIN 20:10 00:05 +2 135 1 27h55 Shandong ~ TNA:19h55 ~ bag:carry=yes
+PVG>SIN 08:20 14:10 +0 139 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 10:15 16:15 +0 155 0 6h Air China ~ bag:carry=yes
+PVG>SIN 13:50 19:40 +0 169 0 5h50 Singapore Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PVG SINGAPORE 2027-03-06
+PVG>SIN 10:30 16:40 +0 113 0 6h10 Spring ~ bag:carry=yes
+PVG>SIN 23:30 05:30 +1 113 0 6h Spring ~ bag:carry=yes
+PVG>SIN 09:30 15:10 +0 125 0 5h40 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 17:20 23:20 +0 129 0 6h Air China ~ bag:carry=yes
+SHA>SIN 20:10 00:05 +2 135 1 27h55 Shandong ~ TNA:19h55 ~ bag:carry=yes
+PVG>SIN 08:20 14:10 +0 140 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 16:15 22:10 +0 147 0 5h55 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 10:15 16:15 +0 152 0 6h Air China ~ bag:carry=yes
+PVG>SIN 00:10 06:00 +0 161 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 13:50 19:40 +0 170 0 5h50 Singapore Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PVG SINGAPORE 2027-03-07
+PVG>SIN 10:30 16:40 +0 113 0 6h10 Spring ~ bag:carry=yes
+PVG>SIN 23:30 05:30 +1 113 0 6h Spring ~ bag:carry=yes
+PVG>SIN 09:30 15:10 +0 127 0 5h40 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 17:20 23:20 +0 129 0 6h Air China ~ bag:carry=yes
+SHA>SIN 20:10 00:05 +2 135 1 27h55 Shandong ~ TNA:19h55 ~ bag:carry=yes
+PVG>SIN 08:20 14:10 +0 139 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 00:10 06:00 +0 139 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 16:15 22:10 +0 150 0 5h55 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 10:15 16:15 +0 152 0 6h Air China ~ bag:carry=yes
+PVG>SIN 13:50 19:40 +0 170 0 5h50 Singapore Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PVG SINGAPORE 2027-03-08
+PVG>SIN 23:30 05:30 +1 98 0 6h Spring ~ bag:carry=yes
+PVG>SIN 10:30 16:40 +0 106 0 6h10 Spring ~ bag:carry=yes
+PVG>SIN 09:30 15:10 +0 125 0 5h40 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 16:15 22:10 +0 125 0 5h55 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 17:20 23:20 +0 129 0 6h Air China ~ bag:carry=yes
+SHA>SIN 20:10 00:05 +2 135 1 27h55 Shandong ~ TNA:19h55 ~ bag:carry=yes
+PVG>SIN 08:20 14:10 +0 139 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 00:10 06:00 +0 139 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 10:15 16:15 +0 152 0 6h Air China ~ bag:carry=yes
+PVG>SIN 13:50 19:40 +0 169 0 5h50 Singapore Airlines ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PVG SINGAPORE 2027-03-09
+PVG>SIN 10:30 16:40 +0 98 0 6h10 Spring ~ bag:carry=yes
+PVG>SIN 23:30 05:30 +1 98 0 6h Spring ~ bag:carry=yes
+PVG>SIN 16:15 22:10 +0 125 0 5h55 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 09:30 15:10 +0 127 0 5h40 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 17:20 23:20 +0 130 0 6h Air China ~ bag:carry=yes
+SHA>SIN 20:10 00:05 +2 135 1 27h55 Shandong ~ TNA:19h55 ~ bag:carry=yes
+PVG>SIN 10:15 16:15 +0 153 0 6h Air China ~ bag:carry=yes
+PVG>SIN 08:20 14:10 +0 161 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 00:10 06:00 +0 161 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 09:20 15:00 +0 180 0 5h40 China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@PVG SINGAPORE 2027-03-10
+PVG>SIN 23:30 05:30 +1 98 0 6h Spring ~ bag:carry=yes
+PVG>SIN 10:30 16:40 +0 113 0 6h10 Spring ~ bag:carry=yes
+PVG>SIN 09:30 15:10 +0 126 0 5h40 Juneyao Airlines ~ bag:carry=yes
+PVG>SIN 17:20 23:20 +0 130 0 6h Air China ~ bag:carry=yes
+SHA>SIN 20:10 00:05 +2 135 1 27h55 Shandong ~ TNA:19h55 ~ bag:carry=yes
+PVG>SIN 10:15 16:15 +0 153 0 6h Air China ~ bag:carry=yes
+PVG>SIN 08:20 14:10 +0 161 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 00:10 06:00 +0 161 0 5h50 Singapore Airlines ~ bag:carry=yes
+PVG>SIN 09:20 15:00 +0 192 0 5h40 China Eastern ~ bag:carry=yes
+PVG>SIN 10:55 17:00 +0 192 0 6h05 China Eastern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 12 kept), 0 skipped
+@SZX SINGAPORE 2027-03-12
+SZX>SIN 08:20 12:30 +0 162 0 4h10 Shenzhen ~ bag:carry=yes
+SZX>SIN 13:05 17:15 +0 162 0 4h10 Shenzhen ~ bag:carry=yes
+SZX>SIN 15:40 19:50 +0 167 0 4h10 China Southern ~ bag:carry=yes
+SZX>SIN 08:35 23:20 +0 167 1 14h45 Shenzhen, Air China ~ PVG:6h20 ~ bag:carry=yes
+SZX>SIN 02:45 09:05 +0 197 1 6h20 Malaysia Airlines ~ KUL:1h ~ bag:carry=yes
+SZX>SIN 19:10 05:25 +1 207 1 10h15 China Eastern ~ PVG:2h10 ~ bag:carry=yes
+SZX>SIN 08:00 12:10 +0 212 0 4h10 China Southern ~ bag:carry=yes
+SZX>SIN 21:50 02:00 +1 213 0 4h10 Shenzhen ~ bag:carry=yes
+SZX>SIN 00:05 04:20 +0 283 0 4h15 Singapore Airlines ~ bag:carry=yes
+# 9 flights, 0 skipped
+@SZX SINGAPORE 2027-03-15
+SZX>SIN 23:20 05:30 +2 161 1 30h10 China Eastern ~ KMG:23h25 ~ bag:carry=yes
+SZX>SIN 13:05 17:15 +0 162 0 4h10 Shenzhen ~ bag:carry=yes
+SZX>SIN 08:20 12:30 +0 162 0 4h10 Shenzhen ~ bag:carry=yes
+SZX>SIN 21:50 02:00 +1 162 0 4h10 Shenzhen ~ bag:carry=yes
+SZX>SIN 20:15 13:40 +1 162 1 17h25 Shenzhen, Air China ~ CKG:9h55 ~ bag:carry=yes
+SZX>SIN 08:00 12:10 +0 167 0 4h10 China Southern ~ bag:carry=yes
+SZX>SIN 15:40 19:50 +0 167 0 4h10 China Southern ~ bag:carry=yes
+SZX>SIN 22:30 13:40 +1 184 1 15h10 XiamenAir ~ HGH:7h45 ~ bag:carry=yes
+SZX>SIN 02:45 09:05 +0 197 1 6h20 Malaysia Airlines ~ KUL:1h ~ bag:carry=yes
+SZX>SIN 00:05 04:20 +0 283 0 4h15 Singapore Airlines ~ bag:carry=yes
+# 10 flights, 0 skipped
+@SIN SHENZHEN 2027-03-04
+SIN>SZX 04:40 17:20 +0 227 1 12h40 Hainan ~ HAK:7h40 ~ bag:carry=yes
+SIN>SZX 12:15 00:15 +1 227 1 12h Hainan ~ HAK:7h15 ~ bag:carry=yes
+SIN>SZX 13:15 17:35 +0 235 0 4h20 China Southern ~ bag:carry=yes
+SIN>SZX 13:40 17:55 +0 235 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 21:00 01:25 +1 235 0 4h25 China Southern ~ bag:carry=yes
+SIN>SZX 18:25 22:40 +0 235 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 03:00 07:20 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 18:45 23:00 +0 299 0 4h15 Singapore Airlines ~ bag:carry=yes
+SIN>SZX 14:10 20:45 +0 311 1 6h35 AirAsia ~ KUL:1h05 ~ bag:carry=yes
+# 9 flights, 0 skipped
+@SIN SHENZHEN 2027-03-05
+SIN>SZX 04:40 17:20 +0 227 1 12h40 Hainan ~ HAK:7h40 ~ bag:carry=yes
+SIN>SZX 16:15 00:15 +1 227 1 8h Hainan ~ HAK:3h05 ~ bag:carry=yes
+SIN>SZX 13:15 17:35 +0 235 0 4h20 China Southern ~ bag:carry=yes
+SIN>SZX 00:50 14:50 +0 268 1 14h Air China, Shenzhen ~ PVG:5h55 ~ bag:carry=yes
+SIN>SZX 17:25 01:15 +1 288 1 7h50 Malaysia Airlines ~ KUL:2h25 ~ bag:carry=yes
+SIN>SZX 13:40 18:00 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 03:00 07:20 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 18:25 22:40 +0 295 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 21:00 01:25 +1 297 0 4h25 China Southern ~ bag:carry=yes
+SIN>SZX 18:45 23:00 +0 431 0 4h15 Singapore Airlines ~ bag:carry=yes
+# 10 flights, 0 skipped
+@SIN SHENZHEN 2027-03-06
+SIN>SZX 17:45 00:15 +1 271 1 6h30 Hainan ~ HAK:1h45 ~ bag:carry=yes
+SIN>SZX 17:25 01:15 +1 277 1 7h50 Malaysia Airlines ~ KUL:2h25 ~ bag:carry=yes
+SIN>SZX 03:00 07:20 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 18:25 22:40 +0 295 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 13:15 17:35 +0 297 0 4h20 China Southern ~ bag:carry=yes
+SIN>SZX 21:00 01:10 +1 297 0 4h10 China Southern ~ bag:carry=yes
+SIN>SZX 13:40 18:00 +0 372 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 18:45 23:00 +0 431 0 4h15 Singapore Airlines ~ bag:carry=yes
+# 8 flights, 0 skipped
+@SIN SHENZHEN 2027-03-07
+SIN>SZX 12:15 00:15 +1 227 1 12h Hainan ~ HAK:7h10 ~ bag:carry=yes
+SIN>SZX 13:15 17:35 +0 235 0 4h20 China Southern ~ bag:carry=yes
+SIN>SZX 15:05 22:50 +0 261 1 7h45 Thai AirAsia ~ DMK:2h30 ~ bag:carry=yes
+SIN>SZX 16:15 00:15 +1 271 1 8h Hainan ~ HAK:3h05 ~ bag:carry=yes
+SIN>SZX 13:40 18:00 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 03:00 07:20 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 18:25 23:00 +0 295 0 4h35 Shenzhen ~ bag:carry=yes
+SIN>SZX 21:00 01:25 +1 297 0 4h25 China Southern ~ bag:carry=yes
+SIN>SZX 18:45 23:00 +0 431 0 4h15 Singapore Airlines ~ bag:carry=yes
+# 9 flights, 0 skipped
+@SIN SHENZHEN 2027-03-09
+SIN>SZX 04:40 17:20 +0 194 1 12h40 Hainan ~ HAK:7h40 ~ bag:carry=yes
+SIN>SZX 21:00 01:25 +1 235 0 4h25 China Southern ~ bag:carry=yes
+SIN>SZX 13:40 18:00 +0 235 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 18:25 22:40 +0 235 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 03:00 07:20 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 13:15 17:35 +0 297 0 4h20 China Southern ~ bag:carry=yes
+SIN>SZX 14:10 20:45 +0 373 1 6h35 AirAsia ~ KUL:1h05 ~ bag:carry=yes
+# 7 flights, 0 skipped
+@SIN SHENZHEN 2027-03-10
+SIN>SZX 22:55 23:05 +1 236 1 24h10 Air China, Shenzhen ~ CKG:17h10 ~ bag:carry=yes
+SIN>SZX 00:55 12:35 +0 249 1 11h40 China Eastern ~ PKX:1h55 ~ bag:carry=yes
+SIN>SZX 14:50 09:15 +1 249 1 18h25 XiamenAir ~ HGH:10h30 ~ bag:carry=yes
+SIN>SZX 16:15 00:15 +1 271 1 8h Hainan ~ HAK:3h05 ~ bag:carry=yes
+SIN>SZX 15:05 22:50 +0 273 1 7h45 Thai AirAsia ~ DMK:2h30 ~ bag:carry=yes
+SIN>SZX 13:40 17:55 +0 295 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 03:00 07:20 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 18:25 22:40 +0 295 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 13:15 17:35 +0 297 0 4h20 China Southern ~ bag:carry=yes
+SIN>SZX 21:00 01:25 +1 297 0 4h25 China Southern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 11 kept), 0 skipped
+@SIN SHENZHEN 2027-03-11
+SIN>SZX 02:30 15:05 +0 177 1 12h35 China Eastern ~ KMG:6h10 ~ bag:carry=yes
+SIN>SZX 12:15 00:15 +1 227 1 12h Hainan ~ HAK:7h15 ~ bag:carry=yes
+SIN>SZX 22:55 10:15 +1 238 1 11h20 Air China, Shenzhen ~ CKG:4h15 ~ bag:carry=yes
+SIN>SZX 17:45 00:15 +1 271 1 6h30 Hainan ~ HAK:1h45 ~ bag:carry=yes
+SIN>SZX 17:25 01:15 +1 277 1 7h50 Malaysia Airlines ~ KUL:2h25 ~ bag:carry=yes
+SIN>SZX 13:40 17:55 +0 295 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 03:00 07:20 +0 295 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 18:25 22:40 +0 295 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 13:15 17:35 +0 297 0 4h20 China Southern ~ bag:carry=yes
+SIN>SZX 21:00 01:25 +1 297 0 4h25 China Southern ~ bag:carry=yes
+# 10 flights (cheapest 10 of 11 kept), 0 skipped
+@SIN SHENZHEN 2027-03-13
+SIN>SZX 17:25 01:15 +1 277 1 7h50 Malaysia Airlines ~ KUL:2h25 ~ bag:carry=yes
+SIN>SZX 18:25 22:40 +0 295 0 4h15 Shenzhen ~ bag:carry=yes
+SIN>SZX 21:00 01:10 +1 297 0 4h10 China Southern ~ bag:carry=yes
+SIN>SZX 14:10 20:45 +0 366 1 6h35 AirAsia ~ KUL:1h05 ~ bag:carry=yes
+SIN>SZX 03:00 07:20 +0 372 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 13:40 18:00 +0 457 0 4h20 Shenzhen ~ bag:carry=yes
+SIN>SZX 13:15 17:35 +0 466 0 4h20 China Southern ~ bag:carry=yes
+SIN>SZX 18:45 23:00 +0 513 0 4h15 Singapore Airlines ~ bag:carry=yes
+# 8 flights, 0 skipped
+@TLV MADRID 2027-03-19
+TLV>MAD 00:20 12:40 +0 140 1 13h20 TAROM ~ OTP:6h30 ~ bag:carry=yes
+TLV>MAD 16:05 20:30 +0 141 0 5h25 Air Europa ~ bag:carry=yes
+TLV>MAD 06:30 13:20 +0 186 1 7h50 SKY express ~ ATH:1h45 ~ bag:carry=yes
+TLV>MAD 05:30 10:00 +0 197 0 5h30 Iberia Express ~ bag:carry=yes
+TLV>MAD 08:30 17:10 +0 207 1 9h40 ITA ~ FCO:3h20 ~ bag:carry=yes
+TLV>MAD 08:30 13:05 +0 209 0 5h35 El Al ~ bag:carry=yes
+TLV>MAD 05:30 10:00 +0 238 0 5h30 Iberia ~ bag:carry=yes
+TLV>MAD 03:10 07:45 +0 244 0 5h35 El Al ~ bag:carry=yes
+# 8 flights, 0 skipped
+@TLV MADRID 2027-03-25
+TLV>MAD 00:20 11:25 +0 140 1 12h05 TAROM ~ OTP:5h15 ~ bag:carry=yes
+TLV>MAD 16:05 20:30 +0 141 0 5h25 Air Europa ~ bag:carry=yes
+TLV>MAD 18:30 23:00 +0 150 0 5h30 Iberia Express ~ bag:carry=yes
+TLV>MAD 06:00 10:30 +0 150 0 5h30 Iberia Express ~ bag:carry=yes
+TLV>MAD 14:15 18:35 +0 178 0 5h20 Israir Airlines ~ bag:carry=yes
+TLV>MAD 18:30 23:00 +0 179 0 5h30 Iberia ~ bag:carry=yes
+TLV>MAD 06:00 10:30 +0 179 0 5h30 Iberia ~ bag:carry=yes
+TLV>MAD 17:20 21:55 +0 184 0 5h35 El Al ~ bag:carry=yes
+TLV>MAD 06:10 10:45 +0 279 0 5h35 El Al ~ bag:carry=yes
+# 9 flights, 0 skipped
+@WAW BEIJING 2027-02-16
+WAW>PKX 10:30 08:45 +1 560 1 15h15 Etihad ~ AUH:2h10 ~ bag:carry=yes
+WAW>PKX 14:40 14:45 +1 727 1 17h05 Qatar Airways ~ DOH:3h55 ~ bag:carry=yes
+WAW>PEK 19:05 17:10 +2 735 2 39h05 Ethiopian ~ VIE:1h30,ADD:19h45 ~ bag:carry=yes
+WAW>PEK 13:40 14:45 +1 765 1 18h05 Emirates ~ DXB:5h ~ bag:carry=yes
+WAW>PEK 09:35 06:25 +1 800 1 13h50 Turkish Airlines ~ IST:2h15 ~ bag:carry=yes
+WAW>PEK 11:50 12:40 +1 935 1 17h50 LOT, Korean Air ~ ICN:4h10 ~ bag:carry=yes
+WAW>PEK 13:30 12:25 +1 973 1 15h55 Lufthansa ~ MUC:4h10 ~ bag:carry=yes
+WAW>PEK 07:40 05:45 +1 979 1 15h05 LOT, Air China ~ FRA:3h35 ~ bag:carry=yes
+WAW>PEK 19:10 16:15 +1 1135 1 14h05 Turkish Airlines ~ IST:2h25 ~ bag:carry=yes
+WAW>PEK 10:10 05:20 +1 2740 1 12h10 Austrian, Air China ~ VIE:1h30 ~ bag:carry=yes
+# 10 flights (cheapest 10 of 11 kept), 0 skipped
+@WAW BEIJING 2027-02-17
+WAW>PKX 10:30 08:45 +1 472 1 15h15 Etihad ~ AUH:2h10 ~ bag:carry=yes
+WAW>PEK 09:25 05:05 +1 561 1 12h40 LOT, Hainan ~ BER:2h10 ~ bag:carry=yes
+WAW>PKX 09:00 14:45 +1 727 1 22h45 Qatar Airways ~ DOH:9h35 ~ bag:carry=yes
+WAW>PEK 13:40 14:45 +1 765 1 18h05 Emirates ~ DXB:5h ~ bag:carry=yes
+WAW>PEK 09:35 05:10 +1 800 1 12h35 Turkish Airlines ~ IST:1h ~ bag:carry=yes
+WAW>PEK 19:10 16:15 +1 800 1 14h05 Turkish Airlines ~ IST:2h25 ~ bag:carry=yes
+WAW>PEK 07:20 04:40 +1 909 1 14h20 LOT, Hainan ~ BRU:2h45 ~ bag:carry=yes
+WAW>PEK 19:30 11:25 +1 975 0 8h55 Air China ~ bag:carry=yes
+WAW>PEK 12:45 09:55 +1 991 1 14h10 KLM ~ AMS:1h05 ~ bag:carry=yes
+# 9 flights, 0 skipped
+@WUH MOSCOW 2027-03-16
+WUH>SVO 18:00 15:30 +1 383 1 26h30 China Eastern ~ PKX:16h ~ bag:carry=yes
+WUH>SVO 09:15 17:55 +0 389 1 13h40 Air China ~ PEK:2h55 ~ bag:carry=yes
+WUH>SVO 20:55 15:05 +1 389 1 23h10 Air China ~ PEK:12h20 ~ bag:carry=yes
+WUH>SVO 18:15 16:40 +1 445 2 27h25 China Southern ~ HGH:2h,PKX:12h50 ~ bag:carry=yes
+WUH>SVO 18:15 16:40 +1 445 2 27h25 China Southern ~ HGH:13h20,PKX:1h35 ~ bag:carry=yes
+WUH>SVO 11:10 18:50 +0 507 1 12h40 China Southern ~ URC:1h40 ~ bag:carry=yes
+WUH>SVO 16:55 21:15 +0 517 0 9h20 China Southern ~ bag:carry=yes
+WUH>SVO 08:00 17:00 +0 578 1 14h China Southern ~ PKX:2h55 ~ bag:carry=yes
+WUH>SVO 10:45 20:00 +0 583 1 14h15 Sichuan Airlines ~ TFU:4h ~ bag:carry=yes
+WUH>SVO 07:50 15:05 +0 588 1 12h15 Air China ~ PEK:1h40 ~ bag:carry=yes
+# 10 flights (cheapest 10 of 11 kept), 0 skipped
+@XIY MOSCOW 2027-03-16
+XIY>SVO 09:00 21:15 +0 364 2 17h15 China Southern ~ CAN:1h35,WUH:1h50 ~ bag:carry=yes
+XIY>SVO 08:00 17:00 +0 367 1 14h China Southern ~ PKX:3h ~ bag:carry=yes
+XIY>SVO 20:45 16:40 +1 367 1 24h55 China Southern ~ PKX:14h05 ~ bag:carry=yes
+XIY>SVO 21:50 19:00 +1 372 1 26h10 China Southern ~ SZX:12h25 ~ bag:carry=yes
+XIY>SVO 08:00 15:30 +0 383 1 12h30 China Eastern ~ PKX:1h55 ~ bag:carry=yes
+XIY>SVO 08:20 17:55 +0 390 1 14h35 Air China ~ PEK:3h35 ~ bag:carry=yes
+XIY>SVO 20:50 15:05 +1 390 1 23h15 Air China ~ PEK:12h15 ~ bag:carry=yes
+XIY>SVO 10:00 18:05 +0 485 1 13h05 Hainan ~ PEK:2h15 ~ bag:carry=yes
+XIY>SVO 15:55 14:45 +1 492 2 27h50 Cathay Pacific, Qatar Airways ~ HKG:5h05,DOH:3h50 ~ bag:carry=yes
+# 9 flights, 0 skipped
+@ZAG BEIJING 2027-02-16
+ZAG>PEK 13:55 14:45 +1 674 1 17h50 flydubai, Emirates ~ DXB:4h45 ~ bag:carry=yes
+ZAG>PKX 18:40 08:45 +2 684 2 31h05 Croatia, Etihad ~ MUC:14h40,AUH:1h50 ~ bag:carry=yes
+ZAG>PKX 09:05 14:45 +1 694 1 22h40 Qatar Airways ~ DOH:9h35 ~ bag:carry=yes
+ZAG>PEK 06:45 04:40 +1 708 1 14h55 Croatia, Hainan ~ BRU:3h35 ~ bag:carry=yes
+ZAG>PEK 18:05 04:40 +2 729 1 27h35 Croatia, Hainan ~ BRU:16h25 ~ bag:carry=yes
+ZAG>PEK 13:20 12:25 +1 777 1 16h05 Air Dolomiti, Lufthansa ~ MUC:4h50 ~ bag:carry=yes
+ZAG>PEK 06:00 05:45 +1 792 1 16h45 Lufthansa, Air China ~ FRA:5h40 ~ bag:carry=yes
+ZAG>PEK 09:00 05:45 +1 792 1 13h45 Croatia, Air China ~ FRA:2h35 ~ bag:carry=yes
+ZAG>PEK 20:05 05:10 +2 915 1 26h05 Turkish Airlines ~ IST:14h55 ~ bag:carry=yes
+ZAG>PEK 20:05 16:15 +1 1314 1 13h10 Turkish Airlines ~ IST:1h50 ~ bag:carry=yes
+# 10 flights (cheapest 10 of 11 kept), 0 skipped
+@ZAG BEIJING 2027-02-17
+ZAG>PEK 06:45 04:40 +1 641 1 14h55 Croatia, Hainan ~ BRU:3h35 ~ bag:carry=yes
+ZAG>PEK 13:55 14:45 +1 674 1 17h50 flydubai, Emirates ~ DXB:4h45 ~ bag:carry=yes
+ZAG>PEK 12:50 16:55 +1 711 1 21h05 Air France ~ CDG:7h40 ~ bag:carry=yes
+ZAG>PEK 15:05 16:55 +1 753 2 18h50 KLM, Air France ~ AMS:2h20,CDG:1h45 ~ bag:carry=yes
+ZAG>PEK 18:40 05:00 +2 787 1 27h20 Croatia, Air China ~ MUC:16h40 ~ bag:carry=yes
+ZAG>PEK 08:20 09:55 +1 800 1 18h35 Croatia, KLM ~ AMS:5h25 ~ bag:carry=yes
+ZAG>PKX 18:40 08:45 +2 812 2 31h05 Croatia, Etihad ~ MUC:1h45,AUH:14h45 ~ bag:carry=yes
+ZAG>PEK 06:40 09:55 +1 892 1 20h15 KLM ~ AMS:7h10 ~ bag:carry=yes
+ZAG>PEK 09:25 05:10 +1 915 1 12h45 Turkish Airlines ~ IST:1h30 ~ bag:carry=yes
+ZAG>PEK 20:05 16:15 +1 915 1 13h10 Turkish Airlines ~ IST:1h50 ~ bag:carry=yes
+# 10 flights (cheapest 10 of 11 kept), 0 skipped

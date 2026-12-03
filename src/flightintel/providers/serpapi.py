@@ -45,7 +45,7 @@ class SerpApiProvider(Provider):
         s = self.cfg["search"]
         data = self._get({"engine": "google_flights", "departure_id": origin, "arrival_id": destination,
                           "outbound_date": date, "type": 2, "currency": s["currency"], "hl": "en", "gl": s.get("gl", "br"),
-                          "adults": s["passengers"]})
+                          "adults": s["passengers"], **(s.get("serpapi_params") or {})})
         if "error" in data:
             if NO_RESULTS_HINT in str(data["error"]):
                 return []

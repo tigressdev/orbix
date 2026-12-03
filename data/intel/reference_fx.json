@@ -1,0 +1,46 @@
+{
+ "2026-11-27": {
+  "fetched_at": "2026-11-30T23:12:33+00:00",
+  "per_usd": {
+   "BRL": "5.4984",
+   "CNY": "6.6544",
+   "EUR": "0.91266",
+   "HUF": "337.44"
+  },
+  "rate_date": "2026-11-27",
+  "source": "Frankfurter (ECB reference rates)"
+ },
+ "2026-11-28": {
+  "fetched_at": "2026-11-30T23:12:34+00:00",
+  "per_usd": {
+   "BRL": "5.4984",
+   "CNY": "6.6544",
+   "EUR": "0.91266",
+   "HUF": "337.44"
+  },
+  "rate_date": "2026-11-27",
+  "source": "Frankfurter (ECB reference rates)"
+ },
+ "2026-11-29": {
+  "fetched_at": "2026-11-30T23:12:34+00:00",
+  "per_usd": {
+   "BRL": "5.4984",
+   "CNY": "6.6544",
+   "EUR": "0.91266",
+   "HUF": "337.44"
+  },
+  "rate_date": "2026-11-27",
+  "source": "Frankfurter (ECB reference rates)"
+ },
+ "2026-11-30": {
+  "fetched_at": "2026-11-30T23:12:34+00:00",
+  "per_usd": {
+   "BRL": "5.5593",
+   "CNY": "6.6525",
+   "EUR": "0.91794",
+   "HUF": "339.32"
+  },
+  "rate_date": "2026-11-30",
+  "source": "Frankfurter (ECB reference rates)"
+ }
+}

@@ -1,0 +1,59 @@
+{
+  "_note": "Golden cases of the 2026-11-30 Travel Intelligence brief. Values are observations reported by the user (USER_CONFIRMED) or read from data/quotes (OBSERVED). Nothing here is synthetic except entries marked synthetic=true (test-only scenarios).",
+  "schema_version": "1.0.0",
+  "case_A_mad_bud": {
+    "flight": {"origin": "MAD", "destination": "BUD", "date": "2027-02-12", "dep": "20:00", "arr": "23:15", "operating_carrier": "W6", "duration": "3h15", "stops": 0},
+    "quotes_2026_11_29": [
+      {"quote_id": "A-booking-1129", "source": "booking.com", "display_currency": "BRL", "fare_family": null, "evidence_stage": "SEARCH_CARD", "components": [{"kind": "base_fare", "amount": "150", "currency": "BRL", "status": "known"}], "baggage_options": [], "merchant_international": null},
+      {"quote_id": "A-gflights-1129", "source": "google_flights (Wizz Air)", "display_currency": "BRL", "fare_family": null, "evidence_stage": "SEARCH_CARD", "components": [{"kind": "base_fare", "amount": "167", "currency": "BRL", "status": "known"}], "baggage_options": []},
+      {"quote_id": "A-expedia-1129", "source": "expedia", "display_currency": "BRL", "fare_family": null, "evidence_stage": "SEARCH_CARD", "components": [{"kind": "base_fare", "amount": "171", "currency": "BRL", "status": "known"}], "baggage_options": []},
+      {"quote_id": "A-tripcom-1129", "source": "trip.com", "display_currency": "BRL", "fare_family": null, "evidence_stage": "SEARCH_CARD", "components": [{"kind": "base_fare", "amount": "173", "currency": "BRL", "status": "known"}], "baggage_options": []},
+      {"quote_id": "A-kiwi-1129", "source": "kiwi.com", "display_currency": "BRL", "fare_family": null, "evidence_stage": "SEARCH_CARD", "components": [{"kind": "base_fare", "amount": "189", "currency": "BRL", "status": "known"}], "baggage_options": []},
+      {"quote_id": "A-wizz-regular", "source": "wizzair.com", "display_currency": "EUR", "fare_family": "Basic", "evidence_stage": "FARE_SELECTION", "components": [{"kind": "base_fare", "amount": "27.39", "currency": "EUR", "status": "known"}, {"kind": "booking_fee", "amount": null, "currency": "EUR", "status": "unknown"}], "baggage_options": [{"kind": "checked", "pieces": 1, "kg": "20", "included": false, "price": null, "currency": "EUR"}], "merchant_international": true},
+      {"quote_id": "A-wizz-club", "source": "wizzair.com", "display_currency": "EUR", "fare_family": "Basic", "membership_required": "wizz_discount_club", "evidence_stage": "FARE_SELECTION", "components": [{"kind": "base_fare", "amount": "19.39", "currency": "EUR", "status": "known"}], "baggage_options": [{"kind": "checked", "pieces": 1, "kg": "20", "included": false, "price": null, "currency": "EUR"}], "merchant_international": true},
+      {"quote_id": "A-wizz-20kg", "source": "wizzair.com", "display_currency": "EUR", "fare_family": "Basic+20kg", "info_class": "ESTIMATED", "_approx": "aproximadamente EUR 56", "evidence_stage": "BAGGAGE_SELECTION", "components": [{"kind": "base_fare", "amount": "56", "currency": "EUR", "status": "known"}], "baggage_options": [{"kind": "checked", "pieces": 1, "kg": "20", "included": true, "price": "0", "currency": "EUR"}], "merchant_international": true},
+      {"quote_id": "A-tripcom-10kg", "source": "trip.com", "display_currency": "BRL", "settlement_currency": "BRL", "fare_family": null, "evidence_stage": "PRE_CHECKOUT", "components": [{"kind": "base_fare", "amount": "282", "currency": "BRL", "status": "known"}], "baggage_options": [{"kind": "checked", "pieces": 1, "kg": "10", "included": true, "price": "0", "currency": "BRL"}], "merchant_international": true, "checkout_notice": "operacao em reais internacional, sujeita a IOF adicional"},
+      {"quote_id": "A-tripcom-20kg", "source": "trip.com", "display_currency": "BRL", "settlement_currency": "BRL", "fare_family": null, "evidence_stage": "PRE_CHECKOUT", "components": [{"kind": "base_fare", "amount": "308.99", "currency": "BRL", "status": "known"}], "baggage_options": [{"kind": "checked", "pieces": 1, "kg": "20", "included": true, "price": "0", "currency": "BRL"}], "merchant_international": true, "checkout_notice": "operacao em reais internacional, sujeita a IOF adicional"},
+      {"quote_id": "A-tripcom-26kg", "source": "trip.com", "display_currency": "BRL", "settlement_currency": "BRL", "fare_family": null, "evidence_stage": "PRE_CHECKOUT", "components": [{"kind": "base_fare", "amount": "347", "currency": "BRL", "status": "known"}], "baggage_options": [{"kind": "checked", "pieces": 1, "kg": "26", "included": true, "price": "0", "currency": "BRL"}], "merchant_international": true, "checkout_notice": "operacao em reais internacional, sujeita a IOF adicional"}
+    ],
+    "quotes_2026_11_30": [
+      {"source": "booking.com", "amount": "268", "currency": "BRL", "evidence_stage": "SEARCH_CARD"},
+      {"source": "wizzair (card)", "amount": "283", "currency": "BRL", "evidence_stage": "SEARCH_CARD"},
+      {"source": "expedia", "amount": "290", "currency": "BRL", "evidence_stage": "SEARCH_CARD"}
+    ],
+    "booking_series": [["2026-11-29", "150"], ["2026-11-30", "268"]],
+    "expected": {"booking_delta": "118", "booking_delta_pct": "78.67"}
+  },
+  "case_B_package": {
+    "package_1129": {"package_id": "B-pkg-1129", "source": "platform (user report)", "passengers": 1, "rooms": 1, "total": "1249", "currency": "BRL", "advertised_standalone": "1471", "observed_at": "2026-11-29T12:00:00-03:00", "evidence_stage": "SEARCH_CARD",
+      "flight": {"route": "MAD-BUD", "date": "2027-02-12", "dep": "20:00", "checked_kg": "20"},
+      "hotel": {"hotel_id": "intercityhotel-budapest", "name": "IntercityHotel Budapest", "stars": 4, "rating": "9", "check_in": "2027-02-12", "check_out": "2027-02-15", "nights": 3, "occupancy": 1, "room_type": null, "free_cancellation": true}},
+    "package_1130_total": "1600",
+    "expected": {"advertised_savings": "222", "deterioration": "351", "deterioration_pct": "28.10"}
+  },
+  "case_C_mad_pek": {
+    "series": {
+      "2027-02-12": [["2026-11-11", "566"], ["2026-11-28", "703"], ["2026-11-30", "732"]],
+      "2027-02-13": [["2026-11-16", "607"], ["2026-11-28", "508"], ["2026-11-30", "553"]],
+      "2027-02-14": [["2026-11-14", "578"], ["2026-11-28", "372"], ["2026-11-30", "571"]]
+    },
+    "expected_0214": {"historical_delta": "-7", "latest_delta": "199", "decay_pct_from_min": "53.49"}
+  },
+  "case_D_regional": {
+    "itinerary": "Moscow-Beijing round trip, 2 passengers, same flight option",
+    "market_a": {"label": "session in Russia", "price": "109000", "currency": "RUB"},
+    "market_b": {"label": "Brazilian market displaying RUB", "price": "120000", "currency": "RUB"},
+    "controlled": {"same_itinerary": true, "same_date": true, "same_baggage": null, "same_fare_family": null, "same_passengers": true, "same_window": null, "auth_state_equal": null},
+    "expected_delta_pct": "10.09"
+  },
+  "case_E_statements": {
+    "chatgpt": {"foreign": "20", "foreign_currency": "USD", "charged_brl": "112.40", "bank_rate": "5.6200", "iof_brl": "3.93", "total_brl": "116.33", "vet": "5.8165"},
+    "claude": {"charged_brl": "110", "currency": "BRL", "merchant_international": true, "iof_brl": "3.85", "total_brl": "113.85"},
+    "tripcom_air_china": {"charged_brl": "3311.19", "iof_identified": false, "eticket_total_brl": "3209.80"}
+  },
+  "revolut": {"brl": "2000", "usd": "359.32", "monthly_fee": "9.99", "cashback": "100", "expected_rate": "5.5661", "expected_projected_rate": "5.3156"},
+  "synthetic": {
+    "availability_conflict": {"synthetic": true, "aggregator_price": "300", "airline_message": "No flights on this date"},
+    "self_transfer_short": {"synthetic": true, "conn_minutes": 95, "checked_bag": true}
+  }
+}

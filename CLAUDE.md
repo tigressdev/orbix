@@ -4,7 +4,8 @@ Otimizador de voos para a viagem de Helen: fev–mar/2027, MAD → China (Pequim
 Responda em português. Dados reais de preço só vêm de providers; nunca invente tarifas.
 
 ## Fatos fixos (ver config/trip.json → fixed)
-GRU→MAD CA898 chega 11/fev 22:35; MAD→GRU CA897 sai 25/mar 22:30 (não endossável). Não há mais nada comprado.
+GRU→MAD CA898 chega 11/fev 22:35; MAD→GRU CA897 sai 25/mar 22:30 (não endossável). MAD→BUD FR6713 12/fev 06:00 (Plus, 20 kg) comprado em 02/12/2026
+(`fixed.purchased_segments`). O resto está aberto: ver `config/procurement.json`.
 
 ## Decisões já tomadas (não reabrir)
 - A Rússia VAI acontecer (volta da China, em março) e é prioridade: Moscou é cidade obrigatória. Não sugerir "plano B sem Rússia".
@@ -13,18 +14,20 @@ GRU→MAD CA898 chega 11/fev 22:35; MAD→GRU CA897 sai 25/mar 22:30 (não endos
 ## Comandos
 `python trip.py serve` (localhost:8765) · `python trip.py import <arquivo>` · `python trip.py outbound` · `python trip.py demo` · `python -m unittest discover -s tests` · `python trip.py plan|run|build|report|alert`
 
-## Roteiro desejado (ligado em config/trip.json)
-Madri -> [parada opcional na Europa] -> Pequim -> Xangai -> Shenzhen -> Singapura -> Moscou -> Istambul/Belgrado -> Madri (limite: chegar em Madri
-ate 25/mar 16:30; 14/mar sem voo). Datas por trecho em `stages[]`; estadias em `stay_rules_hours`. Singapura e a "descida" sao uma IDEIA flexivel:
-so Pequim e Moscou sao obrigatorias (`required_cities`).
+## Roteiro definido (config/trip.json → master_plan.stops)
+Madri (11/fev) → Budapeste 12–14/fev (2 noites, obrigatória) → CA720 14/fev → Pequim 15–19/fev → Nanjing 19–21/fev (Festival das Lanternas) →
+Sul da China 21/fev–08/mar (flexível, poucas bases) → Xangai 08–16/mar (2 adultos, aniversário 14/mar) → PVG→SVO 16/mar (pago pelo Dmitriy) →
+Moscou ~16–22/mar (hospedada) → SVO→CMN→MAD (Royal Air Maroc) chegando até 24/mar → CA897 25/mar. Singapura fora por padrão.
+Âncoras só mudam com aprovação explícita da usuária. Os `stages[]` antigos continuam para a coleta de preços.
 
 ## Studio (interface)
 `python trip.py serve` → http://localhost:8765. Front sem build (módulos ES + CSS); estado central em `web/js/store.js`; custos SEMPRE calculados
 no servidor por caminho (`Explorer.summary/metrics`), nunca somados no cliente. Não inventar preços, companhias ou bagagem: dado ausente = "unknown".
 Aniversário (14/mar) protegido por padrão; Rússia obrigatória (`required_cities`). Edite `config/cities.json` para textos/notas de interesse.
 
-Sacred Atlas (`/more/sacred`, `frontend/src/features/sacred-atlas/`): catálogo editorial versionado + motor de alternativas que só usa
-`/api/options` e `/api/evaluate`; nunca sobrescreve o cenário ativo (cria um novo). Ver docs/SACRED_ATLAS.md.
+Quali-T (decisão 2026-12-02): política pessoal em `config/profiles/qualit_personal.json`, motor `intel/quality.py`, plano em `config/trip.json →
+master_plan.stops` + `config/procurement.json`. UI: Journey mostra o itinerário definido (`/api/intel/plan`); Flight Concierge em `/more/concierge`
+(`/api/intel/concierge`). Sacred Atlas, Scenarios/Compare e Insights foram removidos (commit 8a509c4 guarda a versão anterior).
 
 Descoberta de rotas (2.2): `src/flightintel/discovery.py` (datas viáveis por propagação, candidatos com estado observed/stale/missing/
 temporally_blocked/research_only/confirmed) e `scheduler.py` (prioridade P=0,35U+0,25V+0,20O+0,10R+0,10F). Fila: `python tools/fare_collector.py queue`;

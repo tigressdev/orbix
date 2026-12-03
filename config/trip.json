@@ -24,7 +24,32 @@
       "description": "Air China GRU-MAD-GRU round trip (issued 2026-10-10); kept separate from the remaining travel budget unless you include it.",
       "fx_day": "2026-10-09",
       "note_fx": "Issued 2026-10-10 (Saturday): converted with the last ECB rate before that date."
-    }
+    },
+    "purchased_segments": [
+      {
+        "flight": "FR6713",
+        "airline": "Ryanair",
+        "route": "MAD-BUD",
+        "depart_local": "2027-02-12T06:00",
+        "dep_terminal": "MAD T1",
+        "arrive_local": "2027-02-12T09:10",
+        "arr_terminal": "BUD T2",
+        "fare_family": "Plus",
+        "checked_kg": 20,
+        "personal_item": "40x30x20 cm",
+        "seat": "26F (selected at checkout; verify against final reservation)",
+        "channel": "Trip.com (confirmed on Ryanair within 15 min)",
+        "purchased_at": "2026-12-02T19:35-03:00",
+        "checkout_amount": "136.48",
+        "currency": "EUR",
+        "payment": "Revolut global debit card",
+        "trip_coins": 36,
+        "status": "PURCHASED_CONFIRMED",
+        "ticket_issuance": "UNVERIFIED (was in progress)",
+        "settlement_verified": false,
+        "actual_tax_charged": null
+      }
+    ]
   },
   "constraints": {
     "home_airport": "MAD",
@@ -652,6 +677,23 @@
         "end": "2027-03-02"
       },
       "_note": "Sacred Atlas: saida de Chengdu para Xangai."
+    },
+    {
+      "id": "shanghai_to_moscow_p0",
+      "priority": 1,
+      "from": [
+        "PVG",
+        "SHA"
+      ],
+      "to": [
+        "SVO",
+        "VKO",
+        "DME"
+      ],
+      "dates": {
+        "start": "2027-03-16",
+        "end": "2027-03-16"
+      }
     }
   ],
   "calendar": {
@@ -813,5 +855,263 @@
       "with": "Demetrio",
       "note": "Stays in China are split between two people (Helen and Demetrio): each pays half of a private room. Dorm beds (hostel tier) are per person, so they are not split. Your own per-city override is taken as what YOU pay per night."
     }
+  },
+  "master_plan": {
+    "_version": "2026-12-02 Quali-T update",
+    "anchors": [
+      {
+        "flight": "CA898",
+        "route": "GRU-MAD",
+        "arrive_local": "2027-02-11T22:35",
+        "status": "PURCHASED"
+      },
+      {
+        "flight": "FR6713",
+        "route": "MAD-BUD",
+        "depart_local": "2027-02-12T06:00",
+        "arrive_local": "2027-02-12T09:10",
+        "checked_kg": 20,
+        "status": "PURCHASED_CONFIRMED",
+        "policy": "ACCEPTED_EXCEPTION EXC-001 (separate ticket + night in MAD)"
+      },
+      {
+        "flight": "CA897",
+        "route": "MAD-GRU",
+        "depart_local": "2027-03-25T22:30",
+        "status": "PURCHASED"
+      }
+    ],
+    "segments": [
+      {
+        "city": "Budapest",
+        "from": "2027-02-12",
+        "to": "2027-02-14",
+        "nights": 2,
+        "pax": 1,
+        "mandatory": true
+      },
+      {
+        "city": "Beijing",
+        "from": "2027-02-15",
+        "to": "2027-02-19",
+        "target_arrival": "2027-02-15"
+      },
+      {
+        "city": "Nanjing",
+        "from": "2027-02-19",
+        "to": "2027-02-21",
+        "event": "Lantern Festival 2027-02-20"
+      },
+      {
+        "city": "Southern China",
+        "from": "2027-02-21",
+        "to": "2027-03-08",
+        "candidates": [
+          "Shenzhen (~2 full days)",
+          "Guangzhou",
+          "Conghua",
+          "Yongfu cherry tea gardens (Fujian)",
+          "Xinfeng Cherry Blossom Valley",
+          "Guilin/Yangshuo"
+        ],
+        "policy": "quality-oriented: fewer bases, HSR preferred when hotel-to-hotel time is lower, recovery days"
+      },
+      {
+        "city": "Shanghai",
+        "from": "2027-03-08",
+        "to": "2027-03-16",
+        "pax": 2,
+        "fixed": true,
+        "birthday": "2027-03-14"
+      },
+      {
+        "city": "Moscow",
+        "arrive_from": "PVG 2027-03-16 (payer Dmitriy)",
+        "stay_hours": [
+          96,
+          168
+        ],
+        "payer": "Dmitriy (PVG-MOW)",
+        "to": "2027-03-23",
+        "lodging": "hosted"
+      },
+      {
+        "city": "Return to Madrid",
+        "route": "SVO-CMN-MAD",
+        "preferred_carrier": "Royal Air Maroc",
+        "arrive_by": "2027-03-24",
+        "max_total_duration_min": 1440,
+        "requirements": [
+          "single protected ticket",
+          "checked bag included or priced",
+          "short connection in Casablanca"
+        ],
+        "status": "OPEN (P0)"
+      }
+    ],
+    "china_exit": "2027-03-16",
+    "china_entry_target": "2027-02-15",
+    "singapore": "excluded by default; only if exceptional and never at the expense of Budapest, Nanjing or Shanghai",
+    "watchlist_p0": [
+      "TOP PRIORITY: BUD-PEK 2027-02-14 CA720 19:35 nonstop, >=20kg (bands USD <=550 buy / <=500 / <=475 / <=450; provisional). Shock 01->02/12: 538->723 (Trip), 554->688 (GF); airchina.hu W class HUF 226,400. See artifacts/audit/2026-12-02_procurement_intelligence/08_CA720_MARKET_SHOCK_REPORT.md",
+      "MOW-MAD by 2027-03-24 via CMN (Royal Air Maroc)",
+      "Budapest hotel 2027-02-12..14 (Novotel Budapest City, Benczur Hotel)",
+      "PVG-MOW 2027-03-16 (payer Dmitriy; nonstop preferred)"
+    ],
+    "watchlist_p1": [
+      "Beijing hotel 2027-02-15..19",
+      "Nanjing hotel 2027-02-19..21 (Lantern Festival 20/02)",
+      "Shanghai base 2027-03-08..16 (8n, 2 adults)",
+      "Shanghai birthday 2027-03-14..15 (see config/hotel_watchlist.json)",
+      "MOW-MAD arrive <= 2027-03-24"
+    ],
+    "watchlist_p2": [
+      "NKG-Fujian",
+      "NKG-CAN",
+      "Fujian-CAN",
+      "CAN-SZX",
+      "SZX-SHA",
+      "CAN-SHA",
+      "KWL-SHA (air vs HSR)"
+    ],
+    "closed_watchlist": [
+      {
+        "item": "MAD-BUD 2027-02-12 FR6713 vs IB869",
+        "closed": "2026-12-02",
+        "reason": "PURCHASED_CONFIRMED FR6713 Plus",
+        "buy_alerts": "disabled",
+        "history": "kept in data/observations/price_observations.jsonl"
+      }
+    ],
+    "budget_targets_ca720_usd": {
+      "exceptional": "<450",
+      "highly_attractive": "450-475",
+      "attractive": "475-500",
+      "monitor": "500-550",
+      "investigate": ">550",
+      "calibration": "provisional, user-defined, not statistically calibrated"
+    },
+    "ca720_operating_days_observed": "Thu-Sun (11,12,13,14,19,20,21 Feb 2027 seen on Google Flights 2026-12-02)",
+    "policy_profile": "config/profiles/qualit_personal.json",
+    "procurement_register": "config/procurement.json",
+    "anchor_change_rule": "Fixed anchors change only with explicit user approval after showing implications.",
+    "stops": [
+      {
+        "city": "Madrid",
+        "from": "2027-02-11",
+        "to": "2027-02-12",
+        "nights": 0,
+        "inbound": {
+          "label": "CA898 GRU → MAD",
+          "dep": "2027-02-11T08:25",
+          "arr": "2027-02-11T22:35",
+          "procurement_id": "CA898-CA897"
+        },
+        "note": "Night in Madrid before FR6713 (accepted exception EXC-001: separate tickets). Airport hotel not booked."
+      },
+      {
+        "city": "Budapest",
+        "from": "2027-02-12",
+        "to": "2027-02-14",
+        "nights": 2,
+        "mandatory": true,
+        "inbound": {
+          "label": "FR6713 MAD T1 → BUD T2 · 20 kg",
+          "dep": "2027-02-12T06:00",
+          "arr": "2027-02-12T09:10",
+          "procurement_id": "FR6713"
+        },
+        "stay_procurement_id": "HOTEL-BUD",
+        "note": "Hotel open: Novotel Budapest City (pool, sauna) or Benczur."
+      },
+      {
+        "city": "Beijing",
+        "from": "2027-02-15",
+        "to": "2027-02-19",
+        "nights": 4,
+        "inbound": {
+          "label": "CA720 BUD → PEK nonstop · 23 kg",
+          "dep": "2027-02-14T19:35",
+          "arr": "2027-02-15T11:40",
+          "procurement_id": "CA720"
+        },
+        "note": "Top-priority acquisition; buy trigger USD 550 or less."
+      },
+      {
+        "city": "Nanjing",
+        "from": "2027-02-19",
+        "to": "2027-02-21",
+        "nights": 2,
+        "inbound": {
+          "label": "Beijing → Nanjing (high-speed rail or flight)",
+          "procurement_id": null
+        },
+        "note": "Lantern Festival 20 Feb."
+      },
+      {
+        "city": "Southern China",
+        "from": "2027-02-21",
+        "to": "2027-03-08",
+        "nights": 15,
+        "inbound": {
+          "label": "Nanjing → south (to define)",
+          "procurement_id": null
+        },
+        "note": "Flexible: Shenzhen (~2 days), Guangzhou, Conghua, Fujian cherry gardens, Guilin/Yangshuo. Few bases, recovery days."
+      },
+      {
+        "city": "Shanghai",
+        "from": "2027-03-08",
+        "to": "2027-03-16",
+        "nights": 8,
+        "pax": 2,
+        "birthday": "2027-03-14",
+        "inbound": {
+          "label": "South → Shanghai (to define)",
+          "procurement_id": null
+        },
+        "stay_procurement_id": "HOTEL-SHA",
+        "note": "Fixed period. Birthday 14 March: premium room 14–15 (watchlist)."
+      },
+      {
+        "city": "Moscow",
+        "from": "2027-03-16",
+        "to": "2027-03-22",
+        "nights": 6,
+        "hosted": true,
+        "inbound": {
+          "label": "PVG → SVO (nonstop preferred)",
+          "dep": "2027-03-16",
+          "procurement_id": "PVG-MOW"
+        },
+        "stay_procurement_id": "MOSCOW-STAY",
+        "note": "Stay 96–168 h from arrival. Flight paid by Dmitriy."
+      },
+      {
+        "city": "Madrid",
+        "from": "2027-03-22",
+        "to": "2027-03-25",
+        "nights": 3,
+        "inbound": {
+          "label": "SVO → CMN → MAD (Royal Air Maroc preferred)",
+          "dep": "2027-03-22",
+          "procurement_id": "MOW-MAD"
+        },
+        "note": "Arrive by 24 March at the latest."
+      },
+      {
+        "city": "São Paulo",
+        "from": "2027-03-26",
+        "to": null,
+        "nights": null,
+        "inbound": {
+          "label": "CA897 MAD → GRU",
+          "dep": "2027-03-25T22:30",
+          "arr": "2027-03-26T05:30",
+          "procurement_id": "CA898-CA897"
+        },
+        "note": "Home."
+      }
+    ]
   }
 }

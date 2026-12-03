@@ -82,7 +82,16 @@ def load_legs(conn, cfg, providers=("serpapi", "browser", "manual"), keep=None, 
                 r["flight_numbers"] or "", r["dep_local"], r["arr_local"], r["searched_at"], r["provider"], _via(r["raw_json"]), (r["price"], r["currency"]), _bags(r["raw_json"])))
     legs = defaultdict(list)
     for (o, _d, _day), items in by_key.items():
-        legs[o].extend(sorted(items, key=lambda l: l.price)[: keep or s["keep_cheapest_per_route_date"]])
+        kept = sorted(items, key=lambda l: l.price)[: keep or s["keep_cheapest_per_route_date"]]
+        # Quali-T: never let price-only truncation silently drop the best nonstop or the fastest leg of a route-day
+        # (e.g. CA720 BUD-PEK lost behind two cheaper one-stops). Added legs are extra candidates, not re-ranked.
+        if s.get("keep_quality_legs", True):
+            nonstop = [l for l in items if l.stops == 0]
+            extra = ([min(nonstop, key=lambda l: l.price)] if nonstop else []) + [min(items, key=lambda l: l.arr_utc - l.dep_utc)]
+            for l in extra:
+                if not any(l is k for k in kept):
+                    kept.append(l)
+        legs[o].extend(kept)
     return legs
 
 

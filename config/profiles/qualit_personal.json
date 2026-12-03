@@ -1,0 +1,62 @@
+{
+  "profile": "qualit_personal",
+  "version": "1.0.0",
+  "effective_from": "2026-12-02",
+  "_doc": "ORBIX Quali-T personal travel policy. Hard constraints reject; soft preferences only rank. Exclusions are personal preferences, NOT safety statements. Never relax a hard constraint silently: exceptions must be listed in accepted_exceptions.",
+  "hard": {
+    "max_total_duration_min": 1440,
+    "max_connections_international": 1,
+    "max_connection_minutes": 480,
+    "reject_unprotected_self_transfer": true,
+    "reject_airport_change": true,
+    "reject_overnight_airport_layover": true,
+    "overnight_window_local": ["00:00", "06:00"],
+    "overnight_layover_min_minutes": 180,
+    "min_checked_kg_international": 20,
+    "excluded_transit_countries": ["JO"],
+    "excluded_transit_airports": ["AMM", "AQJ", "ADJ"],
+    "_exclusion_note": "Jordan excluded as a personal transit preference (2026-12-02); not a factual safety claim."
+  },
+  "connections": {
+    "min_protected_minutes": 75,
+    "max_reasonable_minutes": 300,
+    "_note": "Below min -> CONNECTION_TIME_RISK (CONDITIONAL). Above max -> burden penalty; above the overnight rule -> rejected."
+  },
+  "soft": {
+    "prefer_nonstop": true,
+    "prefer_checked_kg": 23,
+    "preferred_arrival_local": ["07:00", "15:00"],
+    "avoid_departure_before_local": "06:00",
+    "avoid_arrival_after_local": "23:00"
+  },
+  "burden_weights": {
+    "_doc": "Burden points (higher = worse). Transparent defaults, editable; not a claim about the user's exact preferences.",
+    "per_elapsed_hour": 1.0,
+    "per_transit_hour": 1.5,
+    "per_connection": 3.0,
+    "airport_change": 6.0,
+    "separate_ticket": 4.0,
+    "sleep_disruption_departure_00_06": 3.0,
+    "late_arrival_after_23": 2.0,
+    "baggage_recheck": 2.0
+  },
+  "value_usd_per_burden_point": 10,
+  "willingness_to_pay": {
+    "_doc": "Default quality-premium thresholds (editable). A premium is 'worth it' when cost per hour saved <= usd_per_hour_saved OR it removes an eligibility problem.",
+    "usd_per_hour_saved": 25,
+    "usd_per_connection_removed": 60,
+    "max_premium_pct_soft": 35
+  },
+  "segment_overrides": {
+    "BUD-PEK": {"require_nonstop_preferred": true, "target_flight": "CA720", "origin_is_stay": true},
+    "MOW-MAD": {"preferred_carrier": "AT", "preferred_via": "CMN", "max_total_duration_min": 1440, "arrive_by": "2027-03-24"},
+    "PVG-MOW": {"prefer_nonstop": true}
+  },
+  "accepted_exceptions": [
+    {"id": "EXC-001", "segments": ["CA898 GRU-MAD 2027-02-11 22:35", "FR6713 MAD-BUD 2027-02-12 06:00"],
+     "breaks": ["UNPROTECTED_SELF_TRANSFER", "OVERNIGHT_AIRPORT_LAYOVER"],
+     "status": "ACCEPTED_EXCEPTION", "reason": "Both tickets already purchased (legacy decision, 2026-12-02)",
+     "mitigations": ["airport hotel near MAD for the ~5 h night (cost not yet quoted)", "check whether CA898 arrives at T1 or T4 and plan the transfer to T1 (FR6713 departs T1)", "keep FR6713 change option in mind if CA898 is delayed"],
+     "does_not_relax_future_searches": true}
+  ]
+}

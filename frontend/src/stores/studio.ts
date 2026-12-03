@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { api } from '@/services/api/client';
 import { fetchState } from '@/services/api/queries';
 import { scenarioFromLegs, addChild as addChildTo, branchToScenario, duplicateScenario as dupScenario, makeScenario, removeNode as removeNodeFrom } from '@/lib/tree';
-import type { Leg, Meta, PersistedState, Prefs, Scenario } from '@/types';
+import type { ExploreMark, Leg, Meta, PersistedState, Prefs, Scenario } from '@/types';
 
 export const DEFAULT_PREFS: Prefs = {
   budget: 2700, budgetCurrency: 'USD', currency: 'USD', lodging: 'budget', includePurchased: false, protectBirthday: true, russiaFirst: false, ranking: 'cheapest', strict: false, theme: 'light',
@@ -13,12 +13,15 @@ export const DEFAULT_PREFS: Prefs = {
 interface Studio {
   ready: boolean; userId: string; viewing: string; viewOnly: boolean;
   prefs: Prefs; scenarios: Scenario[]; activeId: string; compare: { sid: string; nid: string }[]; history: { t: number; text: string }[]; hotel: Record<string, number>;
+  explore: Record<string, ExploreMark>;
   undo: { sid: string; scenario: Scenario } | null;
   // actions
   hydrate(userId: string, meta: Meta, st: PersistedState | null): void;
   openWorkspace(userId: string, me: string, meta: Meta): Promise<void>;
   setPref<K extends keyof Prefs>(k: K, v: Prefs[K]): void;
   setHotel(city: string, v: number | null): void;
+  /** Explore item status/notes (saved, shortlisted...). Never touches the itinerary. null removes the mark. */
+  setExploreMark(id: string, mark: Omit<ExploreMark, 't'> | null): void;
   addLeg(parentId: string, leg: Leg, warn?: string[]): void;
   removeNode(nid: string): void;
   undoRemove(): void;
@@ -33,7 +36,7 @@ interface Studio {
   switchScenario(id: string): void;
   togglePin(sid: string, nid: string): boolean;
   openTrip(name: string, legs: Leg[]): void;
-  /** Adds a ready-made scenario (e.g. a Sacred Atlas alternative) WITHOUT touching or switching away from the active one. */
+  /** Adds a ready-made scenario WITHOUT touching or switching away from the active one. */
   addScenario(sc: Scenario, text: string): boolean;
   reset(): void;
 }
@@ -44,7 +47,7 @@ const log = (s: Studio, text: string) => [...s.history, { t: Date.now(), text }]
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
 let pending = false;
-function snapshotOf(s: Studio): PersistedState { return { v: 1, prefs: s.prefs, scenarios: s.scenarios, activeId: s.activeId, compare: s.compare, history: s.history.slice(-60), hotel: s.hotel }; }
+function snapshotOf(s: Studio): PersistedState { return { v: 1, prefs: s.prefs, scenarios: s.scenarios, activeId: s.activeId, compare: s.compare, history: s.history.slice(-60), hotel: s.hotel, explore: s.explore }; }
 /** Writes a pending change right away (tab hidden or closing); keepalive lets the request outlive the page. */
 export function flushState() {
   const s = useStudio.getState();
@@ -86,7 +89,7 @@ export const useStudio = create<Studio>((set, get) => {
 
   return {
     ready: false, userId: 'local', viewing: 'local', viewOnly: false,
-    prefs: DEFAULT_PREFS, scenarios: [], activeId: '', compare: [], history: [], hotel: {}, undo: null,
+    prefs: DEFAULT_PREFS, scenarios: [], activeId: '', compare: [], history: [], hotel: {}, explore: {}, undo: null,
 
     hydrate(userId, meta, st) {
       let saved = st;
@@ -98,10 +101,10 @@ export const useStudio = create<Studio>((set, get) => {
         const prefs = { ...DEFAULT_PREFS, ...saved.prefs };
         if (legacy) { prefs.budget = prefs.budget / (meta.fx.latest.BRL || 1); prefs.budgetCurrency = 'USD'; }
         const activeId = saved.scenarios.some((x) => x.id === saved.activeId) ? saved.activeId : saved.scenarios[0]!.id;
-        set({ ready: true, userId, viewing: userId, viewOnly: false, prefs, scenarios: saved.scenarios, activeId, compare: saved.compare ?? [], history: saved.history ?? [], hotel: saved.hotel ?? {}, undo: null });
+        set({ ready: true, userId, viewing: userId, viewOnly: false, prefs, scenarios: saved.scenarios, activeId, compare: saved.compare ?? [], history: saved.history ?? [], hotel: saved.hotel ?? {}, explore: saved.explore ?? {}, undo: null });
       } else {
         const sc = makeScenario('Exploration 1');
-        set({ ready: true, userId, viewing: userId, viewOnly: false, prefs: { ...DEFAULT_PREFS, budget: Math.round(meta.default_budget) }, scenarios: [sc], activeId: sc.id, compare: [], history: [], hotel: {}, undo: null });
+        set({ ready: true, userId, viewing: userId, viewOnly: false, prefs: { ...DEFAULT_PREFS, budget: Math.round(meta.default_budget) }, scenarios: [sc], activeId: sc.id, compare: [], history: [], hotel: {}, explore: {}, undo: null });
       }
     },
 
@@ -112,13 +115,18 @@ export const useStudio = create<Studio>((set, get) => {
       const keep = { currency: get().prefs.currency, theme: get().prefs.theme, lodging: get().prefs.lodging };
       if (st?.scenarios?.length) {
         const prefs = { ...DEFAULT_PREFS, ...st.prefs, ...(mine ? {} : keep) };
-        set({ viewing: target, viewOnly: !mine, prefs, scenarios: st.scenarios, activeId: st.scenarios.some((x) => x.id === st.activeId) ? st.activeId : st.scenarios[0]!.id, compare: st.compare ?? [], history: st.history ?? [], hotel: st.hotel ?? {}, undo: null });
+        set({ viewing: target, viewOnly: !mine, prefs, scenarios: st.scenarios, activeId: st.scenarios.some((x) => x.id === st.activeId) ? st.activeId : st.scenarios[0]!.id, compare: st.compare ?? [], history: st.history ?? [], hotel: st.hotel ?? {}, explore: st.explore ?? {}, undo: null });
       } else {
         const sc = makeScenario(mine ? 'Exploration 1' : 'No plans yet');
-        set({ viewing: target, viewOnly: !mine, scenarios: [sc], activeId: sc.id, compare: [], history: [], hotel: {}, undo: null });
+        set({ viewing: target, viewOnly: !mine, scenarios: [sc], activeId: sc.id, compare: [], history: [], hotel: {}, explore: {}, undo: null });
       }
     },
 
+    setExploreMark(id, mark) {
+      if (get().viewOnly) return;
+      set((s) => { const next = { ...s.explore }; if (mark) next[id] = { ...mark, t: Date.now() }; else delete next[id]; return { explore: next }; });
+      persist(get);
+    },
     setPref(k, v) { set((s) => ({ prefs: { ...s.prefs, [k]: v } })); persist(get); },
     setHotel(city, v) { mutate((s) => { const hotel = { ...s.hotel }; if (v == null || Number.isNaN(v)) delete hotel[city]; else hotel[city] = v; return { hotel }; }); },
 

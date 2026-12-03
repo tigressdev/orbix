@@ -206,6 +206,51 @@ def cmd_serve(a, cfg):
     serve(a.port, a.demo)
 
 
+def cmd_intel(a, cfg):
+    from .intel import audit
+    r = audit.run(a.out, make_zip=not a.no_zip, with_tests=not a.no_tests)
+    passed = sum(t["status"] == "PASS" for t in r["tests"])
+    print(f"Artifacts: {r['out']}\nObservations: {r['obs']}  series: {r['series']}  with deltas: {r['deltas']}  reversals: {r['reversals']}")
+    print(f"Itinerary candidates: {r['routes']}\nTests: {passed}/{len(r['tests'])} passed" + (f"\nZIP: {r['zip']}" if r["zip"] else ""))
+
+
+def cmd_packages(a, cfg):
+    """Phase III: Trip.com Flight+Hotel intelligence from browser observations (data/packages/tripcom_*.json)."""
+    import json as _j
+    from .intel import tripcom, phase3_report
+    if a.urls:
+        for q in tripcom.hub_queue(a.hub or "BUD", tuple(a.currency)):
+            print(f"[{q['kind']}] {q['route']} {q['date']} {q['currency']}  ({q['accept_when']})\n  {q['url']}")
+        return
+    r = phase3_report.build()
+    phase3_report.write_manifest()
+    rows = r["combos"] if not a.hub else [c for c in r["combos"] if f"-{a.hub}-" in c["corridor"]]
+    print(f"Artifacts: {r['out']}\nDouble-package corridors: {len(rows)}  Pareto: {len(r['front'])}")
+    for c in sorted(rows, key=lambda c: c["total_known_brl"])[: a.top]:
+        print(f"  BRL {c['total_known_brl']:>6}  {c['feeder']:<16} {c['eu_hotel'][:24]:<24} -> {c['intercontinental']:<28} {c['bj_hotel'][:30]:<30} "
+              f"{c['china_window']:<17} useful_h={c['usable_tourism_hours']}")
+
+
+def cmd_ca720(a, cfg):
+    """CA720 BUD-PEK snapshot via SerpApi (needs SERPAPI_KEY; each date = 1 billed search) or alert check of a price."""
+    from .intel import ca720_watch as W
+    if a.check is not None:
+        print(W.alerts(a.check, a.prev) or "no alert")
+        return
+    dates = a.dates or [W.PRIMARY]
+    if len(dates) > a.max_searches:
+        raise SystemExit(f"{len(dates)} dates > --max-searches {a.max_searches}")
+    lines, added = W.check_and_log(W.serpapi_snapshot(dates))
+    print("\n".join(lines) + f"\nappended {added}")
+
+
+def cmd_preferred(a, cfg):
+    import json as _j
+    from .intel import phase3, phase3_report
+    flights, _, _ = phase3.load()
+    print(_j.dumps(phase3_report.watchlist(flights), indent=2, default=str))
+
+
 def cmd_demo(a, cfg):
     """Seed SYNTHETIC offers into data/demo.sqlite and print the ranking. Not real fares."""
     a.provider, a.budget, a.demo = "fixture", 100000, True
@@ -261,6 +306,24 @@ def main():
     sv.add_argument("--port", type=int, default=8765)
     sv.add_argument("--demo", action="store_true")
     sv.set_defaults(fn=cmd_serve)
+    it = sub.add_parser("intel", help="Travel Intelligence audit: normalize evidence, opportunities, FX, routes; writes artifacts/audit/...")
+    it.add_argument("--out", help="output directory (default artifacts/audit/2026-11-30_travel_intelligence_upgrade)")
+    it.add_argument("--no-zip", action="store_true")
+    it.add_argument("--no-tests", action="store_true")
+    it.set_defaults(fn=cmd_intel)
+    pk = sub.add_parser("packages", help="Phase III Flight+Hotel package intelligence (Trip.com observations) -> artifacts/audit/2026-12-01_package_intelligence")
+    pk.add_argument("--hub", help="filter/plan by hub, e.g. BUD")
+    pk.add_argument("--urls", action="store_true", help="print the browser collection queue (verified URL builder) instead of building")
+    pk.add_argument("--currency", nargs="*", default=["BRL"])
+    pk.add_argument("--top", type=int, default=12)
+    pk.set_defaults(fn=cmd_packages)
+    sub.add_parser("preferred-flights", help="preferred flight watchlist").set_defaults(fn=cmd_preferred)
+    cw = sub.add_parser("ca720", help="CA720 BUD-PEK USD snapshot via SerpApi (billed) or --check PRICE [--prev P] for alert rules")
+    cw.add_argument("--dates", nargs="*", help="default 2027-02-14; controls: 2027-02-13 2027-02-19 2027-02-21")
+    cw.add_argument("--max-searches", type=int, default=int(os.getenv("CA720_MAX_SEARCHES", "1")))
+    cw.add_argument("--check", type=float)
+    cw.add_argument("--prev", type=float)
+    cw.set_defaults(fn=cmd_ca720)
     a = p.parse_args()
     a.demo = getattr(a, "demo", False)
     a.fn(a, load_config())

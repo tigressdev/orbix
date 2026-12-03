@@ -1,0 +1,505 @@
+{
+ "_doc": "Same-day snapshots on trip.com (en-XX). Morning = evidence A3/C1, evening = evidence M1. Times = page clock BRT.",
+ "observations": [
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CA720 BUD-PEK 2027-02-14 19:35 nonstop 23kg",
+   "cur": "BRL",
+   "price": 3014,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CA720 BUD-PEK 2027-02-14 19:35 nonstop 23kg",
+   "cur": "BRL",
+   "price": 3004,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CA720 BUD-PEK 2027-02-13 19:35 nonstop 23kg",
+   "cur": "BRL",
+   "price": 2851,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CA720 BUD-PEK 2027-02-13 19:35 nonstop 23kg",
+   "cur": "BRL",
+   "price": 2861,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:1x-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CA720 BUD-PEK 2027-02-13 19:35 nonstop 23kg",
+   "cur": "USD",
+   "price": 511,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CA720 BUD-PEK 2027-02-13 19:35 nonstop 23kg",
+   "cur": "USD",
+   "price": 512,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "LH/CA BUD-MUC-PEK 2027-02-14 07:50",
+   "cur": "BRL",
+   "price": 3071,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "LH/CA BUD-MUC-PEK 2027-02-14 07:50",
+   "cur": "BRL",
+   "price": 3057,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "LH/CA BUD-FRA-PEK 2027-02-14 10:00",
+   "cur": "BRL",
+   "price": 3104,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "LH/CA BUD-FRA-PEK 2027-02-14 10:00",
+   "cur": "BRL",
+   "price": 3090,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "EK BUD-DXB-PEK 2027-02-14 15:10",
+   "cur": "BRL",
+   "price": 3765,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "EK BUD-DXB-PEK 2027-02-14 15:10",
+   "cur": "BRL",
+   "price": 3685,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "TK BUD-IST-PEK 2027-02-14 09:10",
+   "cur": "BRL",
+   "price": 3619,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "TK BUD-IST-PEK 2027-02-14 09:10",
+   "cur": "BRL",
+   "price": 3604,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "FM/MU BUD-PVG-PEK 2027-02-14 11:30",
+   "cur": "BRL",
+   "price": 4391,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "FM/MU BUD-PVG-PEK 2027-02-14 11:30",
+   "cur": "BRL",
+   "price": 4377,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "W6/OM BUD-IST-ULN-PEK 2027-02-14 05:00 self-transfer",
+   "cur": "BRL",
+   "price": 2495,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "W6/OM BUD-IST-ULN-PEK 2027-02-14 05:00 self-transfer",
+   "cur": "BRL",
+   "price": 2482,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "SN/CA BUD-BRU-PEK 2027-02-13 06:20",
+   "cur": "BRL",
+   "price": 2926,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "SN/CA BUD-BRU-PEK 2027-02-13 06:20",
+   "cur": "BRL",
+   "price": 2933,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:1x-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "SN/CA BUD-BRU-PEK 2027-02-13 06:20",
+   "cur": "USD",
+   "price": 526,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "SN/CA BUD-BRU-PEK 2027-02-13 06:20",
+   "cur": "USD",
+   "price": 525,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CZ PVG-WUH-SVO 2027-03-16 10:45",
+   "cur": "BRL",
+   "price": 1874,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CZ PVG-WUH-SVO 2027-03-16 10:45",
+   "cur": "BRL",
+   "price": 1844,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CZ SHA-URC-SVO 2027-03-16 08:40",
+   "cur": "BRL",
+   "price": 1975,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CZ SHA-URC-SVO 2027-03-16 08:40",
+   "cur": "BRL",
+   "price": 1943,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "DV PVG-CIT-VKO 2027-03-16 06:00 (Scat)",
+   "cur": "BRL",
+   "price": 1998,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "DV PVG-CIT-VKO 2027-03-16 06:00 (Scat)",
+   "cur": "BRL",
+   "price": 1664,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CZ PVG-PEK-SVO 2027-03-16 08:10",
+   "cur": "BRL",
+   "price": 2143,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CZ PVG-PEK-SVO 2027-03-16 08:10",
+   "cur": "BRL",
+   "price": 2108,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CA PVG-PEK-SVO 2027-03-16 09:30",
+   "cur": "BRL",
+   "price": 2504,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "CA PVG-PEK-SVO 2027-03-16 09:30",
+   "cur": "BRL",
+   "price": 2508,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "MU PVG-SVO 2027-03-16 11:50 nonstop",
+   "cur": "BRL",
+   "price": 3500,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "MU PVG-SVO 2027-03-16 11:50 nonstop",
+   "cur": "BRL",
+   "price": 3443,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "MU PVG-SVO 2027-03-16 09:25 nonstop",
+   "cur": "BRL",
+   "price": 3500,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "MU PVG-SVO 2027-03-16 09:25 nonstop",
+   "cur": "BRL",
+   "price": 3443,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "SU PVG-SVO 2027-03-16 11:45 nonstop",
+   "cur": "BRL",
+   "price": 3783,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "EXACT_FLIGHT",
+   "product": "SU PVG-SVO 2027-03-16 11:45 nonstop",
+   "cur": "BRL",
+   "price": 3737,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "BEST_ROUTE_PRICE",
+   "product": "BUD-BJS 2027-02-14 cheapest any",
+   "cur": "BRL",
+   "price": 2495,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "BEST_ROUTE_PRICE",
+   "product": "BUD-BJS 2027-02-14 cheapest any",
+   "cur": "BRL",
+   "price": 2482,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "BEST_ROUTE_PRICE",
+   "product": "BUD-BJS 2027-02-13 cheapest any",
+   "cur": "BRL",
+   "price": 2495,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "BEST_ROUTE_PRICE",
+   "product": "BUD-BJS 2027-02-13 cheapest any",
+   "cur": "BRL",
+   "price": 2519,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:1x-03:00",
+   "match": "BEST_ROUTE_PRICE",
+   "product": "BUD-BJS 2027-02-13 cheapest any",
+   "cur": "USD",
+   "price": 448,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "BEST_ROUTE_PRICE",
+   "product": "BUD-BJS 2027-02-13 cheapest any",
+   "cur": "USD",
+   "price": 451,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "BEST_ROUTE_PRICE",
+   "product": "SHA-MOW 2027-03-16 cheapest any",
+   "cur": "BRL",
+   "price": 1874,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "BEST_ROUTE_PRICE",
+   "product": "SHA-MOW 2027-03-16 cheapest any",
+   "cur": "BRL",
+   "price": 1664,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:03-03:00",
+   "match": "BEST_QUALIFIED",
+   "product": "BUD-BJS 2027-02-14 best nonstop 23kg",
+   "cur": "BRL",
+   "price": 3014,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:37-03:00",
+   "match": "BEST_QUALIFIED",
+   "product": "BUD-BJS 2027-02-14 best nonstop 23kg",
+   "cur": "BRL",
+   "price": 3004,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "morning",
+   "t": "2026-12-01T09:04-03:00",
+   "match": "BEST_QUALIFIED",
+   "product": "PVG-SVO 2027-03-16 best nonstop",
+   "cur": "BRL",
+   "price": 3500,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  },
+  {
+   "snap": "evening",
+   "t": "2026-12-01T19:38-03:00",
+   "match": "BEST_QUALIFIED",
+   "product": "PVG-SVO 2027-03-16 best nonstop",
+   "cur": "BRL",
+   "price": 3443,
+   "source": "trip.com en-XX flights list",
+   "note": ""
+  }
+ ]
+}

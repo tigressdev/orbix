@@ -81,7 +81,7 @@ export function branchToScenario(sc: Scenario, nid: string, name: string): Scena
 
 export const leaves = (sc: Scenario) => Object.values(sc.nodes).filter((n) => !n.children.length && n.leg);
 
-/** A plan built from a ready-made list of legs (for example an Insights recommendation opened in the studio). */
+/** A plan built from a ready-made list of legs. */
 export function scenarioFromLegs(name: string, legs: Leg[]): Scenario {
   const sc = makeScenario(name);
   let parent = sc.nodes[sc.rootId]!;
