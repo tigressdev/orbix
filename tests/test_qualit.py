@@ -186,3 +186,49 @@ class ConciergeEndpoint(unittest.TestCase):
         self.assertTrue(all(o["status"] != "REJECTED" for o in bud["options"][:bud["counts"]["QUALIFIED"] + bud["counts"]["CONDITIONAL"]]))
         svo = next(r for r in d["routes"] if r["route"].startswith("SVO-MAD"))
         self.assertNotIn("SVOMAD-JU-40h", [p["id"] for p in svo["picks"]])
+
+
+class ExploreCatalog(unittest.TestCase):
+    def setUp(self):
+        from flightintel.intel import explore as E
+        self.E = E
+        self.d = E.build()
+
+    def test_relations_follow_the_itinerary(self):
+        rel = {x["id"]: x["relation"] for x in self.d["destinations"]}
+        self.assertEqual(rel["budapest"], "CONFIRMED")          # FR6713 purchased
+        self.assertEqual(rel["beijing"], "PLANNED")             # CA720 still open
+        self.assertEqual(rel["shenzhen"], "FLEXIBLE_WINDOW")
+        self.assertEqual(rel["hangzhou"], "NEARBY_EXCURSION")
+        self.assertEqual(rel["shanghai"], "SPECIAL_OCCASION")
+        self.assertEqual(rel["singapore"], "OPPORTUNISTIC")
+
+    def test_nightly_headline_never_becomes_a_total(self):
+        nov = next(h for h in self.d["hotels"] if h["id"] == "novotel-budapest-city")
+        member = next(o for o in nov["observations"] if o["kind"] == "member")
+        self.assertIsNone(member["total"]); self.assertEqual(member["price_basis"], "NIGHTLY_HEADLINE")
+        public = [o for o in nov["observations"] if o["kind"] == "public"]
+        self.assertTrue(all(o["price_basis"] == "STAY_TOTAL" and o["per_night"] == o["total"] / 2 for o in public))
+        self.assertTrue(all(o["verified"] == "VERIFIED" for o in public))
+
+    def test_room_level_fit_ignores_property_tags(self):
+        puyan = next(h for h in self.d["hotels"] if h["id"] == "bund-puyan")
+        self.assertEqual(puyan["fit"]["verified"] + puyan["fit"]["reported"], 0)   # "views of the Bund" is property-level only
+        h05 = next(h for h in self.d["hotels"] if h["id"] == "msg-top-of-bund-hermes-05")
+        self.assertEqual(h05["fit"]["verified"], 0); self.assertGreaterEqual(h05["fit"]["reported"], 2)
+
+    def test_bundle_keeps_unknown_costs_apart(self):
+        b = next(x for x in self.d["bundles"] if x["id"] == "birthday-apartment-plus")
+        self.assertEqual(b["known_total_by_currency"], {"EUR": 305}); self.assertFalse(b["complete"])
+        self.assertEqual(len(b["unknown_components"]), 3)
+
+    def test_southern_scenarios(self):
+        for s in self.d["southern"]["scenarios"]:
+            m = s["metrics"]
+            self.assertTrue(m["fits_window"]); self.assertEqual(m["intercity_transfers"], m["hotel_changes"] + 2)
+            self.assertIsNone(m["transfer_time"]); self.assertTrue(m["shenzhen_two_full_days"])
+
+    def test_endpoints_registered(self):
+        from flightintel.webapp import INTEL_ROUTES
+        self.assertEqual(INTEL_ROUTES["/api/intel/explore"], "explore")
+        self.assertEqual(INTEL_ROUTES["/api/intel/plan"], "plan")

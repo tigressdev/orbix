@@ -13,10 +13,7 @@ const ExplorePage = lazy(() => import('@/features/explore/ExplorePage'));
 const AtlasPage = lazy(() => import('@/features/atlas/AtlasPage'));
 const PulsePage = lazy(() => import('@/features/price-pulse/PulsePage'));
 const MorePage = lazy(() => import('@/features/preferences/MorePage'));
-const ScenariosPage = lazy(() => import('@/features/compare/ScenariosPage'));
-const InsightsPage = lazy(() => import('@/features/insights/InsightsPage'));
 const PreferencesPage = lazy(() => import('@/features/preferences/PreferencesPage'));
-const SacredAtlasPage = lazy(() => import('@/features/sacred-atlas/SacredAtlasPage'));
 const IntelPage = lazy(() => import('@/features/intel/IntelPage'));
 const ConciergePage = lazy(() => import('@/features/concierge/ConciergePage'));
 
@@ -52,10 +49,7 @@ export default function App() {
             <Route path="atlas" element={<AtlasPage />} />
             <Route path="pulse" element={<PulsePage />} />
             <Route path="more" element={<MorePage />} />
-            <Route path="more/scenarios" element={<ScenariosPage />} />
-            <Route path="more/insights" element={<InsightsPage />} />
             <Route path="more/preferences" element={<PreferencesPage />} />
-            <Route path="more/sacred" element={<SacredAtlasPage />} />
             <Route path="more/intel" element={<IntelPage />} />
             <Route path="more/concierge" element={<ConciergePage />} />
             <Route path="*" element={<JourneyPage />} />

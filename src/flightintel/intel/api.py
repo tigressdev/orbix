@@ -253,3 +253,17 @@ def concierge():
                                 "wtp_usd_per_hour": policy["willingness_to_pay"]["usd_per_hour_saved"]},
                      "routes": routes, "coverage": coverage,
                      "note": "Prices are list prices from browser reads (not checkout-verified). Missing data lowers confidence; it never helps a score."})
+
+
+# ---------------------------------------------------------------- Journey master plan
+def plan():
+    """Defined trip plan (stops, inbound legs, booking status, payer). No amounts."""
+    from .plan import view
+    return jsonable(view())
+
+
+# ---------------------------------------------------------------- Quali-T Explore
+def explore():
+    """Explore catalog joined with the itinerary: relations, hotel observations, collections, bundles, southern scenarios."""
+    from .explore import build
+    return jsonable(build())

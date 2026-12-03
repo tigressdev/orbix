@@ -4,6 +4,7 @@ const noOverflow = async (page: Page) => expect(await page.evaluate(() => docume
 const budgetText = (page: Page) => page.getByRole('button', { name: /Journey budget/ }).first().innerText();
 
 async function addBeijing(page: Page) {
+  await page.getByText('Exploration workspace').click();                                    // the free-form workspace is collapsed under the defined itinerary
   await page.getByRole('button', { name: 'Explore next' }).click();
   const sheet = page.getByRole('dialog', { name: 'Where next?' });
   await expect(sheet).toBeVisible();
@@ -34,18 +35,6 @@ test('journey 1: add a destination, pick a flight; timeline, budget and map upda
   await page.screenshot({ path: `e2e/shots/journey-after-add-${info.project.name}.png`, fullPage: false });
 });
 
-test('journey 2: two scenarios keep independent budgets', async ({ page }) => {
-  await addBeijing(page);
-  await expect.poll(async () => budgetText(page)).not.toContain('$0 /');
-  await page.goto('/more/scenarios');
-  await page.getByRole('button', { name: 'New' }).click();
-  await expect.poll(async () => budgetText(page)).toContain('$0 /');                         // the new scenario starts empty
-  await page.getByRole('button', { name: 'Open', exact: true }).first().click();                          // back to the first one
-  await expect.poll(async () => budgetText(page)).not.toContain('$0 /');
-  await expect(page.getByText('Scenario A')).toBeVisible();
-  await expect(page.getByText('Scenario B')).toBeVisible();
-});
-
 test('journey 3: price pulse shows freshness and honest trend states', async ({ page }, info) => {
   await page.goto('/pulse');
   await expect(page.getByRole('heading', { name: 'Where prices are moving' })).toBeVisible();
@@ -69,7 +58,7 @@ test('journey 4: the itinerary survives a reload', async ({ page }) => {
 
 test('journey 5: every tab, the bottom sheet and the map, without horizontal overflow', async ({ page }, info) => {
   const mobile = (page.viewportSize()?.width ?? 1440) < 1024;
-  for (const [path, heading] of [['/', 'Across continents.'], ['/explore', 'Where next?'], ['/atlas', 'Explore geographically'], ['/pulse', 'Where prices are moving'], ['/more', 'Everything else'], ['/more/scenarios', 'Branches'], ['/more/insights', 'Why a route is worth it'], ['/more/preferences', 'Your assumptions']] as const) {
+  for (const [path, heading] of [['/', 'Across continents.'], ['/explore', 'Places worth your time.'], ['/atlas', 'Explore geographically'], ['/pulse', 'Where prices are moving'], ['/more', 'Everything else'], ['/more/concierge', 'Flight concierge'], ['/more/preferences', 'Your assumptions']] as const) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: heading }).first()).toBeVisible();
     await noOverflow(page);
@@ -106,7 +95,7 @@ test('moscow stays visible and explains why it is locked', async ({ page }) => {
 for (const width of [320, 360, 375, 390, 430, 768, 1024, 1440]) {
   test(`no horizontal overflow at ${width}px on every page`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 700 ? 800 : 900 });
-    for (const path of ['/', '/explore', '/atlas', '/pulse', '/more', '/more/scenarios', '/more/insights', '/more/preferences']) {
+    for (const path of ['/', '/explore', '/atlas', '/pulse', '/more', '/more/concierge', '/more/preferences']) {
       await page.goto(path);
       await page.waitForLoadState('load');
       await noOverflow(page);

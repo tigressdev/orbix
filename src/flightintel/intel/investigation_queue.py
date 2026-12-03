@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 QUEUE = Path(os.getenv("ORBIX_INVESTIGATION_QUEUE") or ROOT / "data" / "queue" / "investigations.jsonl")
-KINDS = ("THRESHOLD_CROSSED", "SIGNIFICANT_DROP", "SOURCE_DISCREPANCY", "MISSING_EXACT_FLIGHT", "LOW_CONFIDENCE", "ATTRACTIVE_FARE")
+KINDS = ("THRESHOLD_CROSSED", "SIGNIFICANT_DROP", "SOURCE_DISCREPANCY", "MISSING_EXACT_FLIGHT", "LOW_CONFIDENCE", "ATTRACTIVE_FARE", "RESEARCH_REQUEST")
 BRT = timezone(timedelta(hours=-3))
 
 

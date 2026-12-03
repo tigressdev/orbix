@@ -994,6 +994,124 @@
     "ca720_operating_days_observed": "Thu-Sun (11,12,13,14,19,20,21 Feb 2027 seen on Google Flights 2026-12-02)",
     "policy_profile": "config/profiles/qualit_personal.json",
     "procurement_register": "config/procurement.json",
-    "anchor_change_rule": "Fixed anchors change only with explicit user approval after showing implications."
+    "anchor_change_rule": "Fixed anchors change only with explicit user approval after showing implications.",
+    "stops": [
+      {
+        "city": "Madrid",
+        "from": "2027-02-11",
+        "to": "2027-02-12",
+        "nights": 0,
+        "inbound": {
+          "label": "CA898 GRU → MAD",
+          "dep": "2027-02-11T08:25",
+          "arr": "2027-02-11T22:35",
+          "procurement_id": "CA898-CA897"
+        },
+        "note": "Night in Madrid before FR6713 (accepted exception EXC-001: separate tickets). Airport hotel not booked."
+      },
+      {
+        "city": "Budapest",
+        "from": "2027-02-12",
+        "to": "2027-02-14",
+        "nights": 2,
+        "mandatory": true,
+        "inbound": {
+          "label": "FR6713 MAD T1 → BUD T2 · 20 kg",
+          "dep": "2027-02-12T06:00",
+          "arr": "2027-02-12T09:10",
+          "procurement_id": "FR6713"
+        },
+        "stay_procurement_id": "HOTEL-BUD",
+        "note": "Hotel open: Novotel Budapest City (pool, sauna) or Benczur."
+      },
+      {
+        "city": "Beijing",
+        "from": "2027-02-15",
+        "to": "2027-02-19",
+        "nights": 4,
+        "inbound": {
+          "label": "CA720 BUD → PEK nonstop · 23 kg",
+          "dep": "2027-02-14T19:35",
+          "arr": "2027-02-15T11:40",
+          "procurement_id": "CA720"
+        },
+        "note": "Top-priority acquisition; buy trigger USD 550 or less."
+      },
+      {
+        "city": "Nanjing",
+        "from": "2027-02-19",
+        "to": "2027-02-21",
+        "nights": 2,
+        "inbound": {
+          "label": "Beijing → Nanjing (high-speed rail or flight)",
+          "procurement_id": null
+        },
+        "note": "Lantern Festival 20 Feb."
+      },
+      {
+        "city": "Southern China",
+        "from": "2027-02-21",
+        "to": "2027-03-08",
+        "nights": 15,
+        "inbound": {
+          "label": "Nanjing → south (to define)",
+          "procurement_id": null
+        },
+        "note": "Flexible: Shenzhen (~2 days), Guangzhou, Conghua, Fujian cherry gardens, Guilin/Yangshuo. Few bases, recovery days."
+      },
+      {
+        "city": "Shanghai",
+        "from": "2027-03-08",
+        "to": "2027-03-16",
+        "nights": 8,
+        "pax": 2,
+        "birthday": "2027-03-14",
+        "inbound": {
+          "label": "South → Shanghai (to define)",
+          "procurement_id": null
+        },
+        "stay_procurement_id": "HOTEL-SHA",
+        "note": "Fixed period. Birthday 14 March: premium room 14–15 (watchlist)."
+      },
+      {
+        "city": "Moscow",
+        "from": "2027-03-16",
+        "to": "2027-03-22",
+        "nights": 6,
+        "hosted": true,
+        "inbound": {
+          "label": "PVG → SVO (nonstop preferred)",
+          "dep": "2027-03-16",
+          "procurement_id": "PVG-MOW"
+        },
+        "stay_procurement_id": "MOSCOW-STAY",
+        "note": "Stay 96–168 h from arrival. Flight paid by Dmitriy."
+      },
+      {
+        "city": "Madrid",
+        "from": "2027-03-22",
+        "to": "2027-03-25",
+        "nights": 3,
+        "inbound": {
+          "label": "SVO → CMN → MAD (Royal Air Maroc preferred)",
+          "dep": "2027-03-22",
+          "procurement_id": "MOW-MAD"
+        },
+        "note": "Arrive by 24 March at the latest."
+      },
+      {
+        "city": "São Paulo",
+        "from": "2027-03-26",
+        "to": null,
+        "nights": null,
+        "inbound": {
+          "label": "CA897 MAD → GRU",
+          "dep": "2027-03-25T22:30",
+          "arr": "2027-03-26T05:30",
+          "procurement_id": "CA898-CA897"
+        },
+        "note": "Home."
+      }
+    ]
   }
 }

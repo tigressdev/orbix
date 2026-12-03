@@ -1,7 +1,7 @@
 """Route discovery: which next destinations make sense from where a branch stands, on which dates, and what is still unquoted.
 
 The flight engine (explore.py) can only rank flights that were already observed. This module answers the questions that come BEFORE a
-fare exists, so that "Add next", the collection queue and Sacred Atlas can show a destination as "needs quotation" instead of hiding it:
+fare exists, so that "Add next" and the collection queue can show a destination as "needs quotation" instead of hiding it:
 
   plan_graph()        city graph of the planned searches, with dates propagated forward (earliest departure from each city) and
                       backward (latest arrival in each city that still reaches Madrid before the confirmed flight home)
