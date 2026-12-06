@@ -15,7 +15,7 @@
   ],
   "functions": {
     "api/index.py": {
-      "includeFiles": "{src/**,config/**,data/deploy/**,data/precomputed/**}"
+      "includeFiles": "{src/**,config/**,data/deploy/**,data/precomputed/**,frontend/public/images/orbix/**}"
     }
   },
   "headers": [
