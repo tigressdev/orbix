@@ -1,0 +1,158 @@
+
+Running 44 tests using 1 worker
+
+[1/44] [iphone-pro-max] › e2e\auth.spec.ts:8:1 › wrong password is rejected, right password opens the studio, the other person is view-only
+[2/44] [iphone-pro-max] › e2e\auth.spec.ts:31:1 › signed-out requests are refused
+[3/44] [iphone-pro-max] › e2e\itinerary.spec.ts:17:1 › registry: every asset path and responsive variant is served
+[4/44] [iphone-pro-max] › e2e\itinerary.spec.ts:28:1 › itinerary atlas: no broken images, provenance labelled, no overflow
+[5/44] [iphone-pro-max] › e2e\itinerary.spec.ts:43:1 › alt text and labels follow the language toggle
+[6/44] [iphone-pro-max] › e2e\itinerary.spec.ts:53:1 › share view: presentation without payment details or tracking
+[7/44] [iphone-pro-max] › e2e\journeys.spec.ts:31:1 › journey 1: add a destination, pick a flight; timeline, budget and map update
+[8/44] [iphone-pro-max] › e2e\journeys.spec.ts:43:1 › journey 3: price pulse shows freshness and honest trend states
+[9/44] [iphone-pro-max] › e2e\journeys.spec.ts:56:1 › journey 4: the itinerary survives a reload
+[10/44] [iphone-pro-max] › e2e\journeys.spec.ts:65:1 › journey 5: every tab, the bottom sheet and the map, without horizontal overflow
+[11/44] [iphone-pro-max] › e2e\journeys.spec.ts:94:1 › moscow stays visible and explains why it is locked
+  1) [iphone-pro-max] › e2e\journeys.spec.ts:94:1 › moscow stays visible and explains why it is locked 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Where next?' }).getByRole('button', { name: /^Moscow, from/ })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Where next?' }).getByRole('button', { name: /^Moscow, from/ }) with timeout 15000ms
+      - waiting for getByRole('dialog', { name: 'Where next?' }).getByRole('button', { name: /^Moscow, from/ })
+
+
+       95 |   await exploreNext(page);
+       96 |   const sheet = page.getByRole('dialog', { name: 'Where next?' });
+    >  97 |   await expect(sheet.getByRole('button', { name: /^Moscow, from/ })).toBeVisible();
+          |                                                                      ^
+       98 |   await expect(sheet.getByText(/Order: first Beijing/).first()).toBeVisible();
+       99 | });
+      100 |
+        at C:\Users\helen\Documents\tripAI\china-trip-2027\frontend\e2e\journeys.spec.ts:97:70
+
+    Error Context: test-results\journeys-moscow-stays-visible-and-explains-why-it-is-locked-iphone-pro-max\error-context.md
+
+
+[12/44] [iphone-pro-max] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 320px on every page
+[13/44] [iphone-pro-max] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 360px on every page
+[14/44] [iphone-pro-max] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 375px on every page
+[15/44] [iphone-pro-max] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 390px on every page
+[16/44] [iphone-pro-max] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 430px on every page
+[17/44] [iphone-pro-max] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 768px on every page
+[18/44] [iphone-pro-max] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 1024px on every page
+[19/44] [iphone-pro-max] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 1440px on every page
+[20/44] [iphone-pro-max] › e2e\journeys.spec.ts:112:1 › Russia first is opt-in: Moscow is pinned on top, locked, then becomes available from Madrid
+  2) [iphone-pro-max] › e2e\journeys.spec.ts:112:1 › Russia first is opt-in: Moscow is pinned on top, locked, then becomes available from Madrid 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Where next?' }).getByText(/Order: first Beijing/).first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Where next?' }).getByText(/Order: first Beijing/).first() with timeout 15000ms
+      - waiting for getByRole('dialog', { name: 'Where next?' }).getByText(/Order: first Beijing/).first()
+
+
+      115 |   const cards = sheet.getByRole('button', { name: /, from / });
+      116 |   await expect(cards.first()).toHaveAccessibleName(/^(Moscow|Beijing), from/);               // mandatory destinations lead the list
+    > 117 |   await expect(sheet.getByText(/Order: first Beijing/).first()).toBeVisible();
+          |                                                                 ^
+      118 |   await sheet.getByText('Consider Russia first (Madrid → Moscow → Beijing)').click();
+      119 |   await sheet.getByRole('button', { name: /^Moscow, from/ }).click();
+      120 |   await expect(sheet.getByRole('button', { name: 'Add to journey' }).first()).toBeVisible();   // flights from Madrid to Moscow can now be added
+        at C:\Users\helen\Documents\tripAI\china-trip-2027\frontend\e2e\journeys.spec.ts:117:65
+
+    Error Context: test-results\journeys-Russia-first-is-o-272fc-comes-available-from-Madrid-iphone-pro-max\error-context.md
+
+
+[21/44] [iphone-pro-max] › e2e\journeys.spec.ts:124:1 › flight cards show the airline badge and a baggage answer for the checked bag
+[22/44] [iphone-pro-max] › e2e\smoke.spec.ts:3:1 › atlas draws countries and pins, no page overflow
+[23/44] [desktop] › e2e\auth.spec.ts:8:1 › wrong password is rejected, right password opens the studio, the other person is view-only
+[24/44] [desktop] › e2e\auth.spec.ts:31:1 › signed-out requests are refused
+[25/44] [desktop] › e2e\itinerary.spec.ts:17:1 › registry: every asset path and responsive variant is served
+[26/44] [desktop] › e2e\itinerary.spec.ts:28:1 › itinerary atlas: no broken images, provenance labelled, no overflow
+[27/44] [desktop] › e2e\itinerary.spec.ts:43:1 › alt text and labels follow the language toggle
+[28/44] [desktop] › e2e\itinerary.spec.ts:53:1 › share view: presentation without payment details or tracking
+[29/44] [desktop] › e2e\journeys.spec.ts:31:1 › journey 1: add a destination, pick a flight; timeline, budget and map update
+[30/44] [desktop] › e2e\journeys.spec.ts:43:1 › journey 3: price pulse shows freshness and honest trend states
+[31/44] [desktop] › e2e\journeys.spec.ts:56:1 › journey 4: the itinerary survives a reload
+[32/44] [desktop] › e2e\journeys.spec.ts:65:1 › journey 5: every tab, the bottom sheet and the map, without horizontal overflow
+[33/44] [desktop] › e2e\journeys.spec.ts:94:1 › moscow stays visible and explains why it is locked
+  3) [desktop] › e2e\journeys.spec.ts:94:1 › moscow stays visible and explains why it is locked ────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Where next?' }).getByRole('button', { name: /^Moscow, from/ })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Where next?' }).getByRole('button', { name: /^Moscow, from/ }) with timeout 15000ms
+      - waiting for getByRole('dialog', { name: 'Where next?' }).getByRole('button', { name: /^Moscow, from/ })
+
+
+       95 |   await exploreNext(page);
+       96 |   const sheet = page.getByRole('dialog', { name: 'Where next?' });
+    >  97 |   await expect(sheet.getByRole('button', { name: /^Moscow, from/ })).toBeVisible();
+          |                                                                      ^
+       98 |   await expect(sheet.getByText(/Order: first Beijing/).first()).toBeVisible();
+       99 | });
+      100 |
+        at C:\Users\helen\Documents\tripAI\china-trip-2027\frontend\e2e\journeys.spec.ts:97:70
+
+    Error Context: test-results\journeys-moscow-stays-visible-and-explains-why-it-is-locked-desktop\error-context.md
+
+
+[34/44] [desktop] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 320px on every page
+[35/44] [desktop] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 360px on every page
+[36/44] [desktop] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 375px on every page
+[37/44] [desktop] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 390px on every page
+[38/44] [desktop] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 430px on every page
+[39/44] [desktop] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 768px on every page
+[40/44] [desktop] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 1024px on every page
+[41/44] [desktop] › e2e\journeys.spec.ts:102:3 › no horizontal overflow at 1440px on every page
+[42/44] [desktop] › e2e\journeys.spec.ts:112:1 › Russia first is opt-in: Moscow is pinned on top, locked, then becomes available from Madrid
+  4) [desktop] › e2e\journeys.spec.ts:112:1 › Russia first is opt-in: Moscow is pinned on top, locked, then becomes available from Madrid 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Where next?' }).getByText(/Order: first Beijing/).first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Where next?' }).getByText(/Order: first Beijing/).first() with timeout 15000ms
+      - waiting for getByRole('dialog', { name: 'Where next?' }).getByText(/Order: first Beijing/).first()
+
+
+      115 |   const cards = sheet.getByRole('button', { name: /, from / });
+      116 |   await expect(cards.first()).toHaveAccessibleName(/^(Moscow|Beijing), from/);               // mandatory destinations lead the list
+    > 117 |   await expect(sheet.getByText(/Order: first Beijing/).first()).toBeVisible();
+          |                                                                 ^
+      118 |   await sheet.getByText('Consider Russia first (Madrid → Moscow → Beijing)').click();
+      119 |   await sheet.getByRole('button', { name: /^Moscow, from/ }).click();
+      120 |   await expect(sheet.getByRole('button', { name: 'Add to journey' }).first()).toBeVisible();   // flights from Madrid to Moscow can now be added
+        at C:\Users\helen\Documents\tripAI\china-trip-2027\frontend\e2e\journeys.spec.ts:117:65
+
+    Error Context: test-results\journeys-Russia-first-is-o-272fc-comes-available-from-Madrid-desktop\error-context.md
+
+
+[43/44] [desktop] › e2e\journeys.spec.ts:124:1 › flight cards show the airline badge and a baggage answer for the checked bag
+[44/44] [desktop] › e2e\smoke.spec.ts:3:1 › atlas draws countries and pins, no page overflow
+  4 failed
+    [iphone-pro-max] › e2e\journeys.spec.ts:94:1 › moscow stays visible and explains why it is locked 
+    [iphone-pro-max] › e2e\journeys.spec.ts:112:1 › Russia first is opt-in: Moscow is pinned on top, locked, then becomes available from Madrid 
+    [desktop] › e2e\journeys.spec.ts:94:1 › moscow stays visible and explains why it is locked ─────
+    [desktop] › e2e\journeys.spec.ts:112:1 › Russia first is opt-in: Moscow is pinned on top, locked, then becomes available from Madrid 
+  4 skipped
+  36 passed (3.1m)
