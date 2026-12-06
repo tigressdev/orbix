@@ -13,6 +13,7 @@ import { buildRouteGeometry, type LineStatus, type LonLat } from './routeGeometr
 import type { MapEvent } from './WorldRouteMap';
 import { H, useLang } from './i18n';
 import { LangToggle } from './LangToggle';
+import { FinanceSummary } from '@/features/finance/FinanceSummary';
 
 const WorldRouteMap = lazy(() => import('./WorldRouteMap'));
 
@@ -115,6 +116,7 @@ function Home({ it }: { it: Itinerary }) {
         </section>
 
         <div className="flex flex-col gap-6">
+          <FinanceSummary lang={lang} />
           <section aria-labelledby="acq-title">
             <div className="mb-2 flex items-baseline justify-between gap-2">
               <h2 id="acq-title" className="display text-2xl font-semibold">{H.acquisitions[lang]}</h2>

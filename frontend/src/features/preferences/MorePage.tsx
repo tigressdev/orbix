@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Globe2, Plane, Radar, SlidersHorizontal } from 'lucide-react';
+import { ChevronRight, Compass, Plane, Radar, SlidersHorizontal } from 'lucide-react';
 import { Card } from '@/components/ui/primitives';
 import { UserSwitchList } from './UserSwitchList';
 
 const ITEMS = [
-  { to: '/atlas', icon: Globe2, title: 'Atlas', note: 'Map of every city and route, with flight search from each one' },
-  { to: '/more/concierge', icon: Plane, title: 'Flight concierge', note: 'Quali-T: options checked against your travel policy, then ranked' },
-  { to: '/more/intel', icon: Radar, title: 'Opportunity timeline', note: 'Captured prices per day, with the evidence behind each one' },
+  { to: '/explore', icon: Compass, title: 'Explore', note: 'Research · experience catalogue and ideas; saving here never changes the itinerary' },
+  { to: '/more/concierge', icon: Plane, title: 'Flight concierge', note: 'Research · options checked against your travel policy, then ranked' },
+  { to: '/more/intel', icon: Radar, title: 'Opportunity timeline', note: 'History · captured prices per day, with the evidence behind each one' },
   { to: '/more/preferences', icon: SlidersHorizontal, title: 'Preferences', note: 'Budget, lodging, birthday, purchased ticket' },
 ];
 export default function MorePage() {

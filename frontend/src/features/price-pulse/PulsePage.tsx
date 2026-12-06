@@ -4,6 +4,8 @@ import { Area, AreaChart, ResponsiveContainer, YAxis } from 'recharts';
 import { ArrowDown, ArrowRight, ArrowUp, Eye, Minus } from 'lucide-react';
 import { Card, Chip, Empty, ErrorNote, Skeleton } from '@/components/ui/primitives';
 import { useTrends } from '@/services/api/queries';
+import { useItinerary, type Leg } from '@/services/api/itinerary';
+import { lineStatus } from '@/features/home/routeGeometry';
 import { useMoney } from '@/hooks/useStudioData';
 import { observed } from '@/lib/format';
 import type { TrendRoute } from '@/types';
@@ -13,6 +15,13 @@ import { GatewayIntel } from './GatewayIntel';
 
 type Filter = 'all' | 'up' | 'down' | 'baseline' | 'watch';
 type Sort = 'change' | 'price' | 'fresh';
+type Scope = 'active' | 'history';
+const codes = (x: string | string[]) => (Array.isArray(x) ? x : [x]);
+/** Itinerary legs (manifest IDs) that a tracked airport pair belongs to. A route without a leg is history/research, never active tracking. */
+export const legsFor = (r: Pick<TrendRoute, 'code'>, legs: Leg[]) => {
+  const [o, d] = r.code.split('_');
+  return legs.filter((l) => l.kind === 'flight' && codes(l.origin).includes(o) && codes(l.destination).includes(d));
+};
 const STATUS = {
   up: { label: 'Rising', tone: 'bad' as const, icon: ArrowUp }, down: { label: 'Falling', tone: 'good' as const, icon: ArrowDown },
   flat: { label: 'Stable', tone: 'neutral' as const, icon: Minus }, baseline: { label: 'Baseline only', tone: 'neutral' as const, icon: Eye },
@@ -39,21 +48,29 @@ export default function PulsePage() {
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<Sort>('change');
   const [watch, setWatch] = useState<string[]>(loadWatch);
+  const [scope, setScope] = useState<Scope>('active');
+  const it = useItinerary();
+  const tagged = useMemo(() => new Map((q.data?.routes ?? []).map((r) => [r.code, legsFor(r, it.data?.legs ?? [])])), [q.data, it.data]);
+  const isActive = (code: string) => (tagged.get(code) ?? []).some((l) => !['booked', 'reported'].includes(lineStatus(l)));
   const toggle = (c: string) => setWatch((w) => { const n = w.includes(c) ? w.filter((x) => x !== c) : [...w, c]; try { localStorage.setItem(WATCH_KEY, JSON.stringify(n)); } catch { /* storage off */ } return n; });
   const rows = useMemo(() => {
-    const r = (q.data?.routes ?? []).filter((x) => filter === 'all' || (filter === 'watch' ? watch.includes(x.code) : x.trend.status === filter));
+    const r = (q.data?.routes ?? []).filter((x) => scope === 'history' || isActive(x.code)).filter((x) => filter === 'all' || (filter === 'watch' ? watch.includes(x.code) : x.trend.status === filter));
     return [...r].sort((a, b) => sort === 'price' ? a.cheapest_usd - b.cheapest_usd : sort === 'fresh' ? a.age_days - b.age_days : Math.abs(b.trend.pct ?? 0) - Math.abs(a.trend.pct ?? 0));
-  }, [q.data, filter, sort, watch]);
+  }, [q.data, filter, sort, watch, scope, tagged]);
   if (q.isLoading) return <div className="mx-auto flex max-w-3xl flex-col gap-3"><Skeleton className="h-24" /><Skeleton className="h-40" /><Skeleton className="h-40" /></div>;
   if (q.error) return <ErrorNote error={q.error} onRetry={() => q.refetch()} />;
   const s = q.data!.summary;
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
-      <div><p className="eyebrow">Price Pulse</p><h1 className="display text-4xl font-semibold leading-tight">Where prices are moving</h1></div>
+      <div><p className="eyebrow">Price Pulse</p><h1 className="display text-4xl font-semibold leading-tight">Where prices are moving</h1>
+        <p className="mt-1 text-sm text-ink-2">Prices for the legs the locked itinerary still has to buy. Observed prices are evidence, not live availability.</p></div>
       <MarketDimensions />
       <Ca720Official />
-      <GatewayIntel />
-      <RouteDateSearch />
+      <div className="flex rounded-full border border-line p-0.5 self-start" role="group" aria-label="Scope" data-testid="pulse-scope">
+        {([['active', 'Itinerary legs (active)'], ['history', 'All tracked routes (history)']] as [Scope, string][]).map(([k, l]) => (
+          <button key={k} aria-pressed={scope === k} onClick={() => setScope(k)} className={`min-h-9 rounded-full px-3 text-sm font-semibold ${scope === k ? 'bg-ink text-canvas' : 'text-ink-2'}`}>{l}</button>
+        ))}
+      </div>
       <Card className="grid grid-cols-3 gap-2 text-center">
         <div><p className="num display text-3xl font-bold text-bad">{s.rising}</p><p className="text-xs text-ink-2">rising</p></div>
         <div><p className="num display text-3xl font-bold text-good">{s.falling}</p><p className="text-xs text-ink-2">falling</p></div>
@@ -74,7 +91,8 @@ export default function PulsePage() {
         return (
           <Card key={r.code} className="flex flex-col gap-2">
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0"><p className="eyebrow">{r.code.replace('_', ' → ')}</p><p className="display text-xl font-semibold leading-tight">{r.from} <ArrowRight size={14} className="inline text-ink-2" aria-hidden /> {r.to}</p></div>
+              <div className="min-w-0"><p className="eyebrow">{r.code.replace('_', ' → ')}</p>
+                <p className="mt-0.5 flex flex-wrap gap-1" data-testid="pulse-legs">{(tagged.get(r.code) ?? []).length ? tagged.get(r.code)!.map((l) => <Chip key={l.id} tone="teal">{l.id}</Chip>) : <Chip>history · not in itinerary</Chip>}</p><p className="display text-xl font-semibold leading-tight">{r.from} <ArrowRight size={14} className="inline text-ink-2" aria-hidden /> {r.to}</p></div>
               <div className="text-right"><p className="num display text-2xl font-bold leading-none">{m(r.cheapest_usd)}</p>
                 <Chip tone={st.tone} className="mt-1"><Icon size={12} aria-hidden />{st.label}{r.trend.pct != null && r.trend.status !== 'baseline' ? ` ${r.trend.pct > 0 ? '+' : ''}${r.trend.pct.toFixed(1)}%` : ''}</Chip></div>
             </div>
@@ -86,7 +104,11 @@ export default function PulsePage() {
           </Card>
         );
       })}
-      {!rows.length && <Empty title="No routes match" />}
+      {!rows.length && <Empty title="No routes match">{scope === 'active' ? 'No collected route matches an open itinerary leg yet. Switch to history to see everything collected.' : null}</Empty>}
+      <details className="rounded-2xl border border-line bg-surface p-4" data-testid="pulse-research">
+        <summary className="min-h-11 cursor-pointer font-semibold">Research &amp; contingency <span className="text-sm font-normal text-ink-2">— alternative gateways and free date search; not part of the itinerary</span></summary>
+        <div className="mt-3 flex flex-col gap-4"><GatewayIntel /><RouteDateSearch /></div>
+      </details>
       <p className="text-xs text-ink-2">Watching is a personal shortlist on this device. No notification delivery is configured, so nothing will alert you yet.</p>
     </div>
   );
