@@ -19,7 +19,9 @@ AIRPORT_COUNTRY = {"AMM": "JO", "AQJ": "JO", "ADJ": "JO", "CMN": "MA", "RAK": "M
                    "SAW": "TR", "BEG": "RS", "PEK": "CN", "PKX": "CN", "PVG": "CN", "SHA": "CN", "CAN": "CN", "SZX": "CN", "WUH": "CN",
                    "URC": "CN", "DLC": "CN", "CSX": "CN", "SWA": "CN", "ULN": "MN", "UBN": "MN", "MUC": "DE", "FRA": "DE", "BRU": "BE",
                    "ZRH": "CH", "WAW": "PL", "VIE": "AT", "MAD": "ES", "BUD": "HU", "SVO": "RU", "VKO": "RU", "DME": "RU", "CIT": "KZ",
-                   "AMS": "NL", "CDG": "FR", "HEL": "FI"}
+                   "AMS": "NL", "CDG": "FR", "HEL": "FI", "ICN": "KR", "KIX": "JP", "NRT": "JP", "HND": "JP", "TPE": "TW", "HKG": "HK", "ALA": "KZ",
+                   "TAS": "UZ", "HAN": "VN", "BKK": "TH", "KUL": "MY", "SIN": "SG", "XIY": "CN", "NGB": "CN", "CKG": "CN", "HGH": "CN", "NKG": "CN",
+                   "TSN": "CN", "TAO": "CN", "CTU": "CN", "TFU": "CN"}
 
 
 def load_policy(path=POLICY):

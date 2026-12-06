@@ -7,6 +7,9 @@ import { useTrends } from '@/services/api/queries';
 import { useMoney } from '@/hooks/useStudioData';
 import { observed } from '@/lib/format';
 import type { TrendRoute } from '@/types';
+import { MarketDimensions } from './MarketDimensions';
+import { Ca720Official } from './Ca720Official';
+import { GatewayIntel } from './GatewayIntel';
 
 type Filter = 'all' | 'up' | 'down' | 'baseline' | 'watch';
 type Sort = 'change' | 'price' | 'fresh';
@@ -47,6 +50,9 @@ export default function PulsePage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <div><p className="eyebrow">Price Pulse</p><h1 className="display text-4xl font-semibold leading-tight">Where prices are moving</h1></div>
+      <MarketDimensions />
+      <Ca720Official />
+      <GatewayIntel />
       <RouteDateSearch />
       <Card className="grid grid-cols-3 gap-2 text-center">
         <div><p className="num display text-3xl font-bold text-bad">{s.rising}</p><p className="text-xs text-ink-2">rising</p></div>

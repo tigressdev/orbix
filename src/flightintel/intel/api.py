@@ -267,3 +267,24 @@ def explore():
     """Explore catalog joined with the itinerary: relations, hotel observations, collections, bundles, southern scenarios."""
     from .explore import build
     return jsonable(build())
+
+# ---------------------------------------------------------------- Price Pulse market dimensions
+def pulse():
+    """Intraday movement, departure-date spread and quality premium from the observation log (config/pulse.json)."""
+    from .pulse import build
+    return jsonable(build())
+
+
+# ---------------------------------------------------------------- CA720 on the Air China Hungary storefront
+def ca720_official():
+    """Native HUF fares, USD/EUR/BRL normalization, direct vs OTA spread, Premium Economy upgrade, 14 vs 15 Feb. Reads the cache only."""
+    from .ca720_hu import build
+    return jsonable(build())
+
+
+# ---------------------------------------------------------------- Asian gateway intelligence
+def gateways():
+    """Ranked alternatives to CA720 through Chinese and nearby Asian gateways, 14/15 Feb 2027. Reads data + cached FX only."""
+    from .gateways import build
+    return jsonable(build())
+

@@ -21,7 +21,8 @@ PROVIDERS_REAL = ("serpapi", "browser", "manual")
 MAX_STATE_BYTES = 1_500_000
 INTEL_ROUTES = {"/api/intel/opportunities": "opportunities", "/api/intel/pareto": "pareto", "/api/intel/payments": "payments",
                 "/api/intel/concierge": "concierge", "/api/intel/plan": "plan",
-                "/api/intel/explore": "explore"}
+                "/api/intel/explore": "explore", "/api/intel/pulse": "pulse",
+                "/api/intel/ca720": "ca720_official", "/api/intel/gateways": "gateways"}
 CENTRAL = "USD"      # the engine, the API and the stored budget all speak US dollars; the UI converts for display
 
 

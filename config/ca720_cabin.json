@@ -1,0 +1,27 @@
+{
+  "_note": "CA720 BUD-PEK cabin facts. Every fact carries a source and a level: VERIFIED (read on the official Air China Hungary pages on 2026-12-03) or UNVERIFIED (not confirmed by the airline). comfort.score stays null until the UNVERIFIED items below are confirmed; no score is invented.",
+  "flight": "CA720", "date": "2027-02-14", "duration_min": 545,
+  "aircraft": {"type": "Boeing 787-9", "level": "VERIFIED", "source": "airchina.hu flight details (CA720, equipment type)"},
+  "premium_economy": {
+    "seats": {"value": 34, "level": "VERIFIED", "source": "airchina.hu aircraft page: 787-9 = 293 seats (30 business, 34 premium economy, 229 economy)"},
+    "rows": {"value": "31-34", "level": "VERIFIED", "source": "airchina.hu seat map image B787-9EN.jpg (business 11-15, premium economy 31-34, economy 35-61)"},
+    "position": {"value": "between business and economy, ahead of the wing", "level": "VERIFIED", "source": "same seat map"},
+    "baggage": {"value": "2 pieces, up to 23 kg each (50 lb), 158 linear cm", "level": "VERIFIED", "source": "airchina.hu fare table, Premium Economy Flex, 2026-12-03"},
+    "booking_class": {"value": "E", "level": "VERIFIED", "source": "airchina.hu fare table (CA720: E 90%)"},
+    "miles_accrual": {"value": "90%", "level": "VERIFIED", "source": "airchina.hu fare table"},
+    "change_fee": {"value": "EUR 200", "level": "VERIFIED", "source": "airchina.hu fare table"},
+    "refund_fee": {"value": "EUR 250", "level": "VERIFIED", "source": "airchina.hu fare table"}
+  },
+  "unverified": [
+    "seat pitch", "seat width", "recline", "seat layout per row (the airline's own drawing shows columns A C | D E H | J L = 7 per row, 28 seats for rows 31-34, which does not match the 34 seats it states)",
+    "meal and drink service difference", "priority check-in / boarding / lounge access", "seat selection included or paid", "footrest, leg rest, power and screen size"
+  ],
+  "third_party_conflicting": [
+    {"source": "seatcompare.ai (2026 guide)", "claim": "3-3-3, 17 in wide, pitch about 36 in", "level": "UNVERIFIED"},
+    {"source": "seat.guru", "claim": "pitch 36-38 in, width 19.3 in, 34 seats", "level": "UNVERIFIED"},
+    {"source": "seatmaps.com", "claim": "recline not recorded", "level": "UNVERIFIED"}
+  ],
+  "comfort": {"score": null, "status": "PENDING_VERIFICATION",
+              "needs": ["seat pitch", "seat width", "recline", "layout", "service difference"],
+              "how_to_close": "Air China seat guide or a signed-in seat map on the CA720 booking flow (view only), or an official cabin page for the 787-9 premium economy."}
+}

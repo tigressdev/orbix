@@ -52,5 +52,20 @@ class Snapshot(unittest.TestCase):
             self.assertIn("drop >= 10%", lines[0])
 
 
+class ControlsAndCurrency(unittest.TestCase):
+    def test_control_date_has_no_band_alert_and_huf_is_labelled(self):
+        with tempfile.TemporaryDirectory() as d:
+            log, alog = Path(d) / "o.jsonl", Path(d) / "a.md"
+            base = dict(provider="Google Flights", currency="USD", collection_method="t", timestamp_precision="minute",
+                        source_evidence_type="t", verification_status="OBSERVED", checkout_stage="list", fare_family="x")
+            lines, _ = W.check_and_log([dict(base, observed_at="2026-12-03T13:05-03:00", product=W.product("2027-02-19"), price="524")], log, alog)
+            self.assertNotIn("ALERTA", lines[0])
+            lines, _ = W.check_and_log([dict(base, observed_at="2026-12-03T13:06-03:00", product=W.product("2027-02-14"), price="540")], log, alog)
+            self.assertIn("<= USD 550", lines[0])
+            lines, _ = W.check_and_log([dict(base, provider="Air China HU", currency="HUF", observed_at="2026-12-03T13:07-03:00",
+                                             product=W.product("2027-02-14"), price="226400")], log, alog)
+            self.assertIn("HUF 226400", lines[0]); self.assertNotIn("ALERTA", lines[0])
+
+
 if __name__ == "__main__":
     unittest.main()
