@@ -100,7 +100,7 @@ Saídas completas: `baseline_tests.txt`, `baseline_e2e.txt` e `bundle_after.txt`
 
 ## 5. Inventário de remoção (com prova)
 
-Prova: o grafo estático e dinâmico de imports a partir de `frontend/src/main.tsx` (script em `C:\Users\helen\AppData\Local\Temp\claude\s\936379785781\scratchpad\graph.py`).
+Prova: o grafo estático e dinâmico de imports a partir de `frontend/src/main.tsx` (`python reports/orbix-3.1/tools/graph.py frontend/src`).
 Os 14 módulos abaixo formavam um conjunto fechado: cada um só era importado por outro do próprio conjunto. Depois da remoção, há 0 módulos inalcançáveis.
 
 | Removido | Era importado só por |
@@ -145,7 +145,7 @@ Os 14 módulos abaixo formavam um conjunto fechado: cada um só era importado po
 | Front `/explore`, `/itinerary`, `/itinerary/share`, `/pulse`, `/more/*` | Mantidas |
 
 ## 7. Vercel e dados
-- **Simulação do pacote:** arquivos rastreados ∩ `includeFiles` − `.vercelignore`, com as rotas chamadas em processo com `FI_HOSTED=1`. Antes da correção:
+- **Simulação do pacote** (`python reports/orbix-3.1/tools/vercel_sim.py . bundle|full`): arquivos rastreados ∩ `includeFiles` − `.vercelignore`, com as rotas chamadas em processo com `FI_HOSTED=1`. Antes da correção:
   - Finanças com câmbio todo `null`, portanto tudo "desconhecido";
   - histórico de preços do itinerário vazio;
   - `/api/intel/gateways` com 500.
