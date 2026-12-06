@@ -1,0 +1,244 @@
+{
+  "trip_id": "china_russia_2027",
+  "public_base": "/images/orbix/",
+  "assets": [
+    {
+      "path": "public/images/orbix/scenic/budapest.webp",
+      "source_filename": "parlamento_de_budapeste_ao_entardecer.png",
+      "destination": "Budapest",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/beijing.webp",
+      "source_filename": "hutong_nevado_ao_entardecer.png",
+      "destination": "Beijing",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/nanjing.webp",
+      "source_filename": "festival_de_lanternas_no_canal_ukiyo.png",
+      "destination": "Nanjing",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/zhangjiajie.webp",
+      "source_filename": "pináculos_de_zhangjiajie_ao_amanhecer.png",
+      "destination": "Zhangjiajie",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/furong.webp",
+      "source_filename": "vila_antiga_iluminada_pela_cachoeira.png",
+      "destination": "Furong",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/fenghuang.webp",
+      "source_filename": "vila_chinesa_iluminada_ao_luar.png",
+      "destination": "Fenghuang",
+      "kind": "generated_illustration",
+      "role": "concept_only",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generic illuminated mountain village; geography is not verified and may depict a different village. Do not use as factual Fenghuang depiction; prefer hotel image."
+    },
+    {
+      "path": "public/images/orbix/scenic/yangshuo.webp",
+      "source_filename": "passeio_de_balsa_sob_montanhas_cársticas_ao_amanhe.png",
+      "destination": "Yangshuo",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/guangzhou.webp",
+      "source_filename": "jardim_chinês_em_flor_de_cerejeiras.png",
+      "destination": "Guangzhou",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/shenzhen.webp",
+      "source_filename": "metrópole_ao_entardecer_em_shenzhen.png",
+      "destination": "Shenzhen",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/shanghai.webp",
+      "source_filename": "crepúsculo_no_bund_de_xangai.png",
+      "destination": "Shanghai",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/moscow.webp",
+      "source_filename": "entardecer_dourado_na_praça_vermelha.png",
+      "destination": "Moscow",
+      "kind": "generated_illustration",
+      "role": "hero",
+      "width": 1448,
+      "height": 1086,
+      "note": "Generated editorial illustration; not a verified photograph."
+    },
+    {
+      "path": "public/images/orbix/scenic/chain-bridge.webp",
+      "source_filename": "ponte_das_correntes_ao_crepúsculo.png",
+      "destination": "Budapest",
+      "kind": "generated_illustration",
+      "role": "secondary",
+      "width": 1448,
+      "height": 1086,
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+    },
+    {
+      "path": "public/images/orbix/scenic/blossoms-alternate.webp",
+      "source_filename": "jardim_chinês_em_flor_de_cerejeira.png",
+      "destination": "Guangzhou",
+      "kind": "generated_illustration",
+      "role": "secondary",
+      "width": 1448,
+      "height": 1086,
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+    },
+    {
+      "path": "public/images/orbix/scenic/huaqiangbei.webp",
+      "source_filename": "noite_neon_em_huaqiangbei.png",
+      "destination": "Shenzhen",
+      "kind": "generated_illustration",
+      "role": "secondary",
+      "width": 1448,
+      "height": 1086,
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+    },
+    {
+      "path": "public/images/orbix/scenic/french-concession.webp",
+      "source_filename": "café_à_sombra_das_árvores_em_xangai.png",
+      "destination": "Shanghai",
+      "kind": "generated_illustration",
+      "role": "secondary",
+      "width": 1448,
+      "height": 1086,
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+    },
+    {
+      "path": "public/images/orbix/scenic/national-concept.webp",
+      "source_filename": "café_da_manhã_elegante_com_vista_para_moscou.png",
+      "destination": "Moscow",
+      "kind": "generated_illustration",
+      "role": "secondary",
+      "width": 1448,
+      "height": 1086,
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+    },
+    {
+      "path": "public/images/orbix/hotels/bolanting.webp",
+      "source_filename": "C6836908-FE0D-4C06-9F71-D0863A128784.jpeg",
+      "destination": "Nanjing",
+      "kind": "user_supplied_listing_crop",
+      "role": "hotel",
+      "width": 707,
+      "height": 434,
+      "note": "Listing imagery; room/view not independently verified."
+    },
+    {
+      "path": "public/images/orbix/hotels/hidden-brook.webp",
+      "source_filename": "D2DF3304-B776-4662-B8FB-FEAFEC47ACFE.jpeg",
+      "destination": "Yangshuo",
+      "kind": "user_supplied_listing_crop",
+      "role": "hotel",
+      "width": 707,
+      "height": 434,
+      "note": "Listing imagery; room/view not independently verified."
+    },
+    {
+      "path": "public/images/orbix/hotels/qingshanjian.webp",
+      "source_filename": "image(20261206-001417).webp",
+      "destination": "Fenghuang",
+      "kind": "user_supplied_listing_crop",
+      "role": "hotel",
+      "width": 349,
+      "height": 202,
+      "note": "Listing imagery; room/view not independently verified."
+    },
+    {
+      "path": "public/images/orbix/hotels/anjia.webp",
+      "source_filename": "image(20261206-002251).webp",
+      "destination": "Beijing",
+      "kind": "user_supplied_listing_crop",
+      "role": "hotel",
+      "width": 928,
+      "height": 231,
+      "note": "Listing imagery; room/view not independently verified."
+    },
+    {
+      "path": "public/images/orbix/hotels/shiguang.webp",
+      "source_filename": "image(20261206-013351).webp",
+      "destination": "Nanjing",
+      "kind": "user_supplied_listing_crop",
+      "role": "hotel",
+      "width": 207,
+      "height": 118,
+      "note": "Listing imagery; room/view not independently verified."
+    },
+    {
+      "path": "public/images/orbix/hotels/elaine-savile.webp",
+      "source_filename": "image(20261205-235526).webp",
+      "destination": "Guangzhou",
+      "kind": "user_supplied_listing",
+      "role": "hotel",
+      "width": 1263,
+      "height": 850,
+      "note": "Historical listing screenshot; prices and availability not current."
+    },
+    {
+      "path": "public/images/orbix/hotels/xipa.webp",
+      "source_filename": "image(20261205-210711).webp",
+      "destination": "Shenzhen",
+      "kind": "user_supplied_listing",
+      "role": "hotel",
+      "width": 1258,
+      "height": 797,
+      "note": "Historical listing screenshot; prices and availability not current."
+    }
+  ],
+  "missing": [
+    "Madrid scenic image",
+    "Zhangjiajie hotel",
+    "Furong hotel",
+    "Shanghai hotel",
+    "Verified National hotel photography"
+  ],
+  "privacy": "No booking vouchers included. Hotel images are listing references."
+}

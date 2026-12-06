@@ -268,6 +268,7 @@ def explore():
     from .explore import build
     return jsonable(build())
 
+
 # ---------------------------------------------------------------- Price Pulse market dimensions
 def pulse():
     """Intraday movement, departure-date spread and quality premium from the observation log (config/pulse.json)."""
@@ -288,3 +289,15 @@ def gateways():
     from .gateways import build
     return jsonable(build())
 
+
+# ---------------------------------------------------------------- Itinerary manifest (canonical plan, ORBIX 3)
+def itinerary():
+    """Chronological itinerary, validation, booking status, rail windows, hotel ownership/balance, price history, decisions."""
+    from ..itinerary.view import build
+    return jsonable(build())
+
+
+def itinerary_share():
+    """Presentation view of the itinerary without private booking identifiers or payment details beyond the shared ledger."""
+    from ..itinerary.view import build
+    return jsonable(build(share_view=True))

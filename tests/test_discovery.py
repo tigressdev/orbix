@@ -15,6 +15,9 @@ from flightintel.itineraries import Leg  # noqa: E402
 
 CFG = load_config()                    # the REAL rules: Moscow arrival window 12-16 Mar, Beijing before Moscow, 14 Mar protected
 AP = CFG["airports"]
+# The queue ENGINE tests below exercise the legacy stage-driven grid; since 2026-12-05 the live config is manifest-driven
+# (config/itinerary/china_russia_2027.json, see tests/test_itinerary_manifest.py), so they run on the same rules without it.
+LEGACY = {k: v for k, v in CFG.items() if k != "tracking_source"}
 _DBS = []
 
 
@@ -134,58 +137,58 @@ class BranchDiscovery(unittest.TestCase):
 class Queue(unittest.TestCase):
     def test_missing_versus_stale(self):
         conn = db([("PVG", "SVO", "2027-03-12 10:00", "2026-10-01T10:00:00+00:00")])  # quoted long ago
-        q = fc.build_queue(CFG, conn, flex=2, corridors=False)
+        q = fc.build_queue(LEGACY, conn, flex=2, corridors=False)
         by = {(j["origin_city"], j["dest_city"], j["date"]): j for j in q}
         self.assertEqual(by[("SHANGHAI", "MOSCOW", "2027-03-12")]["status"], "stale")
         self.assertEqual(by[("SHANGHAI", "MOSCOW", "2027-03-13")]["status"], "missing")
         self.assertGreater(by[("SHANGHAI", "MOSCOW", "2027-03-12")]["components"]["F"], by[("SHANGHAI", "MOSCOW", "2027-03-13")]["components"]["F"])
 
     def test_impossible_dates_are_not_queued(self):
-        q = fc.build_queue(CFG, db(), flex=2, corridors=False)
+        q = fc.build_queue(LEGACY, db(), flex=2, corridors=False)
         keys = {(j["origin_city"], j["dest_city"], j["date"]) for j in q}
         self.assertNotIn(("BEIJING", "MOSCOW", "2027-03-05"), keys)
         self.assertIn(("BEIJING", "MOSCOW", "2027-03-12"), keys)
-        q_all = fc.build_queue(CFG, db(), flex=2, corridors=False, only_feasible=False)
+        q_all = fc.build_queue(LEGACY, db(), flex=2, corridors=False, only_feasible=False)
         self.assertIn(("BEIJING", "MOSCOW", "2027-03-05"), {(j["origin_city"], j["dest_city"], j["date"]) for j in q_all})
 
     def test_multi_leg_return_corridors_are_queued(self):
-        q = fc.build_queue(CFG, db(), flex=2, corridors=True)
+        q = fc.build_queue(LEGACY, db(), flex=2, corridors=True)
         flex = [j for j in q if any(s.startswith("flex:MOSCOW>ISTANBUL>MADRID") for s in j["sources"])]
         self.assertTrue({j["dest_city"] for j in flex} >= {"ISTANBUL", "MADRID"})
         self.assertTrue(all(j["date"] <= "2027-03-25" and j["date"] != "2027-03-14" for j in flex))
 
     def test_branch_context_raises_priority(self):
         ctx = [{"city": "SHANGHAI", "arrive": "2027-03-06 10:00", "visited": ["BEIJING"]}]
-        plain = {(j["origin_city"], j["dest_city"], j["date"]): j for j in fc.build_queue(CFG, db(), corridors=False)}
-        withc = {(j["origin_city"], j["dest_city"], j["date"]): j for j in fc.build_queue(CFG, db(), corridors=False, contexts=ctx)}
+        plain = {(j["origin_city"], j["dest_city"], j["date"]): j for j in fc.build_queue(LEGACY, db(), corridors=False)}
+        withc = {(j["origin_city"], j["dest_city"], j["date"]): j for j in fc.build_queue(LEGACY, db(), corridors=False, contexts=ctx)}
         k = ("SHANGHAI", "MOSCOW", "2027-03-12")
         self.assertEqual(withc[k]["components"]["V"], 1.0)
         self.assertGreater(withc[k]["score"], plain[k]["score"])
         self.assertIn("context", withc[k]["sources"])
 
     def test_requests_raise_priority_and_are_never_duplicated(self):
-        reqs = [{"origin_city": "BEIJING", "dest_city": "CHENGDU", "date": "2027-03-01"}] * 3
-        q = fc.build_queue(CFG, db(), corridors=True, requests=reqs)
+        reqs = [{"origin_city": "BEIJING", "dest_city": "XIAN", "date": "2027-03-01"}] * 3       # Chengdu excluded 2026-12-05
+        q = fc.build_queue(LEGACY, db(), corridors=True, requests=reqs)
         keys = [(j["origin_city"], j["dest_city"], j["date"]) for j in q]
         self.assertEqual(len(keys), len(set(keys)))                                    # one provider search per route and date
-        j = next(x for x in q if (x["origin_city"], x["dest_city"], x["date"]) == ("BEIJING", "CHENGDU", "2027-03-01"))
+        j = next(x for x in q if (x["origin_city"], x["dest_city"], x["date"]) == ("BEIJING", "XIAN", "2027-03-01"))
         self.assertTrue(j["requested"])
         self.assertGreater(len(j["sources"]), 1)                                       # grid + request merged, searched once
 
     def test_kind_filter_never_hides_requested_searches(self):
         reqs = [{"origin_city": "SINGAPORE", "dest_city": "MOSCOW", "date": "2027-03-15"}]
-        q = fc.build_queue(CFG, db([("SIN", "SVO", "2027-03-17 10:00", "2099-01-01T00:00:00+00:00")]), corridors=False, requests=reqs)
+        q = fc.build_queue(LEGACY, db([("SIN", "SVO", "2027-03-17 10:00", "2099-01-01T00:00:00+00:00")]), corridors=False, requests=reqs)
         req = [j for j in q if j["requested"]]
         self.assertTrue(req)
         self.assertEqual(req[0]["kind"], "valuable")                                   # the route has fares on other days
         self.assertIn(req[0], fc.filter_kind(q, "required"))
 
     def test_opportunity_dates_around_observed_fares(self):
-        conn = db([("PEK", "TFU", "2027-02-20 08:30", "2099-01-01T00:00:00+00:00")])   # fresh quote on 20 Feb
-        q = fc.build_queue(CFG, conn, flex=2, corridors=False)
-        opp = {j["date"] for j in q if j["origin_city"] == "BEIJING" and j["dest_city"] == "CHENGDU" and "opportunity" in j["sources"]}
-        self.assertTrue({"2027-02-18", "2027-02-19", "2027-02-21", "2027-02-22"} & opp)
-        self.assertNotIn("2027-02-20", opp)                                             # already quoted
+        conn = db([("PEK", "XIY", "2027-02-21 08:30", "2099-01-01T00:00:00+00:00")])   # fresh quote on 21 Feb (Chengdu excluded 2026-12-05)
+        q = fc.build_queue(LEGACY, conn, flex=2, corridors=False)
+        opp = {j["date"] for j in q if j["origin_city"] == "BEIJING" and j["dest_city"] == "XIAN" and "opportunity" in j["sources"]}
+        self.assertTrue({"2027-02-19", "2027-02-20", "2027-02-22", "2027-02-23"} & opp)
+        self.assertNotIn("2027-02-21", opp)                                             # already quoted
 
     def test_existing_valid_itineraries_are_never_pruned(self):
         deploy = ROOT / "data/deploy/quotes.sqlite"

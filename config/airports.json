@@ -327,5 +327,21 @@
     "lon": -7.59,
     "name": "Casablanca Mohammed V",
     "tz": "Africa/Casablanca"
+  },
+  "NKG": {
+    "city": "NANJING",
+    "utc_offset": 8,
+    "lat": 31.742,
+    "lon": 118.862,
+    "name": "Nanjing Lukou",
+    "tz": "Asia/Shanghai"
+  },
+  "DYG": {
+    "city": "ZHANGJIAJIE",
+    "utc_offset": 8,
+    "lat": 29.103,
+    "lon": 110.443,
+    "name": "Zhangjiajie Hehua",
+    "tz": "Asia/Shanghai"
   }
 }

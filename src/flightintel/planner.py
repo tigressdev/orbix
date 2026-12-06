@@ -46,7 +46,30 @@ def expand(cfg):
             for o, dst in pairs:
                 jobs.append(Job(o, dst, d.isoformat(), st["id"], st.get("priority", 1)))
             d += timedelta(days=1)
-    return merge_jobs(jobs)
+    jobs = merge_jobs(jobs)
+    m = manifest_of(cfg)
+    if m is not None:                                   # excluded destinations never reach any search list
+        from .itinerary.tracking import drop_excluded_jobs
+        jobs = drop_excluded_jobs(m, jobs, cfg["airports"])
+    return jobs
+
+
+def manifest_of(cfg):
+    """The itinerary manifest named by config/trip.json `tracking_source`, or None (legacy stage-driven tracking)."""
+    src = cfg.get("tracking_source")
+    if not src:
+        return None
+    from .itinerary import manifest as M
+    return M.load(M.ROOT / src)
+
+
+def active_jobs(cfg):
+    """The ACTIVE scheduled searches: from the itinerary manifest when `tracking_source` is set, else the legacy stages grid."""
+    m = manifest_of(cfg)
+    if m is None:
+        return expand(cfg)
+    from .itinerary.tracking import active_flight_jobs
+    return active_flight_jobs(m, cfg["airports"])
 
 
 def last_searched(conn, provider):

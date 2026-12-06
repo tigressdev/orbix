@@ -16,6 +16,8 @@ const MorePage = lazy(() => import('@/features/preferences/MorePage'));
 const PreferencesPage = lazy(() => import('@/features/preferences/PreferencesPage'));
 const IntelPage = lazy(() => import('@/features/intel/IntelPage'));
 const ConciergePage = lazy(() => import('@/features/concierge/ConciergePage'));
+const ItineraryPage = lazy(() => import('@/features/itinerary/ItineraryPage'));
+const ItinerarySharePage = lazy(() => import('@/features/itinerary/ItineraryPage').then((m) => ({ default: m.ItinerarySharePage })));
 
 const Loading = () => <div className="mx-auto flex max-w-3xl flex-col gap-3 p-4"><Skeleton className="h-12 w-2/3" /><Skeleton className="h-40" /><Skeleton className="h-40" /></div>;
 
@@ -45,6 +47,8 @@ export default function App() {
         <Routes>
           <Route element={<AppShell session={session.data} />}>
             <Route index element={<JourneyPage />} />
+            <Route path="itinerary" element={<ItineraryPage />} />
+            <Route path="itinerary/share" element={<ItinerarySharePage />} />
             <Route path="explore" element={<ExplorePage />} />
             <Route path="atlas" element={<AtlasPage />} />
             <Route path="pulse" element={<PulsePage />} />

@@ -1,0 +1,105 @@
+{
+  "_doc": "ORBIX repository mapping for the canonical manifest china_russia_2027.json (schema 2.0). The canonical file is kept byte-for-byte as the user delivered it; everything ORBIX needs that the manifest does not carry (airport codes of excluded destinations, which stays a leg connects, links to price history, known schedules, buffers, door-to-door profiles, image mapping) lives here. Never put prices, bookings or itinerary dates here: those belong to the manifest.",
+  "for_manifest": {"trip_id": "china_russia_2027", "schema_version": "2.0", "version": "2026-12-06"},
+  "excluded_codes": {
+    "Chengdu": ["CHENGDU", "CTU", "TFU"],
+    "Hong Kong": ["HONG_KONG", "HKG"],
+    "Bangkok": ["BANGKOK", "BKK", "DMK"],
+    "Wangxian Valley": ["WANGXIAN", "WANGXIAN_VALLEY"]
+  },
+  "anchors": {
+    "F01": {"flight": "CA898", "depart_local": "2027-02-11T08:25", "arrive_local": "2027-02-11T22:35", "source": "CLAUDE.md fixed facts"},
+    "F02": {"depart_local": "2027-02-12T06:00", "arrive_local": "2027-02-12T09:10", "connects": [null, "S01"], "source": "CLAUDE.md fixed facts"},
+    "F08": {"depart_local": "2027-03-25T22:30", "arrive_local": "2027-03-26T05:30", "connects": ["S12", null], "source": "CLAUDE.md fixed facts"}
+  },
+  "legs": {
+    "F03": {"connects": ["S01", "S02"], "history_products": ["CA720 BUD-PEK 2027-02-14", "CA720 BUD-PEK 2027-02-15"], "scheduled_local": {"depart": "19:35", "arrive_next_day": "11:40"}, "schedule_source": "Air China CA720 timetable as read in the observation log"},
+    "F04": {"connects": ["S03", "S04"]},
+    "F05": {"connects": ["S09", "S10"], "alternative_group": "G_SZ_SH"},
+    "F06": {"connects": ["S10", "S11"], "history_products": ["MU PVG-SVO 2027-03-16"], "payer": "Dmitriy", "payer_source": "earlier plan (config/trip.json master_plan); not in the 2026-12-06 manifest"},
+    "F07": {"connects": ["S11", "S12"], "history_products": ["AT SVO-CMN-MAD"]},
+    "T01": {"connects": ["S02", "S03"]},
+    "T02": {"connects": ["S04", "S05"]},
+    "T03": {"connects": ["S05", "S06"]},
+    "T04": {"connects": ["S06", "S07"], "onward_transfer": "X01"},
+    "T05": {"connects": ["S07", "S08"]},
+    "T06": {"connects": ["S08", "S09"]},
+    "T07": {"connects": ["S09", "S10"], "alternative_group": "G_SZ_SH"},
+    "X01": {"connects": ["S06", "S07"], "estimated_minutes": 90, "estimate_basis": "typical road time Guilin North to Yangshuo countryside, unverified"},
+    "X02": {"connects": ["S07", "S08"], "required_by": "T05"}
+  },
+  "extra_transfers": [
+    {"id": "X03", "connects": ["S01", "S02"], "date": "2027-02-15", "origin": "PEK/PKX", "destination": "Beijing hotel", "mode": "taxi / airport express", "required_by": "F03", "estimated_minutes": 60, "estimate_basis": "typical, unverified", "status": "unbooked", "renumbered_from": "X02 of the 2026-12-05 draft"},
+    {"id": "X04", "connects": ["S03", "S04"], "date": "2027-02-22", "origin": "DYG", "destination": "Zhangjiajie lodging (Wulingyuan)", "mode": "taxi", "required_by": "F04", "estimated_minutes": 45, "estimate_basis": "typical, unverified", "status": "unbooked", "renumbered_from": "X03 of the 2026-12-05 draft"}
+  ],
+  "default_priority": "high",
+  "critical_constraints": {
+    "exact_nights": {"Yangshuo": 2, "Guangzhou": 3, "Shenzhen": 3},
+    "event_dates": {"Nanjing": "2027-02-20"},
+    "fixed_arrival": {"Shanghai": "2027-03-08"},
+    "fixed_departure": {"Shanghai": "2027-03-16"},
+    "birthday": {"city": "Shanghai", "date": "2027-03-14"},
+    "hotel_window": {"H_MOSCOW_NATIONAL": ["2027-03-19", "2027-03-20"], "H_BEIJING_01": ["2027-02-16", "2027-02-19"]},
+    "arrival_dependency": {"Beijing": "F03"},
+    "_source": "user brief of 2026-12-06: Yangshuo exactly 2, Guangzhou exactly 3, Shenzhen exactly 3; Lantern Festival 20 Feb; Shanghai 8-16 Mar, birthday 14 Mar; National 19-20 Mar; Anjia is the Beijing hotel anchor"
+  },
+  "buffers": {
+    "_doc": "Minutes. Used by the connection-time check when real times are known; with unknown times the check is UNVERIFIED, never passed.",
+    "flight_international_before": 180, "flight_domestic_before": 120, "rail_before": 45, "self_transfer_min": 180,
+    "air_to_rail_min": 150, "rail_to_rail_min": 60, "hotel_checkin_local": "14:00", "hotel_checkout_local": "12:00"
+  },
+  "mode_profiles": {
+    "_doc": "Door-to-door components in minutes for flight vs rail. ESTIMATES until a schedule is observed. T07 in-vehicle uses the lower bound of the manifest reference range (450-690 min).",
+    "G_SZ_SH": {
+      "F05": {"mode": "flight", "access_min": 60, "pre_departure_min": 120, "in_vehicle_min": 145, "post_arrival_min": 30, "egress_min": 45, "checked_bag_included": null, "connection_risk": "medium", "risk_notes": ["air traffic control / weather delays", "airport far from Futian"], "estimate_basis": "typical SZX-SHA block time, unverified"},
+      "T07": {"mode": "rail", "access_min": 35, "pre_departure_min": 45, "in_vehicle_min": 450, "post_arrival_min": 5, "egress_min": 40, "checked_bag_included": true, "luggage_rule": "China Railway free allowance 20 kg per adult (D/G trains)", "connection_risk": "low", "risk_notes": ["station security queues"], "estimate_basis": "manifest reference 450-690 min, lower bound"}
+    }
+  },
+  "waypoints": {"Guilin North": {"lat": 25.33, "lon": 110.30, "precision": "approximate_station"}},
+  "assets": {
+    "registry": "frontend/public/images/orbix/assets.json",
+    "public_dir": "frontend/public",
+    "_doc": "Scenic images are matched to stays by the registry's `destination` (role hero = chapter image, secondary = gallery). Hotel images are mapped by hotel id below because the registry only names the city. `derived` are crops/resizes of registry files (no new images): the two full listing screenshots are cropped to their photo gallery so stale listing prices are not shown as current.",
+    "hotels": {
+      "H_BEIJING_01": "hotels/anjia.webp",
+      "H_NANJING_01": "hotels/shiguang.webp",
+      "H_NANJING_02": "hotels/bolanting.webp",
+      "H_FENGHUANG_01": "hotels/qingshanjian.webp",
+      "H_YANGSHUO_01": "hotels/hidden-brook.webp",
+      "H_GUANGZHOU_01": "derived/elaine-savile-gallery.webp",
+      "H_SHENZHEN_01": "derived/xipa-gallery.webp",
+      "H_MOSCOW_NATIONAL": "scenic/national-concept.webp"
+    },
+    "stay_overrides": {"S06": {"hero": "hotels/qingshanjian.webp", "reason": "registry: fenghuang.webp is concept_only; prefer the Qingshanjian listing crop for the chapter"}},
+    "derived": [
+      {"path": "derived/elaine-savile-gallery.webp", "from": "hotels/elaine-savile.webp", "crop": [62, 152, 1222, 442], "reason": "photo gallery only; hides the stale listing price"},
+      {"path": "derived/xipa-gallery.webp", "from": "hotels/xipa.webp", "crop": [110, 124, 1155, 386], "reason": "photo gallery only; hides the stale listing price"}
+    ],
+    "responsive_suffix": ".720.webp",
+    "alt": {
+      "scenic/budapest.webp": {"pt-BR": "Ilustração: Parlamento de Budapeste ao entardecer, à beira do Danúbio", "ru-RU": "Иллюстрация: здание Парламента в Будапеште на закате у Дуная", "en": "Illustration: Budapest Parliament at dusk on the Danube"},
+      "scenic/chain-bridge.webp": {"pt-BR": "Ilustração: Ponte das Correntes iluminada ao crepúsculo", "ru-RU": "Иллюстрация: Цепной мост в сумерках", "en": "Illustration: the Chain Bridge lit at twilight"},
+      "scenic/beijing.webp": {"pt-BR": "Ilustração: hutong nevado com lanternas vermelhas ao entardecer", "ru-RU": "Иллюстрация: заснеженный хутун с красными фонарями на закате", "en": "Illustration: snowy hutong with red lanterns at dusk"},
+      "scenic/nanjing.webp": {"pt-BR": "Ilustração: lanternas refletidas no canal durante o festival", "ru-RU": "Иллюстрация: фонари отражаются в канале во время праздника", "en": "Illustration: lanterns reflected on the canal during the festival"},
+      "scenic/zhangjiajie.webp": {"pt-BR": "Ilustração: pináculos de arenito de Zhangjiajie entre nuvens ao amanhecer", "ru-RU": "Иллюстрация: песчаниковые столбы Чжанцзяцзе в облаках на рассвете", "en": "Illustration: Zhangjiajie sandstone pillars in cloud at dawn"},
+      "scenic/furong.webp": {"pt-BR": "Ilustração: vila antiga iluminada junto à cachoeira", "ru-RU": "Иллюстрация: старинная деревня у водопада в огнях", "en": "Illustration: old town lit beside the waterfall"},
+      "scenic/fenghuang.webp": {"pt-BR": "Ilustração conceitual de uma vila de montanha à noite; não retrata Fenghuang", "ru-RU": "Концептуальная иллюстрация горной деревни ночью; это не Фэнхуан", "en": "Concept illustration of a mountain village at night; not a depiction of Fenghuang"},
+      "scenic/yangshuo.webp": {"pt-BR": "Ilustração: balsa de bambu sob montanhas cársticas ao amanhecer", "ru-RU": "Иллюстрация: бамбуковый плот среди карстовых гор на рассвете", "en": "Illustration: bamboo raft under karst mountains at dawn"},
+      "scenic/guangzhou.webp": {"pt-BR": "Ilustração: jardim chinês com cerejeiras em flor", "ru-RU": "Иллюстрация: китайский сад с цветущей сакурой", "en": "Illustration: Chinese garden with cherry blossoms"},
+      "scenic/blossoms-alternate.webp": {"pt-BR": "Ilustração: caminho entre cerejeiras e pavilhão à beira do lago", "ru-RU": "Иллюстрация: дорожка среди сакуры и павильон у озера", "en": "Illustration: path through cherry trees and a lakeside pavilion"},
+      "scenic/shenzhen.webp": {"pt-BR": "Ilustração: skyline de Shenzhen ao entardecer", "ru-RU": "Иллюстрация: небоскрёбы Шэньчжэня на закате", "en": "Illustration: Shenzhen skyline at dusk"},
+      "scenic/huaqiangbei.webp": {"pt-BR": "Ilustração: rua de Huaqiangbei com letreiros de neon à noite", "ru-RU": "Иллюстрация: улица Хуацянбэй с неоновыми вывесками ночью", "en": "Illustration: Huaqiangbei street with neon signs at night"},
+      "scenic/shanghai.webp": {"pt-BR": "Ilustração: o Bund e Pudong ao crepúsculo", "ru-RU": "Иллюстрация: набережная Вайтань и Пудун в сумерках", "en": "Illustration: the Bund and Pudong at twilight"},
+      "scenic/french-concession.webp": {"pt-BR": "Ilustração: café sob plátanos na antiga Concessão Francesa", "ru-RU": "Иллюстрация: кафе под платанами во Французской концессии", "en": "Illustration: café under plane trees in the former French Concession"},
+      "scenic/moscow.webp": {"pt-BR": "Ilustração: Praça Vermelha ao entardecer dourado", "ru-RU": "Иллюстрация: Красная площадь в золотом закатном свете", "en": "Illustration: Red Square in golden evening light"},
+      "scenic/national-concept.webp": {"pt-BR": "Ilustração conceitual: café da manhã com vista para o Kremlin; não é foto do Hotel National", "ru-RU": "Концептуальная иллюстрация: завтрак с видом на Кремль; это не фотография «Националя»", "en": "Concept illustration: breakfast with a Kremlin view; not a photograph of Hotel National"},
+      "hotels/anjia.webp": {"pt-BR": "Fotos do anúncio do Anjia Hotel: fachada, recepção e quartos", "ru-RU": "Фото из объявления Anjia Hotel: фасад, ресепшен и номера", "en": "Anjia Hotel listing photos: façade, lobby and rooms"},
+      "hotels/shiguang.webp": {"pt-BR": "Foto do anúncio do Shiguang Blue Whale: quarto com cama de casal", "ru-RU": "Фото из объявления Shiguang Blue Whale: номер с двуспальной кроватью", "en": "Shiguang Blue Whale listing photo: double room"},
+      "hotels/bolanting.webp": {"pt-BR": "Foto do anúncio do Bolanting Yinzhu: varanda com vista para o rio", "ru-RU": "Фото из объявления Bolanting Yinzhu: балкон с видом на реку", "en": "Bolanting Yinzhu listing photo: balcony overlooking the river"},
+      "hotels/qingshanjian.webp": {"pt-BR": "Foto do anúncio da Qingshanjian: varanda à noite sobre o rio iluminado", "ru-RU": "Фото из объявления Qingshanjian: балкон ночью над освещённой рекой", "en": "Qingshanjian listing photo: balcony at night over the lit river"},
+      "hotels/hidden-brook.webp": {"pt-BR": "Foto do anúncio do Hidden Brook: quarto com janelas panorâmicas para as montanhas", "ru-RU": "Фото из объявления Hidden Brook: номер с панорамными окнами на горы", "en": "Hidden Brook listing photo: room with panoramic mountain windows"},
+      "derived/elaine-savile-gallery.webp": {"pt-BR": "Fotos do anúncio do Elaine Savile: varanda alta com vista da cidade e quartos", "ru-RU": "Фото из объявления Elaine Savile: высокий балкон с видом на город и номера", "en": "Elaine Savile listing photos: high balcony city view and rooms"},
+      "derived/xipa-gallery.webp": {"pt-BR": "Fotos do anúncio do Xipa Executive: sala, quartos e vista de Futian", "ru-RU": "Фото из объявления Xipa Executive: гостиная, номера и вид на Футянь", "en": "Xipa Executive listing photos: living room, rooms and Futian view"}
+    }
+  }
+}
