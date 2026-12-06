@@ -62,8 +62,19 @@ Variantes `.720.webp` alimentam `srcset`. O overlay mapeia hotel → imagem e gu
 A interface marca a origem de cada imagem (ilustração / foto de anúncio / conceito). Sem imagem verificada = placeholder (hoje: Madri).
 
 ## Telas
-`/itinerary` (completa: preços, decisões, validação) e `/itinerary/share` (apresentação para o Dmitriy: sem códigos de reserva,
-pagamentos diferidos, preços ou rastreamento). PT/RU/EN.
+`/` Home (mapa-múndi gerado do manifesto: S01–S12, âncoras, waypoints; linha do tempo; próximas aquisições; resumo financeiro),
+`/itinerary` (completa: preços, decisões, validação), `/itinerary/share` (apresentação para o Dmitriy: sem códigos de reserva,
+pagamentos, preços, finanças ou rastreamento), `/acquisitions` (voos/trens/hotéis/experiências por ID) e `/finances`. PT/RU/EN
+(preferência única `orbix.lang`). Geometria do mapa: `frontend/src/features/home/routeGeometry.ts` (pura, testada).
+
+## Finanças (Travel Cost Intelligence, `itinerary/costs.py`)
+Motor único em Decimal sobre o payload do manifesto: uma linha de despesa por obrigação (`tier` confirmed/projected/unknown,
+alocação por beneficiário). Ida e volta comprada = uma linha (`finance.evidence` no overlay liga F01+F08 e F02 ao `fixed` do
+trip.json, sem copiar localizador, bilhete ou cartão). Alternativas (`alternative_group`) são exclusivas; presente e premissas
+pessoais são opcionais e ficam fora da base. Câmbio: snapshot por USD (`reference_fx.json` + `fx.json`, `as_of`, `stale` > 14 dias);
+sem taxa = `null`. Acerto entre os dois: só hotéis (regra `(H−D)/2` de ledger.py). API: `GET /api/intel/itinerary/finance`,
+`POST …/finance/scenario` (what-if, não grava, não altera confirmados), `GET/PUT …/finance/assumptions` (premissas por usuário no
+servidor; cada um grava só as suas). Testes: `tests/test_finance.py`, `tests/test_finance_routes.py`.
 
 ## Comandos
 ```

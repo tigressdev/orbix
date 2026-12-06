@@ -1,0 +1,29 @@
+dist/index.html 1.19 kB │ gzip: 0.56 kB
+dist/assets/index-6UuREovu.css 109.22 kB │ gzip: 18.51 kB
+dist/assets/arrow-right-EF_Ie2FM.js 0.20 kB │ gzip: 0.18 kB
+dist/assets/search-CjBzarW_.js 0.21 kB │ gzip: 0.19 kB
+dist/assets/plane-BgYTr0Ef.js 0.34 kB │ gzip: 0.27 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js 0.72 kB │ gzip: 0.42 kB
+dist/assets/useMutation-B6LXnRZz.js 2.40 kB │ gzip: 1.01 kB
+dist/assets/MorePage-BcsbMPbX.js 3.04 kB │ gzip: 1.44 kB
+dist/assets/createLucideIcon-xddfw6Yl.js 3.12 kB │ gzip: 1.50 kB
+dist/assets/model-Byl2il06.js 3.30 kB │ gzip: 1.79 kB
+dist/assets/routeGeometry-xDGBDFUu.js 4.21 kB │ gzip: 1.71 kB
+dist/assets/Chapters-eQjg0PZ3.js 5.96 kB │ gzip: 2.37 kB
+dist/assets/WorldRouteMap-BZQShXg0.js 7.41 kB │ gzip: 3.25 kB
+dist/assets/AcquisitionsPage-D5hplolD.js 9.86 kB │ gzip: 3.70 kB
+dist/assets/ConciergePage-CRzHr-zU.js 10.78 kB │ gzip: 3.64 kB
+dist/assets/i18n-DlvOd2UD.js 11.71 kB │ gzip: 5.00 kB
+dist/assets/HomePage-dMjOmCpj.js 12.60 kB │ gzip: 4.25 kB
+dist/assets/IntelPage-CKTLHs-C.js 20.28 kB │ gzip: 6.71 kB
+dist/assets/ItineraryPage-_wlAXRWt.js 24.22 kB │ gzip: 8.16 kB
+dist/assets/primitives-B5vf3EsJ.js 25.81 kB │ gzip: 8.89 kB
+dist/assets/ExplorePage---_4159q.js 28.67 kB │ gzip: 8.27 kB
+dist/assets/FinancePage-DbYOp2sT.js 35.41 kB │ gzip: 9.34 kB
+dist/assets/PulsePage-ClcLAqKy.js 39.97 kB │ gzip: 10.71 kB
+dist/assets/PreferencesPage-Cm32b3e4.js 108.27 kB │ gzip: 33.91 kB
+dist/assets/charts-COcls8iA.js 393.38 kB │ gzip: 112.67 kB
+dist/assets/index-Bb9koRC-.js 493.28 kB │ gzip: 162.12 kB
+dist/assets/maplibre-B_B0iV8w.js 1,027.67 kB │ gzip: 272.98 kB
+(!) Some chunks are larger than 900 kB after minification. Consider:
+✓ built in 1.08s

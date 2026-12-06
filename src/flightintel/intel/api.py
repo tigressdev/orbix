@@ -301,3 +301,17 @@ def itinerary_share():
     """Presentation view of the itinerary without private booking identifiers or payment details beyond the shared ledger."""
     from ..itinerary.view import build
     return jsonable(build(share_view=True))
+
+
+# ---------------------------------------------------------------- Travel Cost Intelligence (single engine: itinerary/costs.py)
+def itinerary_finance(assumptions=None, overrides=None):
+    """Per-traveler costs (EUR/BRL/USD/RUB), lodging and transport metrics, cashflows and settlement. `overrides` = what-if scenario
+    (never persisted, never changes bookings, payments or the manifest)."""
+    from datetime import timezone
+    from ..itinerary import costs, manifest as M
+    from ..itinerary.pricing import load_rates
+    from ..itinerary.view import build
+    m = M.load()
+    v = build(m=m)
+    today = datetime.now(timezone.utc).date()
+    return jsonable(costs.build(v, m, load_config().get("fixed") or {}, load_rates(), today, assumptions, overrides))

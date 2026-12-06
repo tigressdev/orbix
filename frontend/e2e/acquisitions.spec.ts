@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test';
+import { noOverflow } from './helpers';
+
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.clear()); });
+
+test('acquisitions list only manifest IDs, with status, evidence and next action', async ({ page, request }, info) => {
+  const it = await (await request.get('/api/intel/itinerary')).json();
+  await page.goto('/acquisitions');
+  const flights = page.getByTestId('acq-flights');
+  await expect(flights).toBeVisible({ timeout: 30_000 });
+  const ids = await flights.locator('[data-leg]').evaluateAll((r) => r.map((x) => (x as HTMLElement).dataset.leg));
+  const open = it.legs.filter((l: { kind: string; booking_status: string; comparison_only?: boolean }) => l.kind === 'flight' && !/confirmed|reported/.test(l.booking_status)).map((l: { id: string }) => l.id);
+  expect(new Set(ids)).toEqual(new Set(open));
+  await noOverflow(page);
+  await page.screenshot({ path: `e2e/shots/acquisitions-${info.project.name}.png` });
+  await page.getByTestId('acq-tab-trains').click();
+  await expect(page.getByTestId('acq-trains')).toBeVisible();
+  await page.getByTestId('acq-tab-hotels').click();
+  await expect(page.getByTestId('acq-hotels').locator('[data-hotel]')).toHaveCount(it.hotels.length);
+  await page.getByTestId('acq-tab-exp').click();
+  await expect(page.getByRole('link', { name: /catálogo de experiências/ })).toBeVisible();
+});
+
+test('price pulse: itinerary legs by default, history on request, research collapsed', async ({ page }, info) => {
+  await page.goto('/pulse');
+  await expect(page.getByRole('heading', { name: 'Where prices are moving' })).toBeVisible();
+  const legs = page.getByTestId('pulse-legs');
+  await expect(legs.first()).toBeVisible();
+  for (const t of await legs.allInnerTexts()) expect(t).toMatch(/^F\d\d/);              // active = tied to an open manifest leg
+  await page.getByRole('button', { name: /All tracked routes/ }).click();
+  await expect(page.getByText('history · not in itinerary').first()).toBeVisible();
+  await expect(page.getByTestId('pulse-research')).not.toHaveAttribute('open', '');
+  await expect(page.getByText(/Needs 2 days|Baseline only/).first()).toBeVisible();      // a one-day baseline is never called a trend
+  await noOverflow(page);
+  await page.screenshot({ path: `e2e/shots/pulse-${info.project.name}.png` });
+});

@@ -1,0 +1,50 @@
+## python unittest
+Ran 283 tests in 4.800s
+
+OK
+## itinerary validate
+exit 0
+## itinerary audit
+exit 0
+## itinerary assets
+exit 0
+## itinerary rail
+exit 0
+## itinerary migrate
+exit 0
+[   warning] BEIJING_DEPENDENCY       F03,S02          if F03 flies 2027-02-14: Beijing arrival 2027-02-15, night(s) 2027-02-15 without hotel (Anjia unchanged)
+[   warning] BUDAPEST_EXTENSION       F03,S01          if F03 flies 2027-02-15: Budapest needs night(s) 2027-02-14
+{"unverified": 13, "warning": 8} OK
+## typecheck
+exit 0
+## vitest
+ Test Files  8 passed (8)
+      Tests  33 passed (33)
+## build
+dist/index.html                                         1.03 kB │ gzip:   0.52 kB
+dist/assets/index-C1D3kskZ.css                        110.42 kB │ gzip:  18.76 kB
+dist/assets/chevron-right-gYHPXvUo.js                   0.15 kB │ gzip:   0.15 kB
+dist/assets/arrow-left-xCSgYekU.js                      0.19 kB │ gzip:   0.18 kB
+dist/assets/arrow-right-Y-7tys92.js                     0.19 kB │ gzip:   0.17 kB
+dist/assets/search-BR8lVO0K.js                          0.20 kB │ gzip:   0.18 kB
+dist/assets/bed-double-BSYyhkOE.js                      0.32 kB │ gzip:   0.22 kB
+dist/assets/gift-D8PgG68p.js                            0.37 kB │ gzip:   0.27 kB
+dist/assets/triangle-exclamation-point-C_uLL-ZN.js      0.52 kB │ gzip:   0.34 kB
+dist/assets/undo-2-D0FOoL9o.js                          0.69 kB │ gzip:   0.38 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js                0.72 kB │ gzip:   0.42 kB
+dist/assets/MorePage-DMM4zerm.js                        2.15 kB │ gzip:   1.02 kB
+dist/assets/AtlasPage-FMB6KkJM.js                       2.89 kB │ gzip:   1.40 kB
+dist/assets/RouteDateSearch-BURaXigk.js                 5.68 kB │ gzip:   2.20 kB
+dist/assets/AtlasMap-BLLOiHO3.js                        7.49 kB │ gzip:   3.35 kB
+dist/assets/ConciergePage-wSbunZsv.js                  10.73 kB │ gzip:   3.62 kB
+dist/assets/JourneyPage-DMv2aLVP.js                    19.92 kB │ gzip:   7.28 kB
+dist/assets/IntelPage-C1u-fqoi.js                      20.20 kB │ gzip:   6.67 kB
+dist/assets/ExplorePanel-BEnd-Co0.js                   24.99 kB │ gzip:   8.24 kB
+dist/assets/ExplorePage-CBZjnEws.js                    30.76 kB │ gzip:   9.02 kB
+dist/assets/PulsePage-yXjQ1hbf.js                      32.50 kB │ gzip:   8.48 kB
+dist/assets/ItineraryPage-CY2Kh5e6.js                  54.62 kB │ gzip:  18.77 kB
+dist/assets/PreferencesPage-Cd8_9oxY.js               108.23 kB │ gzip:  33.90 kB
+dist/assets/charts-COcls8iA.js                        393.38 kB │ gzip: 112.67 kB
+dist/assets/index-Y2V6NjiR.js                         496.33 kB │ gzip: 160.94 kB
+dist/assets/maplibre-B_B0iV8w.js                    1,027.67 kB │ gzip: 272.98 kB
+[32m✓ built in 969ms[39m

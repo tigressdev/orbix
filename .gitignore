@@ -29,3 +29,6 @@ data/queue/
 
 # personal financial ledger (Revolut balances, cost basis): never commit
 data/finance/
+
+# TypeScript incremental build state (rewritten by every typecheck)
+*.tsbuildinfo

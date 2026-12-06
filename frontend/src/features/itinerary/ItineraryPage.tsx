@@ -8,6 +8,7 @@ import { Chapters, eventLabel } from './Chapters';
 import { Figure } from './Figure';
 import { Hotels, Money } from './HotelsMoney';
 import { LANGS, T, cityName, fmtDate, loc } from './i18n';
+import { useLang } from '@/features/home/i18n';
 import { RouteMap } from './RouteMap';
 import { Comparison, LegList, PriceHistory, Rail } from './Transport';
 
@@ -30,7 +31,7 @@ export function ItinerarySharePage() {
 const Loading = () => <div className="mx-auto flex max-w-5xl flex-col gap-3"><Skeleton className="h-72" /><Skeleton className="h-64" /><Skeleton className="h-64" /></div>;
 
 function Atlas({ it, events, full }: { it: ItineraryBase; events: EventItem[]; full?: Itinerary }) {
-  const [lang, setLang] = useState<Lang>('pt');
+  const [lang, setLang] = useLang();
   const share = !full;
   const sections: [string, Record<Lang, string>][] = [['route', T.nav_route], ['chapters', T.nav_chapters], ['hotels', T.nav_hotels], ['transport', T.nav_transport],
     ['money', T.nav_money], ...(full ? [['open', T.nav_open] as [string, Record<Lang, string>]] : [])];
