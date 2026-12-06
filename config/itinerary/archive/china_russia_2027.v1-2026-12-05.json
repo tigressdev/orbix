@@ -1,0 +1,122 @@
+{
+  "_doc": "ORBIX canonical itinerary manifest (source of truth for active tracking). Based on the user's manifest of 2026-12-05; ORBIX additions are stable ids (S/F/T/X/H), coordinates, localized names, anchors, transfers, buffers and mode profiles. Prices here are never live availability: see docs/ITINERARY_MANIFEST.md.",
+  "project": "ORBIX",
+  "trip_id": "china_russia_2027",
+  "version": "2026-12-05",
+  "manifest_revision": 1,
+  "travelers": 2,
+  "traveler_names": ["Helen", "Dmitriy"],
+  "base_currency": "EUR",
+  "comparison_currencies": ["EUR", "USD", "BRL", "RUB", "CNY"],
+  "timezone": "America/Sao_Paulo",
+  "travel_period": {"start": "2027-02-11", "end": "2027-03-26"},
+  "excluded_destinations": ["Chengdu", "Hong Kong", "Bangkok", "Wangxian Valley"],
+  "excluded_codes": {
+    "Chengdu": ["CHENGDU", "CTU", "TFU"],
+    "Hong Kong": ["HONG_KONG", "HKG"],
+    "Bangkok": ["BANGKOK", "BKK", "DMK"],
+    "Wangxian Valley": ["WANGXIAN", "WANGXIAN_VALLEY"]
+  },
+  "anchors": [
+    {"id": "F01", "kind": "flight", "flight": "CA898", "origin": "GRU", "destination": "MAD", "date": "2027-02-11", "depart_local": "2027-02-11T08:25", "arrive_local": "2027-02-11T22:35", "booking_status": "purchased", "travelers": ["Helen"], "track": false},
+    {"id": "F02", "kind": "flight", "flight": "FR6713", "origin": "MAD", "destination": "BUD", "date": "2027-02-12", "depart_local": "2027-02-12T06:00", "arrive_local": "2027-02-12T09:10", "booking_status": "purchased", "checked_kg": 20, "travelers": ["Helen"], "track": false, "connects": [null, "S01"]},
+    {"id": "F08", "kind": "flight", "flight": "CA897", "origin": "MAD", "destination": "GRU", "date": "2027-03-25", "depart_local": "2027-03-25T22:30", "arrive_local": "2027-03-26T05:30", "booking_status": "purchased", "travelers": ["Helen"], "track": false}
+  ],
+  "itinerary": [
+    {"id": "S01", "destination": "Budapest", "arrival": "2027-02-12", "departure": "2027-02-14", "nights": 2, "lat": 47.497, "lon": 19.040, "names": {"pt": "Budapeste", "ru": "Будапешт"}},
+    {"id": "S02", "destination": "Beijing", "arrival": "2027-02-15", "departure": "2027-02-19", "nights": 4, "arrival_flexible": true, "arrival_depends_on": "F03", "lat": 39.904, "lon": 116.407, "names": {"pt": "Pequim", "ru": "Пекин"}},
+    {"id": "S03", "destination": "Nanjing", "arrival": "2027-02-19", "departure": "2027-02-22", "nights": 3, "lat": 32.060, "lon": 118.796, "names": {"pt": "Nanquim", "ru": "Нанкин"}},
+    {"id": "S04", "destination": "Zhangjiajie", "arrival": "2027-02-22", "departure": "2027-02-25", "nights": 3, "lat": 29.117, "lon": 110.479, "names": {"pt": "Zhangjiajie", "ru": "Чжанцзяцзе"}},
+    {"id": "S05", "destination": "Furong", "arrival": "2027-02-25", "departure": "2027-02-26", "nights": 1, "lat": 28.840, "lon": 109.960, "names": {"pt": "Furong", "ru": "Фужун"}},
+    {"id": "S06", "destination": "Fenghuang", "arrival": "2027-02-26", "departure": "2027-02-28", "nights": 2, "lat": 27.948, "lon": 109.599, "names": {"pt": "Fenghuang", "ru": "Фэнхуан"}},
+    {"id": "S07", "destination": "Yangshuo", "arrival": "2027-02-28", "departure": "2027-03-02", "nights": 2, "exact_nights": 2, "lat": 24.778, "lon": 110.496, "names": {"pt": "Yangshuo", "ru": "Яншо"}},
+    {"id": "S08", "destination": "Guangzhou", "arrival": "2027-03-02", "departure": "2027-03-05", "nights": 3, "exact_nights": 3, "lat": 23.129, "lon": 113.264, "names": {"pt": "Cantão", "ru": "Гуанчжоу"}},
+    {"id": "S09", "destination": "Shenzhen", "arrival": "2027-03-05", "departure": "2027-03-08", "nights": 3, "allocation_provisional": true, "lat": 22.543, "lon": 114.058, "names": {"pt": "Shenzhen", "ru": "Шэньчжэнь"}},
+    {"id": "S10", "destination": "Shanghai", "arrival": "2027-03-08", "departure": "2027-03-16", "nights": 8, "fixed_arrival": true, "fixed_departure": true, "lat": 31.230, "lon": 121.474, "names": {"pt": "Xangai", "ru": "Шанхай"}},
+    {"id": "S11", "destination": "Moscow", "arrival": "2027-03-16", "departure": "2027-03-20", "nights": 4, "onward_date_flexible": true, "onward_depends_on": "F07", "lat": 55.756, "lon": 37.617, "names": {"pt": "Moscou", "ru": "Москва"}}
+  ],
+  "flight_tracking": [
+    {"id": "F03", "connects": ["S01", "S02"], "origin": ["BUD"], "destination": ["PEK", "PKX"], "date": "2027-02-14", "alternative_dates": ["2027-02-15"], "preferred_flight": "CA720", "direct_preferred": true, "target_price": 550, "currency": "USD", "priority": "critical", "history_products": ["CA720 BUD-PEK 2027-02-14", "CA720 BUD-PEK 2027-02-15"], "scheduled_local": {"depart": "19:35", "arrive_next_day": "11:40"}},
+    {"id": "F04", "connects": ["S03", "S04"], "origin": ["NKG"], "destination": ["DYG"], "date": "2027-02-22", "direct_preferred": true, "observed_price": 140, "observed_currency": "USD", "observed_at": null, "priority": "high"},
+    {"id": "F05", "connects": ["S09", "S10"], "origin": ["SZX"], "destination": ["SHA", "PVG"], "date": "2027-03-08", "compare_rail": true, "alternative_group": "G_SZ_SH", "priority": "high"},
+    {"id": "F06", "connects": ["S10", "S11"], "origin": ["SHA", "PVG"], "destination": ["SVO", "VKO", "DME"], "date": "2027-03-16", "direct_preferred": true, "priority": "high", "payer": "Dmitriy", "history_products": ["MU PVG-SVO 2027-03-16"]},
+    {"id": "F07", "connects": ["S11", null], "origin": ["SVO", "VKO", "DME"], "destination": ["MAD"], "date_range": {"start": "2027-03-20", "end": "2027-03-24"}, "priority": "high", "history_products": ["AT SVO-CMN-MAD"]}
+  ],
+  "rail_tracking": [
+    {"id": "T01", "connects": ["S02", "S03"], "date": "2027-02-19", "origin": "Beijing South", "destination": "Nanjing South"},
+    {"id": "T02", "connects": ["S04", "S05"], "date": "2027-02-25", "origin": "Zhangjiajie West", "destination": "Furongzhen"},
+    {"id": "T03", "connects": ["S05", "S06"], "date": "2027-02-26", "origin": "Furongzhen", "destination": "Fenghuang Gucheng"},
+    {"id": "T04", "connects": ["S06", "S07"], "date": "2027-02-28", "origin": "Fenghuang Gucheng", "destination": "Guilin North", "preferred_train": "D3969", "preferred_train_verified": false, "transfer_required": true, "onward_transfer": "X01"},
+    {"id": "T05", "connects": ["S07", "S08"], "date": "2027-03-02", "origin": "Yangshuo", "destination": "Guangzhou South"},
+    {"id": "T06", "connects": ["S08", "S09"], "date": "2027-03-05", "origin": "Guangzhou South", "destination": "Shenzhen North"},
+    {"id": "T07", "connects": ["S09", "S10"], "date": "2027-03-08", "origin": "Shenzhen North", "destination": "Shanghai Hongqiao", "alternative_to": "F05", "alternative_group": "G_SZ_SH"}
+  ],
+  "transfers": [
+    {"id": "X01", "connects": ["S06", "S07"], "date": "2027-02-28", "origin": "Guilin North", "destination": "Yangshuo", "mode": "road (car / shuttle)", "required_by": "T04", "estimated_minutes": 90, "estimate_basis": "typical road time, unverified"},
+    {"id": "X02", "connects": ["S01", "S02"], "date": "2027-02-15", "origin": "PEK/PKX", "destination": "Beijing hotel", "mode": "taxi / airport express", "required_by": "F03", "estimated_minutes": 60, "estimate_basis": "typical, unverified"},
+    {"id": "X03", "connects": ["S03", "S04"], "date": "2027-02-22", "origin": "DYG", "destination": "Zhangjiajie lodging", "mode": "taxi", "required_by": "F04", "estimated_minutes": 45, "estimate_basis": "typical, unverified"}
+  ],
+  "confirmed_hotels": [
+    {"id": "H_BEIJING_01", "name": "Anjia Hotel", "city": "Beijing", "stay": "S02", "checkin": "2027-02-16", "checkout": "2027-02-19", "amount": 85.01, "currency": "EUR", "payer": "Helen", "booking_status": "confirmed", "payment_status": "scheduled", "payment_date": "2027-02-13"},
+    {"id": "H_NANJING_01", "name": "Shiguang Blue Whale Hotel", "city": "Nanjing", "stay": "S03", "checkin": "2027-02-19", "checkout": "2027-02-20", "amount": 143.81, "currency": "BRL", "payer": "Helen", "booking_status": "confirmed", "payment_status": "unknown"}
+  ],
+  "planned_hotels": [
+    {"id": "H_NANJING_02", "name": "Bolanting Yinzhu", "city": "Nanjing", "stay": "S03", "checkin": "2027-02-20", "checkout": "2027-02-22", "amount": 77, "currency": "EUR", "price_kind": "observed", "payer": "Dmitriy", "booking_status": "pending"},
+    {"id": "H_FENGHUANG_01", "name": "Qingshanjian Riverside Stilt House Inn", "branch": "Phoenix Ancient Town - Hongqiao North Gate Pier Branch", "city": "Fenghuang", "city_cn": "凤凰古城", "stay": "S06", "checkin": "2027-02-26", "checkout": "2027-02-28", "nights": 2, "guests": 2, "room": "Queen Room With View", "room_requested": "River View with Balcony", "room_size_m2": 20, "river_view": true, "private_balcony": true, "observed_price": 75.00, "currency": "EUR", "price_per_night": 37.50, "price_per_person_night": 18.75, "price_kind": "observed", "proposed_payer": "Helen", "payer": "Helen", "booking_status": "shortlisted", "prepayment_required": true, "cancellation_window_minutes": 30, "smoking_permitted": true, "provider": "Trip.com"},
+    {"id": "H_YANGSHUO_01", "name": "Hidden Brook Family Pool Retreat", "city": "Yangshuo", "stay": "S07", "checkin": "2027-02-28", "checkout": "2027-03-02", "payer": "Dmitriy", "room": "Panoramic Mountain View with Bathtub", "requires_requote": true, "booking_status": "planned"},
+    {"id": "H_GUANGZHOU_01", "name": "Elaine Savile Apartment", "city": "Guangzhou", "stay": "S08", "checkin": "2027-03-02", "checkout": "2027-03-05", "observed_price_eur": 89, "price_kind": "observed", "payer": "Dmitriy", "requires_requote": true, "booking_status": "planned"},
+    {"id": "H_SHENZHEN_01", "name": "Xipa Executive Apartment", "city": "Shenzhen", "stay": "S09", "checkin": "2027-03-05", "checkout": "2027-03-08", "payer": "Helen", "requires_requote": true, "booking_status": "planned"},
+    {"id": "H_MOSCOW_01", "name": "Hotel National", "city": "Moscow", "stay": "S11", "checkin": "2027-03-19", "checkout": "2027-03-20", "room_preference": "Kremlin View", "payer": null, "booking_status": "planned"}
+  ],
+  "fixed_experiences": [
+    {"id": "E01", "date": "2027-02-20", "city": "Nanjing", "event": "Lantern Festival"},
+    {"id": "E02", "date_range": ["2027-03-02", "2027-03-05"], "city": "Guangzhou", "event": "Conghua Cherry Blossoms", "seasonal": true},
+    {"id": "E03", "date": "2027-03-14", "city": "Shanghai", "event": "Birthday", "no_travel": true},
+    {"id": "E04", "date": "2027-03-19", "city": "Moscow", "event": "Hotel National"}
+  ],
+  "critical_constraints": {
+    "exact_nights": {"Yangshuo": 2, "Guangzhou": 3},
+    "provisional_nights": {"Shenzhen": 3},
+    "event_dates": {"Nanjing": "2027-02-20"},
+    "fixed_arrival": {"Shanghai": "2027-03-08"},
+    "fixed_departure": {"Shanghai": "2027-03-16"},
+    "birthday": {"city": "Shanghai", "date": "2027-03-14"},
+    "hotel_window": {"H_MOSCOW_01": ["2027-03-19", "2027-03-20"]},
+    "arrival_dependency": {"Beijing": "F03"}
+  },
+  "buffers": {
+    "_doc": "Minutes. Used by the connection-time check when real departure/arrival times are known; with unknown times the check is reported as UNVERIFIED, never as passed.",
+    "flight_international_before": 180,
+    "flight_domestic_before": 120,
+    "rail_before": 45,
+    "self_transfer_min": 180,
+    "air_to_rail_min": 150,
+    "rail_to_rail_min": 60,
+    "hotel_checkin_local": "14:00",
+    "hotel_checkout_local": "12:00"
+  },
+  "mode_profiles": {
+    "_doc": "Door-to-door components in minutes for flight-vs-rail comparison. ESTIMATES (typical values, unverified) until a real schedule is observed.",
+    "G_SZ_SH": {
+      "F05": {"mode": "flight", "access_min": 60, "pre_departure_min": 120, "in_vehicle_min": 145, "post_arrival_min": 30, "egress_min": 45, "checked_bag_included": null, "connection_risk": "medium", "risk_notes": ["air traffic control / weather delays", "airport far from Futian"], "estimate_basis": "typical SZX-SHA block time, unverified"},
+      "T07": {"mode": "rail", "access_min": 35, "pre_departure_min": 45, "in_vehicle_min": 420, "post_arrival_min": 5, "egress_min": 40, "checked_bag_included": true, "luggage_rule": "China Railway free allowance 20 kg per adult (D/G trains)", "connection_risk": "low", "risk_notes": ["station security queues"], "estimate_basis": "typical G-train Shenzhen North-Shanghai Hongqiao, unverified"}
+    }
+  },
+  "monitoring": {
+    "price_drop_alert_pct": 10,
+    "flight_price_per_person": true,
+    "hotel_price_per_room": true,
+    "include_taxes": true,
+    "checked_baggage_kg": 20,
+    "preserve_historical_observations": true,
+    "disable_excluded_routes": true,
+    "rail_booking_window_days": 15,
+    "observation_fresh_days": 7,
+    "payment_split": {"Helen": 0.5, "Dmitriy": 0.5},
+    "providers": {
+      "flights": ["Google Flights", "Trip.com", "Airline Direct"],
+      "trains": ["Trip.com", "12306"],
+      "hotels": ["Trip.com"]
+    }
+  }
+}

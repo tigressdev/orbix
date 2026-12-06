@@ -19,6 +19,10 @@ jobs:
           python-version: '3.12'
       - name: Tests
         run: python -m unittest discover -s tests
+      - name: Itinerary gate (manifest consistent, no excluded destination in active searches)
+        run: |
+          python trip.py itinerary validate
+          python trip.py itinerary audit
       - name: Attach history (data branch)
         run: |
           git fetch origin data || true

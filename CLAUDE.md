@@ -14,7 +14,18 @@ GRU→MAD CA898 chega 11/fev 22:35; MAD→GRU CA897 sai 25/mar 22:30 (não endos
 ## Comandos
 `python trip.py serve` (localhost:8765) · `python trip.py import <arquivo>` · `python trip.py outbound` · `python trip.py demo` · `python -m unittest discover -s tests` · `python trip.py plan|run|build|report|alert`
 
-## Roteiro definido (config/trip.json → master_plan.stops)
+## Itinerário canônico (desde 2026-12-05)
+`config/itinerary/china_russia_2027.json` é a fonte de verdade do rastreamento ativo (`trip.json → tracking_source`); motor em
+`src/flightintel/itinerary/`, tela `/itinerary`, docs em docs/ITINERARY_MANIFEST.md. Excluídos: Chengdu, Hong Kong, Bangkok, Wangxian Valley
+(`trip.py itinerary audit` falha se aparecerem em busca ativa). Reserva confirmada nunca é sobrescrita por oferta; preço observado
+nunca é disponibilidade ao vivo. O bloco abaixo (master_plan) é o plano anterior, mantido como histórico.
+Desde 2026-12-06 o manifesto é schema 2.0 (`itinerary_locked`), guardado byte a byte: não editar; o que o repo precisa a mais vai no overlay
+`china_russia_2027.repo.json` (v1 em `config/itinerary/archive/`). Imagens: registro `frontend/public/images/orbix/assets.json`, sem gerar
+imagens novas. `/itinerary/share` é a versão para o Dmitriy (sem códigos de reserva nem pagamentos). Saldo em 4 visões (pago / confirmado /
+projetado / meta) — meta não é dívida; Hotel National é presente opcional, fora da divisão. Trem antes da janela = só amostra de referência
+(`data/rail/reference_samples.jsonl`), nunca copiada para a data-alvo. Relatório: reports/ORBIX_ITINERARY_V2_2026-12-06.md.
+
+## Roteiro anterior (config/trip.json → master_plan.stops, superseded)
 Madri (11/fev) → Budapeste 12–14/fev (2 noites, obrigatória) → CA720 14/fev → Pequim 15–19/fev → Nanjing 19–21/fev (Festival das Lanternas) →
 Sul da China 21/fev–08/mar (flexível, poucas bases) → Xangai 08–16/mar (2 adultos, aniversário 14/mar) → PVG→SVO 16/mar (pago pelo Dmitriy) →
 Moscou ~16–22/mar (hospedada) → SVO→CMN→MAD (Royal Air Maroc) chegando até 24/mar → CA897 25/mar. Singapura fora por padrão.

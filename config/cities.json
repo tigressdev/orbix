@@ -272,5 +272,21 @@
     "interest": 3,
     "region": "Africa",
     "code": "CMN"
+  },
+  "NANJING": {
+    "name": "Nanjing",
+    "country": "China",
+    "tag": "Lantern Festival 20 Feb 2027 (itinerary manifest)",
+    "interest": 8,
+    "region": "Asia",
+    "code": "NKG"
+  },
+  "ZHANGJIAJIE": {
+    "name": "Zhangjiajie",
+    "country": "China",
+    "tag": "National forest park (itinerary manifest)",
+    "interest": 8,
+    "region": "Asia",
+    "code": "DYG"
   }
 }

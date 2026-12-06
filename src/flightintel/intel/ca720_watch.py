@@ -14,6 +14,7 @@ from .money import D, q2
 
 PRIMARY = "2027-02-14"
 CONTROLS = ("2027-02-13", "2027-02-19", "2027-02-21")
+BUY_DATES = (PRIMARY, "2027-02-13")          # dates that would actually be bought (13 Feb shortens Budapest by a night)
 THRESHOLDS_USD = (Decimal(600), Decimal(550), Decimal(500), Decimal(475), Decimal(450))
 DROP_PCT = (Decimal(5), Decimal(10))
 BRT = timezone(timedelta(hours=-3))
@@ -41,7 +42,7 @@ def alerts(price, prev=None):
 
 def last_reading(provider, prod, before=None, path=L.LOG):
     rows = [o for o in L.series(prod, path) if o["provider"] == provider and o["currency"] == "USD"
-            and o["price"] not in ("NO_SERVICE",) and (before is None or o["observed_at"] < before)]
+            and o["price"] not in ("NO_SERVICE", None) and (before is None or o["observed_at"] < before)]
     return rows[-1] if rows else None
 
 
@@ -79,13 +80,15 @@ def check_and_log(rows, path=L.LOG, alert_log=ALERT_LOG):
     """Append rows, compute alerts against the previous same-provider reading, append a section to the alert log."""
     lines = []
     for r in rows:
-        if r["price"] in ("NO_RESULT", "NO_SERVICE"):
+        if r["price"] in ("NO_RESULT", "NO_SERVICE", None):               # None = PRICE_UNAVAILABLE: logged, never a price
             lines.append(f"- {r['product']} [{r['provider']}]: sem preço ({r['verification_status']})")
             continue
-        prev = last_reading(r["provider"], r["product"], before=r["observed_at"], path=path)
-        a = alerts(r["price"], prev["price"] if prev else None)
+        prev = last_reading(r["provider"], r["product"], before=r["observed_at"], path=path) if r["currency"] == "USD" else None
+        a = alerts(r["price"], prev["price"] if prev else None) if r["currency"] == "USD" else []
+        if a and not any(r["product"] == product(dd) for dd in BUY_DATES):
+            a = [x for x in a if not x.startswith("<=")]              # controls (19/21 Feb) never raise a buy-band alert
         prev_txt = f"anterior {prev['price']} em {prev['observed_at']}" if prev else "sem leitura anterior"
-        lines.append(f"- {r['product']} [{r['provider']}]: USD {r['price']} ({prev_txt})" + (f" **ALERTA: {', '.join(a)}**" if a else ""))
+        lines.append(f"- {r['product']} [{r['provider']}]: {r['currency']} {r['price']} ({prev_txt})" + (f" **ALERTA: {', '.join(a)}**" if a else ""))
         if a and os.getenv("ORBIX_NO_QUEUE") != "1":
             from . import investigation_queue as Q
             Q.enqueue("THRESHOLD_CROSSED" if any(x.startswith("<=") for x in a) else "SIGNIFICANT_DROP", r["product"],

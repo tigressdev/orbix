@@ -1,0 +1,1186 @@
+{
+ "_doc": "ORBIX Quali-T Asian Gateway Intelligence, one-way BUD departures on 14 and 15 Feb 2027. Fares are search-card or official-site list prices read on the dates below, never purchase totals. USD from Google Flights (curr=USD, gl=br); HUF from airchina.hu; CNY rail fares are third-party planning figures. null = UNKNOWN. Nothing here is a booking.",
+ "reads": {
+  "google_flights": "2026-12-04, about 06:30-07:40 BRT, built-in browser, not signed in; 'N results returned' required; up to 12 cheapest rows with <=25h read per search",
+  "airchina_hu": "2026-12-03 20:36 BRT (14 Feb fares) and 2026-12-04 about 07:30 BRT (fare-rule tables of LH1683+CA962 and LH1333+CA966)",
+  "trip_com": "2026-12-03 19:44 BRT (14 Feb) and 20:47 BRT (15 Feb)",
+  "recollect_2026-12-05": "Google Flights ~07:10-07:40 BRT; Trip.com 07:10 BRT; airchina.hu ~07:35 BRT; Google Flights booking-options page for the 422 fare"
+ },
+ "fx_basis": "ECB reference rates cached for 2026-12-03 (Frankfurter); Revolut execution rates unknown",
+ "reference": {
+  "id": "R1",
+  "label": "CA720 nonstop 14 Feb (Economy Standard, 23 kg)"
+ },
+ "entry": [
+  {
+   "country": "China",
+   "airports": [
+    "PEK",
+    "PKX",
+    "XIY",
+    "PVG",
+    "NGB",
+    "CKG",
+    "CAN",
+    "SZX",
+    "HGH",
+    "NKG",
+    "TSN",
+    "TAO",
+    "CTU",
+    "TFU"
+   ],
+   "status": "VISA_FREE_30_DAYS_PER_ENTRY",
+   "valid_until": "2028-12-31",
+   "basis": "Chinese Foreign Ministry announcement of 2026-12-01 extending the unilateral visa-free policy for 49 countries to 31 Dec 2028 (Xinhua via China Daily HK); Brazil named in the Brasil de Fato report; the consular notice text itself was not retrieved. The earlier end date was 31 Dec 2026, which would not have covered this trip.",
+   "confidence": "MEDIUM_HIGH",
+   "note": "30 days per entry: entry 14/15 Feb requires exit by 15/16 Mar (existing anchor). 240-hour transit visa-free is also listed for Brazil, but it needs an onward ticket to a third country.",
+   "sources": [
+    "https://www.chinadailyhk.com/article/643524",
+    "https://www.brasildefato.com.br/2026/12/01/china-estende-ate-2028-isencao-de-visto-para-o-brasil-e-mais-48-paises/"
+   ]
+  },
+  {
+   "country": "Hong Kong",
+   "airports": [
+    "HKG"
+   ],
+   "status": "VISA_FREE_90_DAYS",
+   "confidence": "LOW_MEDIUM",
+   "basis": "third-party visa guides only; Hong Kong Immigration Department not read",
+   "sources": [
+    "https://entrybrief.com/br-passport/hk/"
+   ]
+  },
+  {
+   "country": "Taiwan",
+   "airports": [
+    "TPE"
+   ],
+   "status": "UNVERIFIED",
+   "confidence": "NONE",
+   "basis": "sources conflict; no official page found"
+  },
+  {
+   "country": "Japan",
+   "airports": [
+    "KIX",
+    "NRT",
+    "HND"
+   ],
+   "status": "VISA_FREE_90_DAYS",
+   "confidence": "MEDIUM",
+   "basis": "Brazil-Japan reciprocal waiver effective 2023-09-30; extension to 2029 reported by a secondary site; MOFA page not read",
+   "sources": [
+    "https://www.fragomen.com/insights/braziljapan-reciprocal-visa-waiver-agreement-announced.html"
+   ]
+  },
+  {
+   "country": "South Korea",
+   "airports": [
+    "ICN"
+   ],
+   "status": "K_ETA_REQUIRED",
+   "confidence": "MEDIUM",
+   "basis": "Brazil is not in the temporary K-ETA exemption group (valid to 2026-12-31); fee about KRW 10,000; k-eta.go.kr not read",
+   "sources": [
+    "https://www.visa-requirements.io/visa-requirements/south-korea/from/brazilian-passport-holders/"
+   ]
+  },
+  {
+   "country": "Mongolia",
+   "airports": [
+    "UBN"
+   ],
+   "status": "VISA_FREE",
+   "confidence": "LOW_MEDIUM",
+   "basis": "aggregator lists only"
+  },
+  {
+   "country": "Kazakhstan",
+   "airports": [
+    "ALA"
+   ],
+   "status": "VISA_FREE_30_DAYS",
+   "confidence": "LOW_MEDIUM",
+   "basis": "aggregator lists only"
+  },
+  {
+   "country": "Uzbekistan",
+   "airports": [
+    "TAS"
+   ],
+   "status": "VISA_FREE_30_DAYS",
+   "confidence": "LOW_MEDIUM",
+   "basis": "aggregator lists only"
+  },
+  {
+   "country": "Vietnam",
+   "airports": [
+    "HAN"
+   ],
+   "status": "CONFLICTING_ASSUME_EVISA",
+   "confidence": "LOW",
+   "basis": "sources conflict"
+  },
+  {
+   "country": "Thailand / Malaysia / Singapore",
+   "airports": [
+    "BKK",
+    "KUL",
+    "SIN"
+   ],
+   "status": "VISA_FREE",
+   "confidence": "LOW_MEDIUM",
+   "basis": "aggregator lists only; stay lengths differ by source"
+  },
+  {
+   "country": "Transit hubs (IST, MUC, FRA, DXB, WAW, AMS, CDG)",
+   "airports": [],
+   "status": "NOT_VERIFIED_THIS_RUN",
+   "confidence": "NONE",
+   "basis": "single-ticket airside transits are assumed not to need entry; Schengen hubs and Turkey/UAE rules for Brazilian passports were not checked in this run"
+  }
+ ],
+ "scan": [
+  {
+   "gw": "PEK",
+   "tier": 1,
+   "d14": "533 LH/CA via MUC 07:50, 14h10 | nonstop CA720 683 (official HUF 226,400)",
+   "d15": "591 LH via MUC 17:10, 12h15 (50 min layover) | no nonstop (CA720 does not fly Mondays)",
+   "note": "baseline gateway; official site 14 Feb: LH1683+CA962 HUF 179,500, LH1333+CA966 HUF 237,100"
+  },
+  {
+   "gw": "PKX",
+   "tier": 1,
+   "d14": "761 FM+MU via PVG 16h55 (arrives PKX 11:25)",
+   "d15": "654 FM+MU via NGB 19h10 (arrives 22:05 on 16 Feb)",
+   "note": "no nonstop"
+  },
+  {
+   "gw": "XIY",
+   "tier": 1,
+   "d14": "533 LH/CA via MUC and PEK (2 stops, through ticket) | <=1 stop 754 FM+MU via PVG",
+   "d15": "601 via MUC and PEK | 744 via PVG",
+   "note": "cheapest fares pass through PEK; leaving at PEK would be hidden-city ticketing (carrier-rule violation), not ranked"
+  },
+  {
+   "gw": "PVG",
+   "tier": 1,
+   "d14": "715 nonstop Shanghai Airlines 11:30, 10h55 | 655 AF+MU via CDG 18h",
+   "d15": "645 nonstop | 512 LH/CA via FRA 15h15",
+   "note": "nonstop BUD-PVG exists; Shanghai to Beijing by high-speed rail 4h18 or 2h25 flight"
+  },
+  {
+   "gw": "NGB",
+   "tier": 1,
+   "d14": "893 AF+CZ via CDG, 2 stops 22h10",
+   "d15": "608 nonstop Shanghai Airlines 19:55, 11h",
+   "note": "15 Feb nonstop only; arrives 16 Feb"
+  },
+  {
+   "gw": "CKG",
+   "tier": 1,
+   "d14": "761 FM+MU via PVG 17h40 | 979 CA via PEK",
+   "d15": "601 via MUC and PEK (through ticket) | 747 via PVG",
+   "note": "same through-ticket pattern via PEK"
+  },
+  {
+   "gw": "CAN",
+   "tier": 1,
+   "d14": "669 TK via IST 15h30 | 793 TK 13h30",
+   "d15": "464 TK via IST 9:10, 13h55",
+   "note": "query as 'CAN' failed (parsed as a word), re-run as Guangzhou; Beijing by flight 2h55 (US$207+) or rail"
+  },
+  {
+   "gw": "SZX",
+   "tier": 1,
+   "d14": "514 LH/CA via MUC and PEK (2 stops) | 638 CA via PEK 18h",
+   "d15": "580 via MUC and PEK | 622 EK 23h50",
+   "note": "fare to SZX is cheaper than to PEK on the same flights: hidden-city pattern, not ranked"
+  },
+  {
+   "gw": "HGH",
+   "tier": 1,
+   "d14": "682 EgyptAir via CAI 20h | 839 CA via PEK",
+   "d15": "580 via MUC and PEK (2 stops)",
+   "note": ""
+  },
+  {
+   "gw": "NKG",
+   "tier": 1,
+   "d14": "777 CA via PEK 17h20 (6h25 layover)",
+   "d15": "507 via MUC and PEK (2 stops)",
+   "note": "entering at Nanjing would reorder the plan (Beijing 15-19, Nanjing 19 Feb anchor)"
+  },
+  {
+   "gw": "TSN",
+   "tier": 1,
+   "d14": "866 2 stops 21h25",
+   "d15": "683 FM+MU 1 stop 19h",
+   "note": ""
+  },
+  {
+   "gw": "TAO",
+   "tier": 1,
+   "d14": "976 KLM+MU 2 stops | 1011 CA via PEK 17h05",
+   "d15": "837 2 stops",
+   "note": ""
+  },
+  {
+   "gw": "CTU",
+   "tier": 1,
+   "d14": "761 FM+MU via PVG 18h05",
+   "d15": "580 via MUC and PEK (2 stops)",
+   "note": ""
+  },
+  {
+   "gw": "TFU",
+   "tier": 1,
+   "d14": "420 FM+MU via PVG 20h25 (6h20 layover) | 793 TK+3U via IST 13h10",
+   "d15": "761 FM+MU 21h10 | 793 TK+3U",
+   "note": "420 is below the BUD-PVG nonstop itself (715): fare-structure anomaly; Chengdu to Beijing needs 2h30-2h45 more"
+  },
+  {
+   "gw": "ICN",
+   "tier": 2,
+   "d14": "611 LOT via WAW 12:55, 13h35 | 632 TK",
+   "d15": "577 LH via FRA 15h20 | 584 LOT",
+   "note": "K-ETA required; ICN-PEK from US$138-160 (2h05-2h30)"
+  },
+  {
+   "gw": "KIX",
+   "tier": 2,
+   "d14": "772 TK via IST 15h05 | 661 TK+ANA 2 stops 21h30",
+   "d15": "890 TK 15h05 | 869 EK",
+   "note": "KIX-PEK from US$407"
+  },
+  {
+   "gw": "NRT",
+   "tier": 2,
+   "d14": "613 TK via IST 15h30 | 658 LOT via WAW 15h20",
+   "d15": "682 TK 15h05",
+   "note": "NRT-PEK US$413 (Spring Japan, low-cost)"
+  },
+  {
+   "gw": "HND",
+   "tier": 2,
+   "d14": "890 TK 15h40 | 772 TK 21h50",
+   "d15": "682 BA via LHR 18h45",
+   "note": "no HND-PEK read"
+  },
+  {
+   "gw": "TPE",
+   "tier": 2,
+   "d14": "705 TK via IST 16h35",
+   "d15": "705 TK 14h35",
+   "note": "TPE-PEK from US$294"
+  },
+  {
+   "gw": "HKG",
+   "tier": 2,
+   "d14": "639 TK via IST 20:05, 14h | 639 TK 9:10, 15h55",
+   "d15": "551 TK 9:10, 15h55",
+   "note": "HKG-PEK flight from US$122-231, or high-speed rail West Kowloon-Beijing West 8h10 about CNY 1,248"
+  },
+  {
+   "gw": "UBN",
+   "tier": 2,
+   "d14": "579 TK+MIAT via IST 13h20 (through ticket)",
+   "d15": "544 TK via IST 15h15 | 586 LH+MIAT 11h45",
+   "note": "UBN-PEK MIAT 08:15 US$178 (2h15)"
+  },
+  {
+   "gw": "ALA",
+   "tier": 2,
+   "d14": "219 AJet (operated by Turkish) via IST 9h30 | 492 TK",
+   "d15": "200 Pegasus via IST 9h30 | 492 TK",
+   "note": "low-cost fares, bag not included; ALA-PEK US$344-397, overnight flights"
+  },
+  {
+   "gw": "TAS",
+   "tier": 2,
+   "d14": "323 LOT via WAW 20:20, 8h45 | 568 TK",
+   "d15": "568 TK",
+   "note": "query as 'TAS' returned Tasmania, re-run as Tashkent; TAS-PEK US$258 overnight (arrives 07:25 next day)"
+  },
+  {
+   "gw": "HAN",
+   "tier": 2,
+   "d14": "800 FM+MU via PVG 24h15 | 843 EK 15h45",
+   "d15": "817 EK 15h45",
+   "note": "Vietnam eVisa assumed; HAN-PEK from US$256"
+  },
+  {
+   "gw": "BKK",
+   "tier": 2,
+   "d14": "550 TK+THAI via IST 14h10",
+   "d15": "550 TK+THAI",
+   "note": "BKK-PEK from US$256 (arrives after midnight)"
+  },
+  {
+   "gw": "KUL",
+   "tier": 2,
+   "d14": "721 TK via IST 14h25",
+   "d15": "704 LH via FRA 15h05",
+   "note": "KUL-PEK from US$372"
+  },
+  {
+   "gw": "SIN",
+   "tier": 2,
+   "d14": "782 TK via IST 14h35 | 620 TK+Gulf Air 2 stops 20h40",
+   "d15": "577 Finnair via HEL 16h25 | 537 2 stops",
+   "note": "SIN-PEK from US$417"
+  }
+ ],
+ "fares_usd": {
+  "CNY_per_USD_note": "converted with the ECB reference rate cached for 2026-12-03"
+ },
+ "candidates": [
+  {
+   "id": "R1",
+   "label": "CA720 nonstop",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-14",
+   "carriers": "Air China",
+   "flights": "CA720",
+   "fare": {
+    "amount": "226500",
+    "currency": "HUF",
+    "source": "airchina.hu Economy Standard (crossed-out 235,900 not used) (re-read 2026-12-05)",
+    "observed_at": "2026-12-05T07:35-03:00"
+   },
+   "dep": "2027-02-14T19:35",
+   "arr": "2027-02-15T11:40",
+   "arr_date_in_china": "2027-02-15",
+   "total_duration_min": 545,
+   "layovers": [],
+   "ticketing": "single",
+   "checked_kg": 23,
+   "verified": true,
+   "bag_note": "1 piece 23 kg, airchina.hu fare table",
+   "aircraft": "Boeing 787-9"
+  },
+  {
+   "id": "S1",
+   "label": "LH1683 + CA962 via Munich (07:50)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-14",
+   "carriers": "Lufthansa + Air China",
+   "flights": "LH1683 A320, CA962 B777",
+   "fare": {
+    "amount": "179600",
+    "currency": "HUF",
+    "source": "airchina.hu Economy Standard (crossed-out 184,800 not used) (re-read 2026-12-05)",
+    "observed_at": "2026-12-05T07:35-03:00"
+   },
+   "dep": "2027-02-14T07:50",
+   "arr": "2027-02-15T05:00",
+   "arr_date_in_china": "2027-02-15",
+   "total_duration_min": 850,
+   "layovers": [
+    {
+     "airport": "MUC",
+     "minutes": 205,
+     "arr": "2027-02-14T09:05",
+     "dep": "2027-02-14T12:30"
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": 23,
+   "verified": true,
+   "bag_note": "1 piece 23 kg, airchina.hu fare table read 2026-12-04",
+   "legroom": "A320 30 in, B777 32 in (Google Flights)"
+  },
+  {
+   "id": "S2",
+   "label": "LH1333 + CA966 via Frankfurt (10:00)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-14",
+   "carriers": "Lufthansa + Air China",
+   "flights": "LH1333, CA966",
+   "fare": {
+    "amount": "237100",
+    "currency": "HUF",
+    "source": "airchina.hu Economy Standard (crossed-out 246,600 not used); Google Flights 713",
+    "observed_at": "2026-12-03T20:36-03:00"
+   },
+   "dep": "2027-02-14T10:00",
+   "arr": "2027-02-15T05:45",
+   "arr_date_in_china": "2027-02-15",
+   "total_duration_min": 765,
+   "layovers": [
+    {
+     "airport": "FRA",
+     "minutes": 90
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": 23,
+   "verified": true,
+   "bag_note": "1 piece 23 kg, airchina.hu fare table read 2026-12-04"
+  },
+  {
+   "id": "S3",
+   "label": "Turkish via Istanbul (09:10)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-14",
+   "carriers": "Turkish Airlines",
+   "flights": "TK1036 A321neo + TK to PEK",
+   "fare": {
+    "amount": "643",
+    "currency": "USD",
+    "source": "Google Flights (Trip.com 647)",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T09:10",
+   "arr": "2027-02-15T05:10",
+   "arr_date_in_china": "2027-02-15",
+   "total_duration_min": 780,
+   "layovers": [
+    {
+     "airport": "IST",
+     "minutes": 110,
+     "arr": "2027-02-14T13:25",
+     "dep": "2027-02-14T15:15"
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "allowance not read"
+  },
+  {
+   "id": "S4",
+   "label": "Shanghai Airlines + China Eastern BUD-PVG-PEK (11:30)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-14",
+   "carriers": "Shanghai Airlines + China Eastern",
+   "flights": "BUD-PVG nonstop + PVG-PEK",
+   "fare": {
+    "amount": "695",
+    "currency": "USD",
+    "source": "Google Flights (Trip.com 785)",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T11:30",
+   "arr": "2027-02-15T10:25",
+   "arr_date_in_china": "2027-02-15",
+   "total_duration_min": 955,
+   "layovers": [
+    {
+     "airport": "PVG",
+     "minutes": 155,
+     "arr": "2027-02-15T05:25",
+     "dep": "2027-02-15T08:00"
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "allowance not read"
+  },
+  {
+   "id": "S5",
+   "label": "Shanghai Airlines + China Eastern BUD-PVG-PKX (11:30)",
+   "gateway": "PKX",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-14",
+   "carriers": "Shanghai Airlines + China Eastern",
+   "flights": "BUD-PVG nonstop + PVG-PKX",
+   "fare": {
+    "amount": "749",
+    "currency": "USD",
+    "source": "Google Flights",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T11:30",
+   "arr": "2027-02-15T11:25",
+   "arr_date_in_china": "2027-02-15",
+   "total_duration_min": 1015,
+   "layovers": [
+    {
+     "airport": "PVG",
+     "minutes": 230,
+     "arr": "2027-02-15T05:25",
+     "dep": "2027-02-15T09:15"
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "allowance not read"
+  },
+  {
+   "id": "S6",
+   "label": "Emirates via Dubai (15:10)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-14",
+   "carriers": "Emirates",
+   "flights": "EK112 B777 + EK to PEK",
+   "fare": {
+    "amount": "655",
+    "currency": "USD",
+    "source": "Google Flights",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T15:10",
+   "arr": "2027-02-15T14:45",
+   "arr_date_in_china": "2027-02-15",
+   "total_duration_min": 995,
+   "layovers": [
+    {
+     "airport": "DXB",
+     "minutes": 235,
+     "arr": "2027-02-14T23:25",
+     "dep": "2027-02-15T03:20"
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "allowance not read"
+  },
+  {
+   "id": "S7",
+   "label": "LH1675 + CA962 via Munich, leaving 15 Feb (09:55)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-15",
+   "carriers": "Lufthansa + Air China",
+   "flights": "LH1675, CA962",
+   "fare": {
+    "amount": "170600",
+    "currency": "HUF",
+    "source": "airchina.hu Economy (crossed-out 175,200 not used); Google Flights 1,015 shows a different fare family",
+    "observed_at": "2026-12-03T20:51-03:00"
+   },
+   "dep": "2027-02-15T09:55",
+   "arr": "2027-02-16T05:00",
+   "arr_date_in_china": "2027-02-16",
+   "total_duration_min": 725,
+   "layovers": [
+    {
+     "airport": "MUC",
+     "minutes": 80
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "same carriers sold with 1 x 23 kg on 14 Feb; this date's fare table not opened"
+  },
+  {
+   "id": "S8",
+   "label": "Lufthansa via Munich, leaving 15 Feb (17:10)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-15",
+   "carriers": "Lufthansa",
+   "flights": "LH via MUC",
+   "fare": {
+    "amount": "593",
+    "currency": "USD",
+    "source": "Google Flights",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-15T17:10",
+   "arr": "2027-02-16T12:25",
+   "arr_date_in_china": "2027-02-16",
+   "total_duration_min": 735,
+   "layovers": [
+    {
+     "airport": "MUC",
+     "minutes": 50
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "allowance not read"
+  },
+  {
+   "id": "S9",
+   "label": "Turkish via Istanbul, leaving 15 Feb (20:05)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-15",
+   "carriers": "Turkish Airlines",
+   "flights": "TK via IST",
+   "fare": {
+    "amount": "643",
+    "currency": "USD",
+    "source": "Google Flights",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-15T20:05",
+   "arr": "2027-02-16T16:15",
+   "arr_date_in_china": "2027-02-16",
+   "total_duration_min": 790,
+   "layovers": [
+    {
+     "airport": "IST",
+     "minutes": 115
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "allowance not read"
+  },
+  {
+   "id": "S10",
+   "label": "LH1333 + CA966 via Frankfurt, leaving 15 Feb (10:00)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-15",
+   "carriers": "Lufthansa + Air China",
+   "flights": "LH1333, CA966",
+   "fare": {
+    "amount": "172600",
+    "currency": "HUF",
+    "source": "airchina.hu Economy (crossed-out 177,200 not used)",
+    "observed_at": "2026-12-03T20:51-03:00"
+   },
+   "dep": "2027-02-15T10:00",
+   "arr": "2027-02-16T05:45",
+   "arr_date_in_china": "2027-02-16",
+   "total_duration_min": 765,
+   "layovers": [
+    {
+     "airport": "FRA",
+     "minutes": 90
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "same carriers sold with 1 x 23 kg on 14 Feb; this date's fare table not opened"
+  },
+  {
+   "id": "S11",
+   "label": "KLM via Amsterdam, leaving 15 Feb (12:25)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-15",
+   "carriers": "KLM",
+   "flights": "KL via AMS",
+   "fare": {
+    "amount": "818",
+    "currency": "USD",
+    "source": "Google Flights",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-15T12:25",
+   "arr": "2027-02-16T09:55",
+   "arr_date_in_china": "2027-02-16",
+   "total_duration_min": 870,
+   "layovers": [
+    {
+     "airport": "AMS",
+     "minutes": 80
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "allowance not read"
+  },
+  {
+   "id": "S12",
+   "label": "Air France via Paris, leaving 15 Feb (18:00)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-15",
+   "carriers": "Air France",
+   "flights": "AF via CDG",
+   "fare": {
+    "amount": "723",
+    "currency": "USD",
+    "source": "Google Flights",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-15T18:00",
+   "arr": "2027-02-16T16:55",
+   "arr_date_in_china": "2027-02-16",
+   "total_duration_min": 955,
+   "layovers": [
+    {
+     "airport": "CDG",
+     "minutes": 135
+    }
+   ],
+   "ticketing": "single",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "allowance not read"
+  },
+  {
+   "id": "G1",
+   "label": "BUD-PVG nonstop + high-speed rail to Beijing",
+   "gateway": "PVG",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "Shanghai Airlines + G-train",
+   "fare": {
+    "amount": "713",
+    "currency": "USD",
+    "source": "Google Flights nonstop 11:30",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T11:30",
+   "gateway_arr": "2027-02-15T05:25",
+   "total_duration_min": null,
+   "inbound_min": 655,
+   "inbound_layovers": [],
+   "onward": {
+    "mode": "RAIL",
+    "from": "SHA",
+    "to": "BJN",
+    "dep": "2027-02-15T09:00",
+    "arr": "2027-02-15T13:18",
+    "fare": {
+     "amount": "626",
+     "currency": "CNY",
+     "source": "third-party planning fare, second class; 12306 not checked"
+    },
+    "timetable_note": "departure time assumed (typical G-train), not verified"
+   },
+   "arr": "2027-02-15T13:18",
+   "arr_date_in_china": "2027-02-15",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "inbound allowance not read"
+  },
+  {
+   "id": "G2",
+   "label": "Turkish to Guangzhou + domestic flight to Beijing",
+   "gateway": "CAN",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "Turkish Airlines + XiamenAir",
+   "fare": {
+    "amount": "671",
+    "currency": "USD",
+    "source": "Google Flights 09:10 via IST",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T09:10",
+   "gateway_arr": "2027-02-15T07:40",
+   "inbound_min": 930,
+   "inbound_layovers": [
+    {
+     "airport": "IST",
+     "minutes": 210
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T12:15",
+    "arr": "2027-02-15T15:10",
+    "fare": {
+     "amount": "237",
+     "currency": "USD",
+     "source": "Google Flights CAN-Beijing 12:15"
+    }
+   },
+   "arr": "2027-02-15T15:10",
+   "arr_date_in_china": "2027-02-15",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": ""
+  },
+  {
+   "id": "G3",
+   "label": "Turkish to Hong Kong + flight to Beijing",
+   "gateway": "HKG",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "Turkish Airlines + Cathay Pacific",
+   "fare": {
+    "amount": "640",
+    "currency": "USD",
+    "source": "Google Flights 09:10 via IST",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T09:10",
+   "gateway_arr": "2027-02-15T08:05",
+   "inbound_min": 955,
+   "inbound_layovers": [
+    {
+     "airport": "IST",
+     "minutes": 220
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T14:00",
+    "arr": "2027-02-15T17:20",
+    "fare": {
+     "amount": "162",
+     "currency": "USD",
+     "source": "Google Flights HKG-Beijing Cathay 14:00"
+    }
+   },
+   "arr": "2027-02-15T17:20",
+   "arr_date_in_china": "2027-02-15",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": ""
+  },
+  {
+   "id": "G4",
+   "label": "LOT to Seoul + Air China to Beijing",
+   "gateway": "ICN",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "LOT + Air China",
+   "fare": {
+    "amount": "614",
+    "currency": "USD",
+    "source": "Google Flights 12:55 via WAW",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T12:55",
+   "gateway_arr": "2027-02-15T10:30",
+   "inbound_min": 815,
+   "inbound_layovers": [
+    {
+     "airport": "WAW",
+     "minutes": 65
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T13:10",
+    "arr": "2027-02-15T14:15",
+    "fare": {
+     "amount": "160",
+     "currency": "USD",
+     "source": "Google Flights ICN-Beijing Air China 13:10"
+    }
+   },
+   "arr": "2027-02-15T14:15",
+   "arr_date_in_china": "2027-02-15",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "K-ETA required for the Seoul transfer"
+  },
+  {
+   "id": "G5",
+   "label": "Turkish + MIAT via Ulaanbaatar",
+   "gateway": "UBN",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "Turkish Airlines/MIAT + MIAT",
+   "fare": {
+    "amount": "582",
+    "currency": "USD",
+    "source": "Google Flights 09:10 via IST (through ticket to UBN)",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T09:10",
+   "gateway_arr": "2027-02-15T05:30",
+   "inbound_min": 800,
+   "inbound_layovers": [
+    {
+     "airport": "IST",
+     "minutes": 175
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T08:15",
+    "arr": "2027-02-15T10:30",
+    "fare": {
+     "amount": "178",
+     "currency": "USD",
+     "source": "Google Flights UBN-Beijing MIAT 08:15"
+    }
+   },
+   "arr": "2027-02-15T10:30",
+   "arr_date_in_china": "2027-02-15",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": ""
+  },
+  {
+   "id": "G6",
+   "label": "Turkish to Taipei + Hainan to Beijing",
+   "gateway": "TPE",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "Turkish Airlines + Hainan",
+   "fare": {
+    "amount": "705",
+    "currency": "USD",
+    "source": "Google Flights 09:10 via IST",
+    "observed_at": "2026-12-04T07:00-03:00"
+   },
+   "dep": "2027-02-14T09:10",
+   "gateway_arr": "2027-02-15T08:45",
+   "inbound_min": 995,
+   "inbound_layovers": [
+    {
+     "airport": "IST",
+     "minutes": 230
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T13:05",
+    "arr": "2027-02-15T16:30",
+    "fare": {
+     "amount": "294",
+     "currency": "USD",
+     "source": "Google Flights TPE-Beijing Hainan 13:05"
+    }
+   },
+   "arr": "2027-02-15T16:30",
+   "arr_date_in_china": "2027-02-15",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "Taiwan entry rule unverified"
+  },
+  {
+   "id": "G7",
+   "label": "Tashkent: LOT + China Southern overnight to Beijing",
+   "gateway": "TAS",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "LOT + China Southern",
+   "fare": {
+    "amount": "320",
+    "currency": "USD",
+    "source": "Google Flights 20:20 via WAW",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T20:20",
+   "gateway_arr": "2027-02-15T09:05",
+   "inbound_min": 525,
+   "inbound_layovers": [
+    {
+     "airport": "WAW",
+     "minutes": 85
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T22:50",
+    "arr": "2027-02-16T07:25",
+    "fare": {
+     "amount": "258",
+     "currency": "USD",
+     "source": "Google Flights Tashkent-Beijing China Southern 22:50"
+    }
+   },
+   "arr": "2027-02-16T07:25",
+   "arr_date_in_china": "2027-02-16",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "LOT fare family and bag not read"
+  },
+  {
+   "id": "G8",
+   "label": "Almaty: AJet (low-cost) + China Southern overnight",
+   "gateway": "ALA",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "AJet + China Southern",
+   "fare": {
+    "amount": "216",
+    "currency": "USD",
+    "source": "Google Flights 14:35 via IST (low-cost, bag extra)",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T14:35",
+   "gateway_arr": "2027-02-15T04:05",
+   "inbound_min": 570,
+   "inbound_layovers": [
+    {
+     "airport": "IST",
+     "minutes": 120
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T23:15",
+    "arr": "2027-02-16T06:55",
+    "fare": {
+     "amount": "344",
+     "currency": "USD",
+     "source": "Google Flights Almaty-Beijing China Southern 23:15"
+    }
+   },
+   "arr": "2027-02-16T06:55",
+   "arr_date_in_china": "2027-02-16",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "low-cost fare: checked bag not included"
+  },
+  {
+   "id": "G9",
+   "label": "Chengdu Tianfu: BUD-PVG-TFU + flight to Beijing",
+   "gateway": "TFU",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "Shanghai Airlines/China Eastern + Shenzhen Airlines",
+   "fare": {
+    "amount": "767",
+    "currency": "USD",
+    "source": "Google Flights 11:30 via PVG (6h20 layover)",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "dep": "2027-02-14T11:30",
+   "gateway_arr": "2027-02-15T14:55",
+   "inbound_min": 1225,
+   "inbound_layovers": [
+    {
+     "airport": "PVG",
+     "minutes": 380
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T21:10",
+    "arr": "2027-02-15T23:40",
+    "fare": {
+     "amount": "335",
+     "currency": "USD",
+     "source": "Google Flights TFU-Beijing Shenzhen Airlines 21:10"
+    }
+   },
+   "arr": "2027-02-15T23:40",
+   "arr_date_in_china": "2027-02-15",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": ""
+  },
+  {
+   "id": "G10",
+   "label": "Bangkok: Turkish/THAI + Air China overnight",
+   "gateway": "BKK",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "Turkish Airlines/THAI + Air China",
+   "fare": {
+    "amount": "550",
+    "currency": "USD",
+    "source": "Google Flights 09:10 via IST",
+    "observed_at": "2026-12-04T07:00-03:00"
+   },
+   "dep": "2027-02-14T09:10",
+   "gateway_arr": "2027-02-15T05:20",
+   "inbound_min": 850,
+   "inbound_layovers": [
+    {
+     "airport": "IST",
+     "minutes": 185
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T19:30",
+    "arr": "2027-02-16T01:05",
+    "fare": {
+     "amount": "256",
+     "currency": "USD",
+     "source": "Google Flights Bangkok-Beijing Air China 19:30"
+    }
+   },
+   "arr": "2027-02-16T01:05",
+   "arr_date_in_china": "2027-02-16",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": ""
+  },
+  {
+   "id": "G11",
+   "label": "Tokyo Narita: Turkish + Spring Japan (low-cost)",
+   "gateway": "NRT",
+   "kind": "GATEWAY_ONWARD",
+   "dep_date": "2027-02-14",
+   "carriers": "Turkish Airlines + Spring Japan",
+   "fare": {
+    "amount": "613",
+    "currency": "USD",
+    "source": "Google Flights 09:10 via IST",
+    "observed_at": "2026-12-04T07:00-03:00"
+   },
+   "dep": "2027-02-14T09:10",
+   "gateway_arr": "2027-02-15T08:40",
+   "inbound_min": 930,
+   "inbound_layovers": [
+    {
+     "airport": "IST",
+     "minutes": 120
+    }
+   ],
+   "onward": {
+    "mode": "FLIGHT",
+    "dep": "2027-02-15T18:00",
+    "arr": "2027-02-15T21:30",
+    "fare": {
+     "amount": "413",
+     "currency": "USD",
+     "source": "Google Flights Tokyo-Beijing Spring Japan 18:00 (low-cost)"
+    }
+   },
+   "arr": "2027-02-15T21:30",
+   "arr_date_in_china": "2027-02-15",
+   "ticketing": "separate",
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "low-cost onward fare: bag extra"
+  },
+  {
+   "id": "S13",
+   "label": "Shanghai Airlines + China Eastern BUD-PVG-PEK, 5h10 PVG layover (11:30)",
+   "gateway": "PEK",
+   "kind": "SINGLE_TICKET",
+   "dep_date": "2027-02-14",
+   "carriers": "Shanghai Airlines FM870 + China Eastern MU5155",
+   "flights": "FM870 B787 + MU5155 A321",
+   "fare": {
+    "amount": "422",
+    "currency": "USD",
+    "source": "Google Flights, seller Kiwi.com only (Booking.com 756, Trip.com 767, Expedia 3,925; Trip.com's own site 802)",
+    "observed_at": "2026-12-05T07:20-03:00"
+   },
+   "seller": "Kiwi.com",
+   "other_seller_min_usd": "756",
+   "dep": "2027-02-14T11:30",
+   "arr": "2027-02-15T13:00",
+   "arr_date_in_china": "2027-02-15",
+   "total_duration_min": 1110,
+   "layovers": [
+    {
+     "airport": "PVG",
+     "minutes": 310,
+     "arr": "2027-02-15T05:25",
+     "dep": "2027-02-15T10:35"
+    }
+   ],
+   "ticketing": null,
+   "checked_kg": null,
+   "verified": false,
+   "bag_note": "Google Flights: 1 free carry-on, first checked bag for a fee (amount unknown); ticketing type (single or separate) not verified"
+  }
+ ]
+}

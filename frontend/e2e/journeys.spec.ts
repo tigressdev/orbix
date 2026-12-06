@@ -3,9 +3,14 @@ import { expect, test, type Page } from '@playwright/test';
 const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 const budgetText = (page: Page) => page.getByRole('button', { name: /Journey budget/ }).first().innerText();
 
-async function addBeijing(page: Page) {
-  await page.getByText('Exploration workspace').click();                                    // the free-form workspace is collapsed under the defined itinerary
+const openWorkspace = (page: Page) => page.getByText('Exploration workspace').click();   // the free-form workspace is collapsed under the defined itinerary
+async function exploreNext(page: Page) {
+  await openWorkspace(page);
   await page.getByRole('button', { name: 'Explore next' }).click();
+}
+
+async function addBeijing(page: Page) {
+  await exploreNext(page);
   const sheet = page.getByRole('dialog', { name: 'Where next?' });
   await expect(sheet).toBeVisible();
   await sheet.getByRole('button', { name: /^Beijing, from/ }).click();
@@ -52,6 +57,7 @@ test('journey 4: the itinerary survives a reload', async ({ page }) => {
   await addBeijing(page);
   await page.waitForTimeout(1500);                                                           // state save is debounced
   await page.reload();
+  await openWorkspace(page);
   await expect(page.locator('ol').getByText('Beijing', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /Journey budget/ }).first()).not.toContainText('$0 /');
 });
@@ -67,7 +73,7 @@ test('journey 5: every tab, the bottom sheet and the map, without horizontal ove
   if (mobile) {
     const nav = page.getByRole('navigation', { name: 'Primary' });
     await expect(nav).toBeVisible();
-    for (const name of ['Journey', 'Explore', 'Atlas', 'Pulse', 'More']) await expect(nav.getByRole('link', { name })).toBeVisible();
+    for (const name of ['Journey', 'Itinerary', 'Explore', 'Pulse', 'More']) await expect(nav.getByRole('link', { name })).toBeVisible();
   }
   await page.goto('/atlas?debug');
   await expect(page.getByTestId('atlas-map')).toHaveAttribute('data-status', 'ready');
@@ -86,7 +92,7 @@ test('journey 5: every tab, the bottom sheet and the map, without horizontal ove
 });
 
 test('moscow stays visible and explains why it is locked', async ({ page }) => {
-  await page.getByRole('button', { name: 'Explore next' }).click();
+  await exploreNext(page);
   const sheet = page.getByRole('dialog', { name: 'Where next?' });
   await expect(sheet.getByRole('button', { name: /^Moscow, from/ })).toBeVisible();
   await expect(sheet.getByText(/Order: first Beijing/).first()).toBeVisible();
@@ -104,7 +110,7 @@ for (const width of [320, 360, 375, 390, 430, 768, 1024, 1440]) {
 }
 
 test('Russia first is opt-in: Moscow is pinned on top, locked, then becomes available from Madrid', async ({ page }, info) => {
-  await page.getByRole('button', { name: 'Explore next' }).click();
+  await exploreNext(page);
   const sheet = page.getByRole('dialog', { name: 'Where next?' });
   const cards = sheet.getByRole('button', { name: /, from / });
   await expect(cards.first()).toHaveAccessibleName(/^(Moscow|Beijing), from/);               // mandatory destinations lead the list
@@ -116,7 +122,7 @@ test('Russia first is opt-in: Moscow is pinned on top, locked, then becomes avai
 });
 
 test('flight cards show the airline badge and a baggage answer for the checked bag', async ({ page }, info) => {
-  await page.getByRole('button', { name: 'Explore next' }).click();
+  await exploreNext(page);
   const sheet = page.getByRole('dialog', { name: 'Where next?' });
   await sheet.getByRole('button', { name: /^Beijing, from/ }).click();
   await expect(sheet.getByText(/Checked bag/).first()).toBeVisible();

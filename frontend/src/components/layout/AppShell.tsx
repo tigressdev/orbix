@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { ChartNoAxesCombined, Compass, Globe2, Plane, Radar, Route, SlidersHorizontal, Moon, Sun, LogOut } from 'lucide-react';
+import { CalendarRange, ChartNoAxesCombined, Compass, Globe2, Plane, Radar, Route, SlidersHorizontal, Moon, Sun, LogOut } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useQueryClient } from '@tanstack/react-query';
 import { useStudio } from '@/stores/studio';
@@ -13,13 +13,13 @@ import type { Currency, Session } from '@/types';
 
 const MOBILE_NAV = [
   { to: '/', label: 'Journey', icon: Route, end: true },
+  { to: '/itinerary', label: 'Itinerary', icon: CalendarRange },
   { to: '/explore', label: 'Explore', icon: Compass },
-  { to: '/atlas', label: 'Atlas', icon: Globe2 },
   { to: '/pulse', label: 'Pulse', icon: ChartNoAxesCombined },
   { to: '/more', label: 'More', icon: SlidersHorizontal },
 ];
 const DESKTOP_NAV = [
-  { to: '/', label: 'Journey', icon: Route, end: true }, { to: '/explore', label: 'Explore', icon: Compass }, { to: '/atlas', label: 'Atlas', icon: Globe2 },
+  { to: '/', label: 'Journey', icon: Route, end: true }, { to: '/itinerary', label: 'Itinerary', icon: CalendarRange }, { to: '/explore', label: 'Explore', icon: Compass }, { to: '/atlas', label: 'Atlas', icon: Globe2 },
   { to: '/pulse', label: 'Price Pulse', icon: ChartNoAxesCombined },
   { to: '/more/concierge', label: 'Flight Concierge', icon: Plane },
   { to: '/more/intel', label: 'Opportunities', icon: Radar },

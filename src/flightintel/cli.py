@@ -19,7 +19,7 @@ def db_path(demo):
 
 
 def cmd_plan(a, cfg):
-    jobs = planner.expand(cfg)
+    jobs = planner.active_jobs(cfg)
     print(json.dumps(planner.quota_summary(cfg, jobs), indent=2))
     by_stage = {}
     for j in jobs:
@@ -31,7 +31,7 @@ def cmd_run(a, cfg):
     provider = get_provider(a.provider, cfg)
     conn = connect(db_path(a.provider == "fixture"))
     s = cfg["search"]
-    jobs = planner.pick(conn, planner.expand(cfg), provider.name, a.budget or s["max_searches_per_run"],
+    jobs = planner.pick(conn, planner.active_jobs(cfg), provider.name, a.budget or s["max_searches_per_run"],
                         0 if a.provider == "fixture" else s["min_refresh_hours"])
     ok = failed = saved = 0
     for j in jobs:
@@ -149,7 +149,7 @@ def cmd_urls(a, cfg):
     from .core import load_cities
     names = {k: v["name"] for k, v in load_cities().items()}
     ap = cfg["airports"]
-    jobs = sorted(planner.expand(cfg), key=lambda j: (-j.priority, j.date, j.origin, j.destination))
+    jobs = sorted(planner.active_jobs(cfg), key=lambda j: (-j.priority, j.date, j.origin, j.destination))
     seen = set()
     for j in jobs[: a.limit]:
         o = names[ap[j.origin.split(",")[0]]["city"]]
@@ -261,6 +261,11 @@ def cmd_demo(a, cfg):
     cmd_report(a, cfg)
 
 
+def cmd_itinerary(a, cfg):
+    from .itinerary import cli as icli
+    sys.exit(icli.run(a.action, cfg, apply=a.apply, arg=a.file))
+
+
 def main():
     p = argparse.ArgumentParser(prog="trip", description="China trip 2027 flight optimizer")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -324,6 +329,11 @@ def main():
     cw.add_argument("--check", type=float)
     cw.add_argument("--prev", type=float)
     cw.set_defaults(fn=cmd_ca720)
+    iy = sub.add_parser("itinerary", help="itinerary manifest: validate | audit (excluded routes) | migrate [--apply] | summary | assets | rail [samples.jsonl]")
+    iy.add_argument("action", choices=["validate", "audit", "migrate", "summary", "assets", "rail"])
+    iy.add_argument("file", nargs="?", help="rail: JSONL of reference samples to append")
+    iy.add_argument("--apply", action="store_true", help="migrate: write config/trip.json (default: dry run)")
+    iy.set_defaults(fn=cmd_itinerary)
     a = p.parse_args()
     a.demo = getattr(a, "demo", False)
     a.fn(a, load_config())

@@ -1,0 +1,18 @@
+{
+  "_note": "Price Pulse market dimensions, computed only from data/observations/price_observations.jsonl. reference_date = the date in the plan (master_plan.stops). Quality pairs compare the preferred flight with the cheapest alternative read in the same sweep (same provider, same date, +-30 min). 'why' lists observed facts only.",
+  "sweep_window_min": 30,
+  "segments": [
+    {"id": "BUD-PEK", "label": "Budapest → Beijing", "origin": "BUD", "destination": "PEK", "reference_date": "2027-02-14",
+     "focus": "CA720 BUD-PEK 2027-02-14 19:35", "spread_family": "CA720 BUD-PEK 19:35", "spread_provider": "Google Flights"},
+    {"id": "PVG-SVO", "label": "Shanghai → Moscow", "origin": "PVG", "destination": "SVO", "reference_date": "2027-03-16",
+     "focus": "MU PVG-SVO 2027-03-16 09:25", "payer": "Dmitriy", "spread_family": null, "spread_provider": "Google Flights"},
+    {"id": "SVO-MAD", "label": "Moscow → Madrid", "origin": "SVO", "destination": "MAD", "reference_date": "2027-03-23",
+     "focus": "AT SVO-CMN-MAD 2027-03-23 08:20", "spread_family": "AT SVO-CMN-MAD 08:20", "spread_provider": "Google Flights"}
+  ],
+  "quality_pairs": [
+    {"segment": "PVG-SVO", "preferred": "MU PVG-SVO 2027-03-16 09:25", "provider": "Google Flights",
+     "why": ["nonstop", "10h10 (connections observed 13h25-25h10)"]},
+    {"segment": "SVO-MAD", "preferred": "AT SVO-CMN-MAD 2027-03-23 08:20", "provider": "Google Flights",
+     "why": ["daytime departure (the alternative leaves 01:35)", "11h45 vs 12h25"]}
+  ]
+}

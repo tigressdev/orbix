@@ -145,8 +145,16 @@ def build_queue(cfg, conn, flex=2, corridors=True, limit=None, contexts=(), requ
     st = {"pruned": defaultdict(int), "raw": [0, 0], "feasible": [0, 0], "opportunity": [0, 0]}
     jobs = []
 
+    manifest = planner.manifest_of(cfg)
+    tracked = None
+    if manifest is not None:                              # manifest-driven tracking: only manifest routes (+ explicit requests)
+        from flightintel.itinerary import manifest as IM, tracking as IT
+        tracked = IT.tracked_city_pairs(manifest, ap)
+
     def make(o, d, day, src, context_hit=False):
         k = (o, d, day)
+        if manifest is not None and (IM.is_excluded(manifest, o, d, airports=ap) or (src != "request" and (o, d) not in tracked)):
+            return                                        # excluded destinations are never queued, not even on request
         if k in fresh:
             return
         status = "stale" if k in any_time else "missing"
@@ -160,7 +168,7 @@ def build_queue(cfg, conn, flex=2, corridors=True, limit=None, contexts=(), requ
                                   origin_interest=names.get(o, {}).get("interest", 3), priority=prio[(o, d)]))
 
     protected = set(c.get("no_travel_dates", []))
-    for j in planner.expand(cfg):
+    for j in planner.active_jobs(cfg):
         o, d = ap[j.origin.split(",")[0]]["city"], ap[j.destination.split(",")[0]]["city"]
         if o == d or j.date in protected:
             continue

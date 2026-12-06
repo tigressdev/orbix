@@ -9,7 +9,7 @@
       "destination": "/api/index?__route=:path*"
     },
     {
-      "source": "/((?!api/|assets/|geo/|favicon\\.svg).*)",
+      "source": "/((?!api/|assets/|geo/|images/|favicon\\.svg).*)",
       "destination": "/index.html"
     }
   ],

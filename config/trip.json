@@ -466,15 +466,17 @@
         "PVG",
         "SHA",
         "SZX",
-        "CTU",
-        "TFU",
         "WUH",
         "XIY"
       ],
       "dates": {
         "start": "2027-02-12",
         "end": "2027-02-13"
-      }
+      },
+      "excluded_removed": [
+        "CTU",
+        "TFU"
+      ]
     },
     {
       "id": "beijing_to_china_cities",
@@ -484,15 +486,17 @@
         "PKX"
       ],
       "to": [
-        "CTU",
-        "TFU",
         "WUH",
         "XIY"
       ],
       "dates": {
         "start": "2027-02-27",
         "end": "2027-03-05"
-      }
+      },
+      "excluded_removed": [
+        "CTU",
+        "TFU"
+      ]
     },
     {
       "id": "shanghai_singapore",
@@ -563,8 +567,6 @@
       "id": "china_cities_moscow",
       "priority": 3,
       "from": [
-        "CTU",
-        "TFU",
         "XIY",
         "WUH"
       ],
@@ -577,7 +579,11 @@
         "start": "2027-03-10",
         "end": "2027-03-19"
       },
-      "_note": "Cidades do interior -> Moscou."
+      "_note": "Cidades do interior -> Moscou.",
+      "excluded_removed": [
+        "CTU",
+        "TFU"
+      ]
     },
     {
       "id": "moscow_to_tlv",
@@ -635,15 +641,18 @@
         "PEK",
         "PKX"
       ],
-      "to": [
-        "CTU",
-        "TFU"
-      ],
+      "to": [],
       "dates": {
         "start": "2027-02-19",
         "end": "2027-02-26"
       },
-      "_note": "Sacred Atlas: Monte Emei / Qingcheng via Chengdu dentro da estadia maxima em Pequim."
+      "_note": "Sacred Atlas: Monte Emei / Qingcheng via Chengdu dentro da estadia maxima em Pequim.",
+      "excluded_removed": [
+        "CTU",
+        "TFU"
+      ],
+      "enabled": false,
+      "disabled_reason": "excluded destination (2026-12-05-itinerary-manifest)"
     },
     {
       "id": "beijing_to_xian_feb",
@@ -664,10 +673,7 @@
     {
       "id": "chengdu_to_shanghai",
       "priority": 4,
-      "from": [
-        "CTU",
-        "TFU"
-      ],
+      "from": [],
       "to": [
         "PVG",
         "SHA"
@@ -676,7 +682,13 @@
         "start": "2027-02-22",
         "end": "2027-03-02"
       },
-      "_note": "Sacred Atlas: saida de Chengdu para Xangai."
+      "_note": "Sacred Atlas: saida de Chengdu para Xangai.",
+      "excluded_removed": [
+        "CTU",
+        "TFU"
+      ],
+      "enabled": false,
+      "disabled_reason": "excluded destination (2026-12-05-itinerary-manifest)"
     },
     {
       "id": "shanghai_to_moscow_p0",
@@ -715,7 +727,6 @@
   },
   "wishlist": [
     "XIAN",
-    "CHENGDU",
     "DALI",
     "WUHAN",
     "SHANGHAI",
@@ -1112,6 +1123,24 @@
         },
         "note": "Home."
       }
-    ]
-  }
+    ],
+    "superseded_by": "config/itinerary/china_russia_2027.json"
+  },
+  "tracking_source": "config/itinerary/china_russia_2027.json",
+  "_wishlist_removed": [
+    "CHENGDU"
+  ],
+  "migrations": [
+    {
+      "id": "2026-12-05-itinerary-manifest",
+      "applied_at": "2026-12-06T02:47:44+00:00",
+      "summary": "active tracking moved to the itinerary manifest; excluded: Chengdu, Hong Kong, Bangkok, Wangxian Valley",
+      "protected_data_sha256": {
+        "data/observations/price_observations.jsonl": "67b264a8449eada174f59c94fb93e876dfaba349c15a382439160d6004209a59",
+        "data/quotes.sqlite": "2851c8ec0f016d81d69d9722dd85585019fbcb75037ddfb51255b90bd9e0b002",
+        "data/deploy/quotes.sqlite": "6815e79b78bd84f9e98ca51a9465feb115ea2e7cddfa37c693f5441c7e36339d",
+        "data/intel/reference_fx.json": "0f1b89b80390c1bc03d31a340c28e6f498dca8807c684f82e08ff36baeee8bb2"
+      }
+    }
+  ]
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { RouteDateSearch } from '@/components/shared/RouteDateSearch';
 import { lazy, Suspense, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
@@ -24,6 +25,7 @@ export default function JourneyPage() {
   const undo = useStudio((s) => s.undo);
   const undoRemove = useStudio((s) => s.undoRemove);
   const [explore, setExplore] = useState<{ parent: string } | null>(null);
+  const [oldPlan, setOldPlan] = useState(false);
   const confirmed = meta.bookings;
   const legNodes = nodes.filter((n) => n.leg);
   const last = legNodes[legNodes.length - 1];
@@ -33,7 +35,7 @@ export default function JourneyPage() {
       <section aria-labelledby="hero-title">
         <p className="eyebrow">Your journey · 2027</p>
         <h1 id="hero-title" className="display mt-1 text-[44px] font-semibold leading-[1.02] tracking-tight sm:text-6xl">Across continents.</h1>
-        <p className="mt-2 text-[15px] text-ink-2">Madrid → Budapest → Beijing → Nanjing → Southern China → Shanghai → Moscow → Madrid · 11 Feb – 25 Mar</p>
+        <p className="mt-2 text-[15px] text-ink-2">Madrid → Budapest → Beijing → Nanjing → Zhangjiajie → Furong → Fenghuang → Yangshuo → Guangzhou → Shenzhen → Shanghai → Moscow → Madrid · 11 Feb – 25 Mar</p>
       </section>
 
       <Suspense fallback={<Skeleton className="h-52 w-full" />}><div className="h-52 overflow-hidden rounded-2xl border border-line"><AtlasMap compact /></div></Suspense>
@@ -44,7 +46,12 @@ export default function JourneyPage() {
         <Card className="col-span-2 flex items-center gap-3"><Gift size={20} className="shrink-0 text-gold" aria-hidden /><div className="min-w-0"><p className="eyebrow">14 March</p><p className="text-[15px] font-medium">Birthday in Shanghai · no flights that day</p></div></Card>
       </section>
 
-      <PlanTimeline />
+      <Card className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0"><p className="eyebrow">Itinerary manifest · 6 Dec 2026</p><p className="text-[15px] font-medium">Day-by-day plan, hotels and who pays, train sales windows, price history and open decisions.</p></div>
+        <Link to="/itinerary" className="inline-flex min-h-11 items-center rounded-xl bg-teal px-4 text-[15px] font-semibold text-[var(--on-teal)]">Open itinerary</Link>
+      </Card>
+
+      <details className="rounded-2xl border border-line bg-surface p-3" onToggle={(e) => setOldPlan(e.currentTarget.open)}><summary className="cursor-pointer text-sm font-semibold">Previous plan (master_plan, 2 Dec — superseded)</summary>{oldPlan && <div className="mt-3"><PlanTimeline /></div>}</details>
 
       <details className="group rounded-2xl border border-line bg-surface p-3">
         <summary className="cursor-pointer list-none text-sm font-semibold">Exploration workspace <span className="font-normal text-ink-2">· flexible-date search and free-form branches ({plural(legNodes.length, 'segment', 'segments')}, {budget.summary ? m(budget.remaining) : '…'} left on this branch)</span></summary>
