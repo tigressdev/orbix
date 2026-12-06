@@ -65,7 +65,12 @@ def convert(lot, debit_units, credit_currency, credit_units, label=""):
 
 
 def load_ledger(path=LEDGER):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    """The FX ledger is private and git-ignored, so it is absent on the hosted deployment: then there are no lots and
+    every execution cost that depends on them stays UNKNOWN (None), never zero."""
+    p = Path(path)
+    if not p.exists():
+        return {"events": [], "missing": True}
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def replay(ledger):
