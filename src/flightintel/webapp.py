@@ -295,6 +295,41 @@ class App:
         state_store.put(self.conn() if state_store.backend() == "local" else None, raw, user)
         return {"ok": True, "backend": state_store.backend()}
 
+    # -- Travel Cost Intelligence: per-user cost assumptions (same store and read/write rules as the workspace) ----------------------
+    def _target(self, user, target):
+        users = auth.load_users()
+        target = target or user
+        if users and target not in users:
+            raise KeyError("unknown user")
+        return target
+
+    def get_assumptions(self, user, target=None):
+        target = self._target(user, target)
+        doc = state_store.get_doc(self.conn() if state_store.backend() == "local" else None, "finance-assumptions", target) or {}
+        return {"user": target, "read_only": target != user, "backend": state_store.backend(),
+                "writable": state_store.backend() != "browser" and target == user, "assumptions": doc.get("assumptions", []), "updated_at": doc.get("updated_at")}
+
+    def put_assumptions(self, user, body):
+        """Writes ONLY the signed-in user's own assumptions (target never taken from the request); validated server-side."""
+        from .itinerary import costs, manifest as M
+        people = M.load().get("traveler_names") or []
+        items = costs.validate_assumptions(body.get("assumptions"), people)
+        now = now_utc().isoformat(timespec="seconds")
+        doc = {"v": 1, "assumptions": [a | {"owner": user, "updated_at": now} for a in items], "updated_at": now}
+        raw = json.dumps(doc, ensure_ascii=False)
+        if len(raw.encode()) > 200_000:
+            raise ValueError("assumptions too large")
+        state_store.put_doc(self.conn() if state_store.backend() == "local" else None, "finance-assumptions", raw, user)
+        return {"ok": True, "count": len(items), "updated_at": now}
+
+    def finance(self, user, target=None, overrides=None):
+        """Cost intelligence for `target` (default: yourself) with that person's saved assumptions; overrides = unsaved what-if."""
+        from .intel import api as intel_api
+        a = self.get_assumptions(user, target)
+        out = intel_api.itinerary_finance(a["assumptions"], overrides or None)
+        out["assumptions_of"] = {"user": a["user"], "read_only": a["read_only"], "writable": a["writable"], "backend": a["backend"], "updated_at": a["updated_at"]}
+        return out
+
     def add_manual(self, b):
         if hosted():
             raise PermissionError("Adding fares is disabled in the hosted read-only deployment: add them to data/quotes/*.txt and redeploy.")
@@ -381,6 +416,10 @@ def dispatch(app, method, path, headers, body=b"", allowed_hosts=None, static=Tr
                 return _json(200, app.quote_requests())
             if path == "/api/trends":
                 return _json(200, app.trends())
+            if path == "/api/intel/itinerary/finance":
+                return _json(200, app.finance(user, (query.get("user") or [None])[0]))
+            if path == "/api/intel/itinerary/finance/assumptions":
+                return _json(200, app.get_assumptions(user, (query.get("user") or [None])[0]))
             if path in INTEL_ROUTES:                     # Travel Intelligence (read-only; Decimal as string, null = UNKNOWN)
                 from .intel import api as intel_api
                 return _json(200, getattr(intel_api, INTEL_ROUTES[path])())
@@ -397,6 +436,10 @@ def dispatch(app, method, path, headers, body=b"", allowed_hosts=None, static=Tr
             routes = {("POST", "/api/options"): app.options, ("POST", "/api/evaluate"): app.evaluate, ("POST", "/api/manual"): app.add_manual,
                       ("POST", "/api/flex/coverage"): app.flex_coverage, ("POST", "/api/flex/corridors"): app.flex_corridors,
                       ("POST", "/api/discover"): app.discover, ("POST", "/api/quote-requests"): app.quote_requests}
+            if (method, path) == ("POST", "/api/intel/itinerary/finance/scenario"):
+                return _json(200, app.finance(user, data.get("user"), data.get("overrides") or {}))
+            if (method, path) == ("PUT", "/api/intel/itinerary/finance/assumptions"):
+                return _json(200, app.put_assumptions(user, data))
             if (method, path) == ("PUT", "/api/state"):
                 return _json(200, app.put_state(user, data))
             if (method, path) == ("POST", "/api/intel/investigate"):     # concierge research request (local queue only)

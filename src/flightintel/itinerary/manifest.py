@@ -130,6 +130,7 @@ def normalize(raw, ov):
         "mode_profiles": ov.get("mode_profiles") or {}, "waypoints": ov.get("waypoints") or {}, "assets": ov.get("assets") or {},
         "monitoring": mon, "rail_policy": rp, "financial_ledger": fl, "contingencies": raw.get("contingencies") or [],
         "map": raw.get("map") or {}, "editorial": raw.get("editorial") or {}, "integration": raw.get("integration") or {},
+        "finance": ov.get("finance") or {},
     }
 
 

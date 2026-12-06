@@ -101,5 +101,12 @@
       "derived/elaine-savile-gallery.webp": {"pt-BR": "Fotos do anúncio do Elaine Savile: varanda alta com vista da cidade e quartos", "ru-RU": "Фото из объявления Elaine Savile: высокий балкон с видом на город и номера", "en": "Elaine Savile listing photos: high balcony city view and rooms"},
       "derived/xipa-gallery.webp": {"pt-BR": "Fotos do anúncio do Xipa Executive: sala, quartos e vista de Futian", "ru-RU": "Фото из объявления Xipa Executive: гостиная, номера и вид на Футянь", "en": "Xipa Executive listing photos: living room, rooms and Futian view"}
     }
+  },
+  "finance": {
+    "_doc": "Travel Cost Intelligence (costs.py): explicit reconciliation of purchased anchors to the price evidence kept in config/trip.json `fixed`. Only these mappings are used; nothing else from the previous plan is imported. Passenger, payment-card and reservation identifiers are never copied here.",
+    "evidence": [
+      {"expense_id": "EXP_F01_F08_BUNDLE", "legs": ["F01", "F08"], "source": "fixed.purchased_ticket", "payer": "Helen", "paid_on": "2026-10-10", "baggage": "2 checked pieces (2PC) on the GRU-MAD-GRU ticket"},
+      {"expense_id": "EXP_F02", "legs": ["F02"], "source": "fixed.purchased_segments:FR6713", "payer": "Helen", "baggage": "Plus fare: 20 kg checked bag included"}
+    ]
   }
 }

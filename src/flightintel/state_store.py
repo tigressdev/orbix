@@ -67,3 +67,30 @@ def put(conn, raw, user="local"):
         conn.commit()
         return
     raise PermissionError("This deployment has no state store: your scenarios stay in this browser. Add an Upstash Redis database to sync them.")
+
+
+def get_doc(conn, doc, user="local"):
+    """A named per-user document (e.g. 'finance-assumptions') in the same store and with the same rules as the workspace."""
+    b = backend()
+    if b == "upstash":
+        raw = _call(["GET", f"{KEY}:{doc}:{user}"])
+        return json.loads(raw) if raw else None
+    if b == "local":
+        r = conn.execute("SELECT value FROM app_state WHERE key=?", (f"{doc}:{user}",)).fetchone()
+        return json.loads(r["value"]) if r else None
+    return None
+
+
+def put_doc(conn, doc, raw, user="local"):
+    b = backend()
+    if b == "upstash":
+        if len(raw.encode()) > UPSTASH_MAX_BYTES:
+            raise ValueError("document too large for the Redis store")
+        _call(["SET", f"{KEY}:{doc}:{user}", raw])
+        return
+    if b == "local":
+        conn.execute("INSERT INTO app_state(key,value,updated_at) VALUES (?,?,?) "
+                     "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at", (f"{doc}:{user}", raw, now_utc().isoformat()))
+        conn.commit()
+        return
+    raise PermissionError("This deployment has no server-side store: cost assumptions cannot be saved (nothing is kept only in the browser).")
