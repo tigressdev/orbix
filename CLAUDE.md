@@ -24,6 +24,9 @@ Desde 2026-12-06 o manifesto é schema 2.0 (`itinerary_locked`), guardado byte a
 imagens novas. `/itinerary/share` é a versão para o Dmitriy (sem códigos de reserva nem pagamentos). Saldo em 4 visões (pago / confirmado /
 projetado / meta) — meta não é dívida; Hotel National é presente opcional, fora da divisão. Trem antes da janela = só amostra de referência
 (`data/rail/reference_samples.jsonl`), nunca copiada para a data-alvo. Relatório: reports/ORBIX_ITINERARY_V2_2026-12-06.md.
+ORBIX 3.1 (2026-12-06, branch feature/orbix-itinerary-first-cleanup): Home `/` = mapa do manifesto (sem descoberta); nav Home ·
+Itinerary · Acquisitions · Pulse · Finances (More no cabeçalho/rodapé); `/atlas` redireciona. Finanças: motor único `itinerary/costs.py`
+(ver docs/ITINERARY_MANIFEST.md → Finanças); desconhecido nunca vira zero; finanças nunca no share. Relatório: reports/orbix-3.1/.
 
 ## Roteiro anterior (config/trip.json → master_plan.stops, superseded)
 Madri (11/fev) → Budapeste 12–14/fev (2 noites, obrigatória) → CA720 14/fev → Pequim 15–19/fev → Nanjing 19–21/fev (Festival das Lanternas) →
@@ -37,7 +40,7 @@ no servidor por caminho (`Explorer.summary/metrics`), nunca somados no cliente. 
 Aniversário (14/mar) protegido por padrão; Rússia obrigatória (`required_cities`). Edite `config/cities.json` para textos/notas de interesse.
 
 Quali-T (decisão 2026-12-02): política pessoal em `config/profiles/qualit_personal.json`, motor `intel/quality.py`, plano em `config/trip.json →
-master_plan.stops` + `config/procurement.json`. UI: Journey mostra o itinerário definido (`/api/intel/plan`); Flight Concierge em `/more/concierge`
+master_plan.stops` + `config/procurement.json`. UI (desde 3.1): Home mostra o manifesto (o Journey e `/api/intel/plan` saíram do app React; a rota continua no backend); Flight Concierge em `/more/concierge`
 (`/api/intel/concierge`). Sacred Atlas, Scenarios/Compare e Insights foram removidos (commit 8a509c4 guarda a versão anterior).
 
 Descoberta de rotas (2.2): `src/flightintel/discovery.py` (datas viáveis por propagação, candidatos com estado observed/stale/missing/
