@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useMeta, useSession, fetchState } from '@/services/api/queries';
 import { ApiError } from '@/services/api/client';
@@ -8,9 +8,10 @@ import { AppShell } from '@/components/layout/AppShell';
 import { ErrorNote, Skeleton } from '@/components/ui/primitives';
 import LoginPage from '@/features/preferences/LoginPage';
 
-const JourneyPage = lazy(() => import('@/features/journey/JourneyPage'));
+const HomePage = lazy(() => import('@/features/home/HomePage'));
+const FinancePage = lazy(() => import('@/features/finance/FinancePage'));
+const AcquisitionsPage = lazy(() => import('@/features/acquisitions/AcquisitionsPage'));
 const ExplorePage = lazy(() => import('@/features/explore/ExplorePage'));
-const AtlasPage = lazy(() => import('@/features/atlas/AtlasPage'));
 const PulsePage = lazy(() => import('@/features/price-pulse/PulsePage'));
 const MorePage = lazy(() => import('@/features/preferences/MorePage'));
 const PreferencesPage = lazy(() => import('@/features/preferences/PreferencesPage'));
@@ -46,17 +47,20 @@ export default function App() {
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route element={<AppShell session={session.data} />}>
-            <Route index element={<JourneyPage />} />
+            <Route index element={<HomePage />} />
             <Route path="itinerary" element={<ItineraryPage />} />
             <Route path="itinerary/share" element={<ItinerarySharePage />} />
             <Route path="explore" element={<ExplorePage />} />
-            <Route path="atlas" element={<AtlasPage />} />
+            <Route path="atlas" element={<Navigate to="/" replace />} />
+            <Route path="journey" element={<Navigate to="/" replace />} />
+            <Route path="finances" element={<FinancePage />} />
+            <Route path="acquisitions" element={<AcquisitionsPage />} />
             <Route path="pulse" element={<PulsePage />} />
             <Route path="more" element={<MorePage />} />
             <Route path="more/preferences" element={<PreferencesPage />} />
             <Route path="more/intel" element={<IntelPage />} />
             <Route path="more/concierge" element={<ConciergePage />} />
-            <Route path="*" element={<JourneyPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
       </Suspense>
