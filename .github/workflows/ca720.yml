@@ -15,7 +15,7 @@ on:
   #   - cron: '0 2,6,10,12,15,18,22 * * *'
 permissions:
   contents: write
-concurrency: ca720-watch
+concurrency: data-branch   # shared with the other workflow that pushes to `data`, so pushes never race
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -43,4 +43,4 @@ jobs:
           git config user.name "flight-watch-bot"; git config user.email "flight-watch-bot@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -m "ca720: $(date -u +%FT%H:%MZ)"
-          git rev-parse --verify HEAD >/dev/null 2>&1 && git push origin HEAD:data || echo "nothing to persist"
+          if git rev-parse --verify HEAD >/dev/null 2>&1; then git push origin HEAD:data; else echo "nothing to persist"; fi   # a failed push fails the job
