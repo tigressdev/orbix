@@ -1,0 +1,1219 @@
+{
+  "schema_version": "2.0",
+  "project": "ORBIX",
+  "trip_id": "china_russia_2027",
+  "version": "2026-12-06",
+  "mode": "deterministic",
+  "itinerary_locked": true,
+  "base_currency": "EUR",
+  "timezone": "America/Sao_Paulo",
+  "locales": [
+    "pt-BR",
+    "ru-RU",
+    "en"
+  ],
+  "travelers": [
+    "Helen",
+    "Dmitriy"
+  ],
+  "excluded_destinations": [
+    "Chengdu",
+    "Hong Kong",
+    "Bangkok",
+    "Wangxian Valley"
+  ],
+  "policy": {
+    "route_changes": "explicit_user_approval_only",
+    "search_scope": "manifest_allowlist",
+    "preserve_historical_observations": true,
+    "historical_prices_are_live": false,
+    "unknown_values": null,
+    "booking_changes_require_confirmation": true,
+    "payment_execution": false
+  },
+  "itinerary": [
+    {
+      "id": "S01",
+      "destination": "Budapest",
+      "labels": {
+        "pt-BR": "Budapeste",
+        "ru-RU": "Будапешт",
+        "en": "Budapest"
+      },
+      "country": "HU",
+      "arrival": "2027-02-12",
+      "departure": "2027-02-14",
+      "nights": 2,
+      "coordinates": {
+        "lat": 47.4979,
+        "lon": 19.0402,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Europe/Budapest",
+      "travelers": [
+        "Helen"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S02",
+      "destination": "Beijing",
+      "labels": {
+        "pt-BR": "Pequim",
+        "ru-RU": "Пекин",
+        "en": "Beijing"
+      },
+      "country": "CN",
+      "arrival": "2027-02-16",
+      "departure": "2027-02-19",
+      "nights": 3,
+      "coordinates": {
+        "lat": 39.9042,
+        "lon": 116.4074,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned",
+      "arrival_depends_on": "F03",
+      "arrival_is_hotel_anchor": true,
+      "meeting_date_confirmed": false
+    },
+    {
+      "id": "S03",
+      "destination": "Nanjing",
+      "labels": {
+        "pt-BR": "Nanquim",
+        "ru-RU": "Нанкин",
+        "en": "Nanjing"
+      },
+      "country": "CN",
+      "arrival": "2027-02-19",
+      "departure": "2027-02-22",
+      "nights": 3,
+      "coordinates": {
+        "lat": 32.0603,
+        "lon": 118.7969,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S04",
+      "destination": "Zhangjiajie",
+      "labels": {
+        "pt-BR": "Zhangjiajie",
+        "ru-RU": "Чжанцзяцзе",
+        "en": "Zhangjiajie"
+      },
+      "country": "CN",
+      "arrival": "2027-02-22",
+      "departure": "2027-02-25",
+      "nights": 3,
+      "coordinates": {
+        "lat": 29.345,
+        "lon": 110.55,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S05",
+      "destination": "Furong",
+      "labels": {
+        "pt-BR": "Furong",
+        "ru-RU": "Фужун",
+        "en": "Furong"
+      },
+      "country": "CN",
+      "arrival": "2027-02-25",
+      "departure": "2027-02-26",
+      "nights": 1,
+      "coordinates": {
+        "lat": 28.75,
+        "lon": 109.96,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S06",
+      "destination": "Fenghuang",
+      "labels": {
+        "pt-BR": "Fenghuang (Phoenix)",
+        "ru-RU": "Фэнхуан",
+        "en": "Fenghuang"
+      },
+      "country": "CN",
+      "arrival": "2027-02-26",
+      "departure": "2027-02-28",
+      "nights": 2,
+      "coordinates": {
+        "lat": 27.95,
+        "lon": 109.6,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S07",
+      "destination": "Yangshuo",
+      "labels": {
+        "pt-BR": "Yangshuo",
+        "ru-RU": "Яншо",
+        "en": "Yangshuo"
+      },
+      "country": "CN",
+      "arrival": "2027-02-28",
+      "departure": "2027-03-02",
+      "nights": 2,
+      "coordinates": {
+        "lat": 24.778,
+        "lon": 110.496,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S08",
+      "destination": "Guangzhou",
+      "labels": {
+        "pt-BR": "Guangzhou",
+        "ru-RU": "Гуанчжоу",
+        "en": "Guangzhou"
+      },
+      "country": "CN",
+      "arrival": "2027-03-02",
+      "departure": "2027-03-05",
+      "nights": 3,
+      "coordinates": {
+        "lat": 23.1291,
+        "lon": 113.2644,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S09",
+      "destination": "Shenzhen",
+      "labels": {
+        "pt-BR": "Shenzhen",
+        "ru-RU": "Шэньчжэнь",
+        "en": "Shenzhen"
+      },
+      "country": "CN",
+      "arrival": "2027-03-05",
+      "departure": "2027-03-08",
+      "nights": 3,
+      "coordinates": {
+        "lat": 22.5431,
+        "lon": 114.0579,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S10",
+      "destination": "Shanghai",
+      "labels": {
+        "pt-BR": "Xangai",
+        "ru-RU": "Шанхай",
+        "en": "Shanghai"
+      },
+      "country": "CN",
+      "arrival": "2027-03-08",
+      "departure": "2027-03-16",
+      "nights": 8,
+      "coordinates": {
+        "lat": 31.2304,
+        "lon": 121.4737,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Asia/Shanghai",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "S11",
+      "destination": "Moscow",
+      "labels": {
+        "pt-BR": "Moscou",
+        "ru-RU": "Москва",
+        "en": "Moscow"
+      },
+      "country": "RU",
+      "arrival": "2027-03-16",
+      "departure": "2027-03-20",
+      "nights": 4,
+      "coordinates": {
+        "lat": 55.7558,
+        "lon": 37.6173,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Europe/Moscow",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "status": "planned",
+      "departure_is_minimum_stay_anchor": true,
+      "onward_date_flexible": true
+    },
+    {
+      "id": "S12",
+      "destination": "Madrid",
+      "country": "ES",
+      "labels": {
+        "pt-BR": "Madri",
+        "ru-RU": "Мадрид",
+        "en": "Madrid"
+      },
+      "arrival": null,
+      "departure": "2027-03-25",
+      "nights": null,
+      "coordinates": {
+        "lat": 40.4168,
+        "lon": -3.7038,
+        "precision": "approximate_city_center"
+      },
+      "timezone": "Europe/Madrid",
+      "travelers": [
+        "Helen"
+      ],
+      "status": "probable_return",
+      "arrival_depends_on": "F07"
+    }
+  ],
+  "flight_tracking": [
+    {
+      "id": "F03",
+      "origin": [
+        "BUD"
+      ],
+      "destination": [
+        "PEK",
+        "PKX"
+      ],
+      "dates": [
+        "2027-02-14",
+        "2027-02-15"
+      ],
+      "travelers": [
+        "Helen"
+      ],
+      "enabled": true,
+      "direct_preferred": true,
+      "price_basis": "per_person",
+      "status": "unbooked",
+      "checked_baggage_preference_kg": 20,
+      "preferred_flight": "CA720",
+      "preferred_date": "2027-02-14",
+      "target_price": {
+        "amount": 550,
+        "currency": "USD"
+      },
+      "preserve_history": true,
+      "priority": "critical"
+    },
+    {
+      "id": "F04",
+      "origin": [
+        "NKG"
+      ],
+      "destination": [
+        "DYG"
+      ],
+      "dates": [
+        "2027-02-22"
+      ],
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "direct_preferred": true,
+      "price_basis": "per_person",
+      "status": "unbooked",
+      "checked_baggage_preference_kg": 20,
+      "reference": {
+        "amount": 140,
+        "currency": "USD",
+        "observed_at": null,
+        "departure_local": "17:40",
+        "arrival_local": "19:40",
+        "kind": "historical_reference"
+      }
+    },
+    {
+      "id": "F05",
+      "origin": [
+        "SZX"
+      ],
+      "destination": [
+        "SHA",
+        "PVG"
+      ],
+      "dates": [
+        "2027-03-08"
+      ],
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "direct_preferred": true,
+      "price_basis": "per_person",
+      "status": "unbooked",
+      "checked_baggage_preference_kg": 20,
+      "compare_rail": "T07"
+    },
+    {
+      "id": "F06",
+      "origin": [
+        "SHA",
+        "PVG"
+      ],
+      "destination": [
+        "SVO",
+        "DME",
+        "VKO"
+      ],
+      "dates": [
+        "2027-03-16"
+      ],
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "direct_preferred": true,
+      "price_basis": "per_person",
+      "status": "unbooked",
+      "checked_baggage_preference_kg": 20
+    },
+    {
+      "id": "F07",
+      "origin": [
+        "SVO",
+        "DME",
+        "VKO"
+      ],
+      "destination": [
+        "MAD"
+      ],
+      "dates": [
+        "2027-03-20",
+        "2027-03-21",
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24"
+      ],
+      "travelers": [
+        "Helen"
+      ],
+      "enabled": true,
+      "direct_preferred": true,
+      "price_basis": "per_person",
+      "status": "probable_unbooked",
+      "checked_baggage_preference_kg": 20
+    }
+  ],
+  "rail_tracking": [
+    {
+      "id": "T01",
+      "date": "2027-02-19",
+      "origin": "Beijing South",
+      "destination": "Nanjing South",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "mode": "required",
+      "status": "unbooked",
+      "reference": {
+        "duration_minutes_range": [
+          180,
+          270
+        ],
+        "price_range": [
+          445,
+          533
+        ],
+        "currency": "CNY",
+        "kind": "historical_reference"
+      }
+    },
+    {
+      "id": "T02",
+      "date": "2027-02-25",
+      "origin": "Zhangjiajie West",
+      "destination": "Furongzhen",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "mode": "required",
+      "status": "unbooked",
+      "reference": {
+        "duration_minutes": 23,
+        "currency": "EUR",
+        "price_range": [
+          4.44,
+          5.54
+        ],
+        "services": [
+          {
+            "train": "G1367",
+            "departure": "07:28",
+            "arrival": "07:51",
+            "price": 5.54
+          },
+          {
+            "train": "G3647",
+            "departure": "07:39",
+            "arrival": "08:02",
+            "price": 4.44
+          },
+          {
+            "train": "G6097",
+            "departure": "16:58",
+            "arrival": "17:21",
+            "price": 5.54
+          }
+        ],
+        "kind": "historical_reference"
+      }
+    },
+    {
+      "id": "T03",
+      "date": "2027-02-26",
+      "origin": "Furongzhen",
+      "destination": "Fenghuang Gucheng",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "mode": "required",
+      "status": "unbooked",
+      "reference": {
+        "duration_minutes_range": [
+          30,
+          45
+        ],
+        "kind": "historical_reference"
+      }
+    },
+    {
+      "id": "T04",
+      "date": "2027-02-28",
+      "origin": "Fenghuang Gucheng",
+      "destination": "Guilin North",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "mode": "required",
+      "status": "unbooked",
+      "reference": {
+        "train": "D3969",
+        "departure": "13:00",
+        "arrival": "18:24",
+        "duration_minutes": 324,
+        "kind": "historical_reference",
+        "confirmed": false
+      }
+    },
+    {
+      "id": "T05",
+      "date": "2027-03-02",
+      "origin": "Yangshuo",
+      "destination": "Guangzhou South",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "mode": "required",
+      "status": "unbooked",
+      "reference": {
+        "duration_minutes_range": [
+          120,
+          180
+        ],
+        "price_range": [
+          22.79,
+          25.6
+        ],
+        "currency": "USD",
+        "kind": "historical_reference"
+      }
+    },
+    {
+      "id": "T06",
+      "date": "2027-03-05",
+      "origin": "Guangzhou South",
+      "destination": "Shenzhen North",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "mode": "required",
+      "status": "unbooked",
+      "reference": {
+        "duration_minutes_range": [
+          30,
+          60
+        ],
+        "amount": 75,
+        "currency": "CNY",
+        "kind": "historical_reference"
+      }
+    },
+    {
+      "id": "T07",
+      "date": "2027-03-08",
+      "origin": "Shenzhen North",
+      "destination": "Shanghai Hongqiao",
+      "travelers": [
+        "Helen",
+        "Dmitriy"
+      ],
+      "enabled": true,
+      "mode": "comparison_only",
+      "status": "unbooked",
+      "reference": {
+        "duration_minutes_range": [
+          450,
+          690
+        ],
+        "kind": "historical_reference"
+      },
+      "alternative_to": "F05"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "X01",
+      "date": "2027-02-28",
+      "origin": "Guilin North",
+      "destination": "Hidden Brook Family Pool Retreat, Yangshuo",
+      "mode": "road",
+      "status": "unbooked",
+      "depends_on": "T04"
+    },
+    {
+      "id": "X02",
+      "date": "2027-03-02",
+      "origin": "Hidden Brook Family Pool Retreat",
+      "destination": "Yangshuo railway station (Xingping)",
+      "mode": "road",
+      "status": "unbooked",
+      "reference_duration_minutes_range": [
+        40,
+        60
+      ],
+      "depends_on": "T05"
+    }
+  ],
+  "hotels": [
+    {
+      "id": "H_BUDAPEST_01",
+      "city": "Budapest",
+      "name": null,
+      "checkin": "2027-02-12",
+      "checkout": "2027-02-14",
+      "nights": 2,
+      "guests": 1,
+      "booking_status": "undecided",
+      "payer": "Helen",
+      "shared_cost": false,
+      "price": null
+    },
+    {
+      "id": "H_BEIJING_01",
+      "city": "Beijing",
+      "name": "Anjia Hotel",
+      "checkin": "2027-02-16",
+      "checkout": "2027-02-19",
+      "nights": 3,
+      "guests": 2,
+      "booking_status": "confirmed",
+      "payer": "Helen",
+      "payment_status": "scheduled",
+      "payment_date": "2027-02-13",
+      "room": "Guestroom with View",
+      "shared_cost": true,
+      "price": {
+        "amount": 85.01,
+        "currency": "EUR",
+        "kind": "confirmed_booking"
+      }
+    },
+    {
+      "id": "H_NANJING_01",
+      "city": "Nanjing",
+      "name": "Shiguang Blue Whale Hotel",
+      "checkin": "2027-02-19",
+      "checkout": "2027-02-20",
+      "nights": 1,
+      "guests": 2,
+      "booking_status": "confirmed",
+      "payer": "Helen",
+      "payment_status": "unknown",
+      "shared_cost": true,
+      "price": {
+        "amount": 143.81,
+        "currency": "BRL",
+        "kind": "confirmed_booking"
+      }
+    },
+    {
+      "id": "H_NANJING_02",
+      "city": "Nanjing",
+      "name": "Bolanting Yinzhu Hotel",
+      "checkin": "2027-02-20",
+      "checkout": "2027-02-22",
+      "nights": 2,
+      "guests": 2,
+      "booking_status": "planned",
+      "payer": "Dmitriy",
+      "payment_status": "pending_confirmation",
+      "expected_booking_date": "2026-12-06",
+      "room": "River view with balcony",
+      "shared_cost": true,
+      "price": {
+        "amount": 77,
+        "currency": "EUR",
+        "kind": "planned"
+      }
+    },
+    {
+      "id": "H_ZHANGJIAJIE_01",
+      "city": "Zhangjiajie",
+      "name": null,
+      "checkin": "2027-02-22",
+      "checkout": "2027-02-25",
+      "nights": 3,
+      "guests": 2,
+      "booking_status": "undecided",
+      "payer": null,
+      "preferred_area": "Wulingyuan",
+      "shared_cost": true,
+      "price": null
+    },
+    {
+      "id": "H_FURONG_01",
+      "city": "Furong",
+      "name": null,
+      "checkin": "2027-02-25",
+      "checkout": "2027-02-26",
+      "nights": 1,
+      "guests": 2,
+      "booking_status": "undecided",
+      "payer": null,
+      "room": "Waterfall view preferred",
+      "shared_cost": true,
+      "price": null
+    },
+    {
+      "id": "H_FENGHUANG_01",
+      "city": "Fenghuang",
+      "name": "Qingshanjian Riverside Stilt House Inn (Phoenix Ancient Town - Hongqiao North Gate Pier Branch)",
+      "checkin": "2027-02-26",
+      "checkout": "2027-02-28",
+      "nights": 2,
+      "guests": 2,
+      "booking_status": "shortlisted",
+      "payer": "Helen",
+      "room": "Queen Room With View",
+      "room_size_m2": 20,
+      "river_view": true,
+      "private_balcony": true,
+      "prepayment_required": true,
+      "cancellation_window_minutes": 30,
+      "smoking_permitted": true,
+      "shared_cost": true,
+      "price": {
+        "amount": 75,
+        "currency": "EUR",
+        "kind": "historical_reference"
+      }
+    },
+    {
+      "id": "H_YANGSHUO_01",
+      "city": "Yangshuo",
+      "name": "Hidden Brook Family Pool Retreat",
+      "checkin": "2027-02-28",
+      "checkout": "2027-03-02",
+      "nights": 2,
+      "guests": 2,
+      "booking_status": "shortlisted",
+      "payer": "Dmitriy",
+      "room": "Mountain view with bathtub preferred",
+      "old_reference": {
+        "amount": 90,
+        "currency": "EUR",
+        "nights": 3
+      },
+      "requires_requote": true,
+      "shared_cost": true,
+      "price": null
+    },
+    {
+      "id": "H_GUANGZHOU_01",
+      "city": "Guangzhou",
+      "name": "Elaine Savile Apartment",
+      "checkin": "2027-03-02",
+      "checkout": "2027-03-05",
+      "nights": 3,
+      "guests": 2,
+      "booking_status": "shortlisted",
+      "payer": "Dmitriy",
+      "requires_requote": true,
+      "shared_cost": true,
+      "price": {
+        "amount": 89,
+        "currency": "EUR",
+        "kind": "historical_reference"
+      }
+    },
+    {
+      "id": "H_SHENZHEN_01",
+      "city": "Shenzhen",
+      "name": "Xipa Executive Apartment",
+      "checkin": "2027-03-05",
+      "checkout": "2027-03-08",
+      "nights": 3,
+      "guests": 2,
+      "booking_status": "shortlisted",
+      "payer": "Helen",
+      "old_reference": {
+        "amount": 77,
+        "currency": "EUR",
+        "nights": 2
+      },
+      "requires_requote": true,
+      "shared_cost": true,
+      "price": null
+    },
+    {
+      "id": "H_SHANGHAI_01",
+      "city": "Shanghai",
+      "name": null,
+      "checkin": "2027-03-08",
+      "checkout": "2027-03-16",
+      "nights": 8,
+      "guests": 2,
+      "booking_status": "undecided",
+      "payer": null,
+      "shared_cost": true,
+      "price": null
+    },
+    {
+      "id": "H_MOSCOW_01",
+      "city": "Moscow",
+      "name": null,
+      "checkin": "2027-03-16",
+      "checkout": "2027-03-19",
+      "nights": 3,
+      "guests": 2,
+      "booking_status": "undecided",
+      "payer": null,
+      "accommodation_type": "private_hosting_possible",
+      "shared_cost": false,
+      "price": null
+    },
+    {
+      "id": "H_MOSCOW_NATIONAL",
+      "city": "Moscow",
+      "name": "Hotel National",
+      "checkin": "2027-03-19",
+      "checkout": "2027-03-20",
+      "nights": 1,
+      "guests": 2,
+      "booking_status": "wishlist",
+      "payer": null,
+      "room": "Kremlin View",
+      "possible_gift_from": "Dmitriy",
+      "gift_recipient": "Helen",
+      "gift_optional": true,
+      "shared_cost": false,
+      "exclude_from_equalization": true,
+      "price": null
+    }
+  ],
+  "map": {
+    "scope": "entire_journey",
+    "ordered_stay_ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "geometry": "schematic_not_navigation",
+    "include_transfer_waypoints": [
+      "Guilin North"
+    ],
+    "traveler_filter": true,
+    "probable_legs_dashed": true
+  },
+  "booked_flights": [
+    {
+      "id": "F01",
+      "origin": "GRU",
+      "destination": "MAD",
+      "date": "2027-02-11",
+      "travelers": [
+        "Helen"
+      ],
+      "status": "reported_booked"
+    },
+    {
+      "id": "F02",
+      "origin": "MAD",
+      "destination": "BUD",
+      "date": "2027-02-12",
+      "flight": "FR6713",
+      "checked_baggage_kg": 20,
+      "travelers": [
+        "Helen"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "F08",
+      "origin": "MAD",
+      "destination": "GRU",
+      "date": "2027-03-25",
+      "travelers": [
+        "Helen"
+      ],
+      "status": "reported_booked",
+      "flight_reference": "CA897",
+      "verify_full_ticket_routing": true
+    }
+  ],
+  "rail_policy": {
+    "booking_window_days_inclusive": 15,
+    "opening_rule": "travel_date_minus_14_calendar_days_local; verify station release time",
+    "pre_window_mode": "reference_only",
+    "reference_provider": [
+      "Trip.com",
+      "12306"
+    ],
+    "user_reported_visible_through": "2027-02-03",
+    "reference_sampling": "same station pair, comparable weekday and service class, nearest visible dates",
+    "store_fields": [
+      "sample_travel_date",
+      "target_travel_date",
+      "observed_at",
+      "provider",
+      "train_number",
+      "departure_local",
+      "arrival_local",
+      "class",
+      "original_amount",
+      "currency",
+      "availability_on_sample_date"
+    ],
+    "never_copy_sample_availability_to_target": true,
+    "empty_before_open": "not_yet_on_sale",
+    "empty_after_open": "unknown_until_verified",
+    "active_mode": "availability_tracking",
+    "no_automatic_purchase": true
+  },
+  "financial_ledger": {
+    "views": [
+      "actual_paid",
+      "confirmed_commitments",
+      "projected_shared_costs"
+    ],
+    "split_target": {
+      "Helen": 0.5,
+      "Dmitriy": 0.5
+    },
+    "payer_assignment_is_proposed_for_shortlists": true,
+    "fx_reference": {
+      "base": "EUR",
+      "quote": "BRL",
+      "rate": 6.1604,
+      "as_of": "2026-12-04",
+      "kind": "planning_reference",
+      "provider": "ECB"
+    },
+    "rounding": "decimal_half_up_at_display_only",
+    "exclude_gifts_and_solo_costs": true,
+    "unknown_prices": "exclude_and_flag_incomplete",
+    "planned_is_not_debt": true,
+    "balance_formula": "(Helen_shared_total - Dmitriy_shared_total) / 2",
+    "current_projection_eur": {
+      "Helen": 108.35,
+      "Dmitriy": 77,
+      "difference": 31.35,
+      "equalization_estimate": 15.68,
+      "includes_unconfirmed_Bolanting": true
+    },
+    "recalculate_after_requote": true
+  },
+  "contingencies": [
+    {
+      "id": "C01",
+      "condition": "F03 arrives before 2027-02-16",
+      "action": "derive Beijing uncovered nights; do not change Anjia"
+    },
+    {
+      "id": "C02",
+      "condition": "F03 departs after 2027-02-14",
+      "action": "derive Budapest extension"
+    },
+    {
+      "id": "C03",
+      "condition": "Dmitriy inbound confirmed",
+      "action": "resolve meeting date and traveler coverage"
+    },
+    {
+      "id": "C04",
+      "condition": "F07 confirmed",
+      "action": "derive Moscow and Madrid uncovered nights; validate F08 ticket routing"
+    }
+  ],
+  "events": [
+    {
+      "date": "2027-02-20",
+      "city": "Nanjing",
+      "name": "Lantern Festival",
+      "program_status": "unverified"
+    },
+    {
+      "date_range": [
+        "2027-03-02",
+        "2027-03-05"
+      ],
+      "city": "Guangzhou",
+      "name": "Conghua Tianshi cherry blossoms",
+      "seasonal": true
+    },
+    {
+      "date": "2027-03-14",
+      "city": "Shanghai",
+      "name": "Helen birthday"
+    },
+    {
+      "date": "2027-03-19",
+      "city": "Moscow",
+      "name": "National Hotel optional gift"
+    }
+  ],
+  "editorial": {
+    "title": {
+      "pt-BR": "Entre impérios e montanhas",
+      "ru-RU": "Между империями и горами",
+      "en": "Between Empires and Mountains"
+    },
+    "source_atlas": "Atlas_Entre_Imperios_e_Montanhas_2027_PT_RU.html",
+    "chapters": [
+      {
+        "id": "imperial",
+        "stays": [
+          "S01",
+          "S02",
+          "S03"
+        ]
+      },
+      {
+        "id": "mountains",
+        "stays": [
+          "S04",
+          "S05",
+          "S06",
+          "S07"
+        ],
+        "emphasis": "primary"
+      },
+      {
+        "id": "spring_technology",
+        "stays": [
+          "S08",
+          "S09"
+        ]
+      },
+      {
+        "id": "finale",
+        "stays": [
+          "S10",
+          "S11",
+          "S12"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "destination": "Budapest",
+        "source_filename": "parlamento_de_budapeste_ao_entardecer.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Beijing",
+        "source_filename": "hutong_nevado_ao_entardecer.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Nanjing",
+        "source_filename": "festival_de_lanternas_no_canal_ukiyo.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Zhangjiajie",
+        "source_filename": "pináculos_de_zhangjiajie_ao_amanhecer.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Furong",
+        "source_filename": "vila_antiga_iluminada_pela_cachoeira.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Fenghuang",
+        "source_filename": "vila_chinesa_iluminada_ao_luar.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Yangshuo",
+        "source_filename": "passeio_de_balsa_sob_montanhas_cársticas_ao_amanhe.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Guangzhou",
+        "source_filename": "jardim_chinês_em_flor_de_cerejeiras.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Shenzhen",
+        "source_filename": "metrópole_ao_entardecer_em_shenzhen.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Shanghai",
+        "source_filename": "crepúsculo_no_bund_de_xangai.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      },
+      {
+        "destination": "Moscow",
+        "source_filename": "entardecer_dourado_na_praça_vermelha.png",
+        "kind": "generated_illustration",
+        "verified_local_source": true,
+        "repo_path": null
+      }
+    ],
+    "hotel_images": "use verified existing assets only; redact booking PINs and personal identifiers",
+    "sharing_view": "hide private booking identifiers, payment details beyond shared ledger",
+    "national_note": {
+      "pt-BR": "Um possível presente de Dmitriy que Helen gostaria de receber, sem obrigação.",
+      "ru-RU": "Возможный подарок от Дмитрия, о котором мечтает Хелен, без обязательств."
+    }
+  },
+  "monitoring": {
+    "flight_date_requests": 10,
+    "rail_segments": 7,
+    "providers": {
+      "flights": [
+        "Google Flights",
+        "Trip.com",
+        "Airline Direct"
+      ],
+      "rail": [
+        "Trip.com",
+        "12306"
+      ],
+      "hotels": [
+        "Trip.com"
+      ]
+    },
+    "price_drop_alert_pct": 10,
+    "hotel_tracking": "shortlisted exact dates and room preferences only",
+    "confirmed_hotels": "do not reprice as purchase candidates",
+    "preserve_legacy_history": true,
+    "active_route_audit": true
+  },
+  "integration": {
+    "target_path": "config/itinerary/china_russia_2027.json",
+    "schema_compatibility": "requires mapping to existing repository schema; repository not inspected",
+    "validate_before_replace": true,
+    "preserve_stable_ids": true,
+    "no_automatic_merge": true
+  }
+}

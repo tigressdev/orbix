@@ -9,7 +9,7 @@ import { useItinerary, type Itinerary, type Lang, type Stay } from '@/services/a
 import { T, TONE, cityName, fmtDate, loc } from '@/features/itinerary/i18n';
 import { eventLabel } from '@/features/itinerary/Chapters';
 import { NEXT_ACTION, flightAction, legDate, legRoute, observedText, priceText, railAction, upcoming } from '@/features/acquisitions/model';
-import { buildRouteGeometry, type LineStatus, type LonLat } from './routeGeometry';
+import { buildRouteGeometry, chronology, focusBounds, type LineStatus, type LonLat } from './routeGeometry';
 import type { MapEvent } from './WorldRouteMap';
 import { H, useLang } from './i18n';
 import { LangToggle } from './LangToggle';
@@ -32,6 +32,7 @@ function Home({ it }: { it: Itinerary }) {
   const [who, setWho] = useState<string | null>(null);
   const [cmp, setCmp] = useState(false);
   const [sel, setSel] = useState<string | null>(null);
+  const [focus, setFocus] = useState<'all' | 'china' | 'mountains'>('all');
   const airport = useCallback((code: string): LonLat | null => {
     const c = meta.cities[meta.airports[code] ?? ''];
     return c ? [c.lon, c.lat] : null;
@@ -44,6 +45,19 @@ function Home({ it }: { it: Itinerary }) {
     const s = it.stays.find((x) => x.destination === e.city);
     return s ? [{ id: e.id, at: [s.lon, s.lat] as LonLat, label: `${fmtDate(e.date, lang)} · ${eventLabel(e, lang)}`, kind: (/birthday/i.test(e.event ?? '') ? 'birthday' : /gift/i.test(e.event ?? '') ? 'gift' : 'event') as MapEvent['kind'] }] : [];
   }), [it, lang]);
+  const steps = useMemo(() => chronology(geo), [geo]);
+  const chapters = it.editorial.chapters ?? [];
+  const focusIds = useMemo(() => ({
+    all: null,
+    china: it.stays.filter((s) => s.country === 'CN').map((s) => s.id),
+    mountains: chapters.find((c) => c.emphasis === 'primary')?.stays ?? [],
+  }), [it.stays, chapters]);
+  const focusBox = useMemo(() => (focusIds[focus] ? focusBounds(geo, focusIds[focus]!) : null), [geo, focus, focusIds]);
+  const firstArrival = it.stays.find((s) => s.arrival)?.arrival ?? null;
+  const notes = useMemo(() => Object.fromEntries(geo.stops.features.flatMap((f) => {
+    const early = f.properties.kind === 'stay' ? f.properties.anchors.map((id) => it.legs.find((l) => l.id === id)).filter((l) => l?.date && firstArrival && l.date <= firstArrival && l.connects?.[1] !== f.properties.id) : [];
+    return early.length ? [[f.properties.id, `${H.also_start[lang]} (${early.map((l) => `${l!.id} ${fmtDate(l!.date, lang)}`).join(', ')})`]] : [];
+  })), [geo, it.legs, firstArrival, lang]);
   const title = loc(it.editorial.title, lang) ?? 'ORBIX';
   const next = upcoming(it).slice(0, 4);
   const decisions = it.decisions.filter((d) => d.priority === 'P0' || d.priority === 'P1').slice(0, 5);
@@ -71,6 +85,12 @@ function Home({ it }: { it: Itinerary }) {
                 className={clsx('min-h-9 rounded-full px-3 text-sm font-semibold', who === p ? 'bg-ink text-canvas' : 'text-ink-2')}>{p ?? H.both[lang]}</button>
             ))}
           </div>
+          <div role="group" aria-label={H.focus[lang]} className="flex rounded-full border border-line p-0.5" data-testid="map-focus">
+            {(['all', 'china', 'mountains'] as const).map((k) => (
+              <button key={k} aria-pressed={focus === k} onClick={() => setFocus(k)}
+                className={clsx('min-h-9 rounded-full px-3 text-sm font-semibold', focus === k ? 'bg-ink text-canvas' : 'text-ink-2')}>{H[`focus_${k}`][lang]}</button>
+            ))}
+          </div>
           {it.legs.some((l) => l.comparison_only) && (
             <label className="flex min-h-9 items-center gap-2 text-sm text-ink-2">
               <input type="checkbox" className="size-5 accent-[var(--teal)]" checked={cmp} onChange={(e) => setCmp(e.target.checked)} />{H.compare_toggle[lang]}
@@ -79,10 +99,24 @@ function Home({ it }: { it: Itinerary }) {
         </div>
         <div className="h-[320px] overflow-hidden rounded-2xl border border-line sm:h-[440px] lg:h-[500px]">
           <Suspense fallback={<Skeleton className="size-full" />}>
-            <WorldRouteMap geo={geo} lang={lang} selected={sel} onSelect={onSelect} events={events} />
+            <WorldRouteMap geo={geo} lang={lang} selected={sel} onSelect={onSelect} events={events} focus={focusBox} notes={notes} />
           </Suspense>
         </div>
         <Legend lang={lang} />
+        <details className="rounded-2xl border border-line bg-surface px-4 py-2" open data-testid="home-chronology">
+          <summary className="cursor-pointer py-1 font-semibold">{H.chrono[lang]} <span className="num font-normal text-ink-2">· {steps.length}</span></summary>
+          <p className="text-xs text-ink-2">{H.chrono_note[lang]}</p>
+          <ol className="mt-2 grid gap-x-6 gap-y-0.5 text-sm sm:grid-cols-2">
+            {steps.map((s) => (
+              <li key={s.id} className={clsx('grid grid-cols-[1.8rem_4.2rem_1fr] items-baseline gap-1 border-b border-line py-1', s.dimmed && 'opacity-40')} data-step={s.id}>
+                <span className="num text-ink-2">{String(s.n).padStart(2, '0')}</span>
+                <span className="num text-ink-2">{s.date ? fmtDate(s.date, lang) : '—'}</span>
+                <span className="min-w-0"><span className="font-medium">{s.fromLabel} → {s.toLabel}</span>
+                  <span className="text-xs text-ink-2"> · {H[s.mode === 'flight' ? 'l_flight' : s.mode === 'rail' ? 'l_rail' : 'l_road'][lang]} · {H[`s_${s.status}`][lang]} · <span className="num">{s.id}</span></span></span>
+              </li>
+            ))}
+          </ol>
+        </details>
         {geo.unresolved.length > 0 && (
           <p className="text-xs text-ink-2" data-testid="home-unresolved"><span className="font-semibold">{H.unresolved[lang]}:</span>{' '}
             {geo.unresolved.map((u) => `${u.detail} (${u.reason === 'unknown_arrival' ? H.unknown_arrival[lang] : u.reason === 'no_inbound_leg' ? H.no_inbound[lang] : `${u.id} ${H.not_placed[lang]}`})`).join(' · ')}

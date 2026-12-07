@@ -271,13 +271,17 @@ def contingencies(m):
 
 
 def check_ledger(m, led):
-    """The manifest states its own projection (financial_ledger.current_projection_eur); the engine must reproduce it."""
-    cp = (m.get("financial_ledger") or {}).get("current_projection_eur")
+    """The manifest states its own ledger snapshot (financial_ledger.snapshot; earlier: current_projection_eur); the engine must reproduce it."""
+    out = []
+    if ((m.get("financial_ledger") or {}).get("snapshot") or {}).get("confirmed_commitments"):
+        from .costs import accommodation_ledger, check_snapshot
+        for msg in check_snapshot(m, accommodation_ledger(m, rates={})):      # snapshot rows are BRL/EUR/RUB: planning FX only
+            out.append(_issue("error", "LEDGER_SNAPSHOT_MISMATCH", [], msg))
+    cp = (m.get("financial_ledger") or {}).get("current_projection_eur")      # schema 2.0 of 2026-12-06 (archived)
     if not cp:
-        return []
+        return out
     pv = led["projected"]
     got = {"Helen": pv["shared_by"].get("Helen"), "Dmitriy": pv["shared_by"].get("Dmitriy"), "equalization_estimate": pv["equalization"]}
-    out = []
     for k, v in got.items():
         if v is not None and abs(float(v) - float(cp[k])) > 0.005:
             out.append(_issue("error", "LEDGER_PROJECTION_MISMATCH", [], f"projected {k}: engine {v} vs manifest {cp[k]}"))

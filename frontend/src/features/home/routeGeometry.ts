@@ -143,3 +143,30 @@ export function buildRouteGeometry(inp: GeometryInput): RouteGeometry {
     : null;
   return { stops: { type: 'FeatureCollection', features: stops }, lines: { type: 'FeatureCollection', features: lines }, unresolved, bounds };
 }
+
+/** One movement of the journey in chronological order (what actually happens, day after day). */
+export interface Step { n: number; id: string; date: string | null; mode: Mode; status: LineStatus; from: string; to: string; fromLabel: string; toLabel: string; dimmed: boolean }
+
+/**
+ * The drawn legs as the actual chronological itinerary: sorted by local travel date, ties kept in manifest leg order
+ * (e.g. T04 Fenghuang → Guilin North before the X01 road transfer to Yangshuo). Undated legs go last, never guessed.
+ */
+export function chronology(g: RouteGeometry): Step[] {
+  const label = new Map(g.stops.features.map((f) => [f.properties.id, f.properties.label]));
+  return g.lines.features
+    .map((f, i) => ({ f, i }))
+    .sort((a, b) => (a.f.properties.date ?? '9999').localeCompare(b.f.properties.date ?? '9999') || a.i - b.i)
+    .map(({ f }, k) => ({ n: k + 1, id: f.properties.id, date: f.properties.date, mode: f.properties.mode, status: f.properties.status, from: f.properties.from,
+      to: f.properties.to, fromLabel: label.get(f.properties.from) ?? f.properties.from, toLabel: label.get(f.properties.to) ?? f.properties.to, dimmed: f.properties.dimmed }));
+}
+
+/** Bounds of a subset of stops (and waypoints drawn as line ends), for the map's focus buttons. null when nothing matches. */
+export function focusBounds(g: RouteGeometry, ids: string[]): [LonLat, LonLat] | null {
+  const pts: LonLat[] = g.stops.features.filter((f) => ids.includes(f.properties.id)).map((f) => f.geometry.coordinates as LonLat);
+  for (const l of g.lines.features) {
+    const c = l.geometry.coordinates as LonLat[];
+    if (ids.includes(l.properties.from) && !g.stops.features.some((f) => f.properties.id === l.properties.to)) pts.push(c[c.length - 1]!);
+  }
+  if (!pts.length) return null;
+  return [[Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1]))], [Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))]];
+}

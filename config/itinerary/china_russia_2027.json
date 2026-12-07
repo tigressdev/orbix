@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "project": "ORBIX",
   "trip_id": "china_russia_2027",
-  "version": "2026-12-06",
+  "version": "2026-12-07",
   "mode": "deterministic",
   "itinerary_locked": true,
   "base_currency": "EUR",
@@ -354,7 +354,23 @@
         "currency": "USD"
       },
       "preserve_history": true,
-      "priority": "critical"
+      "priority": "critical",
+      "latest_evidence": {
+        "date": "2026-12-07",
+        "observed_low": {
+          "amount": 162000,
+          "currency": "HUF",
+          "booking_class": "T"
+        },
+        "checkout_result": "unavailable_15012-420",
+        "ticketed": false,
+        "previous_high": {
+          "amount": 226500,
+          "currency": "HUF",
+          "booking_class": "W",
+          "kind": "historical_reference"
+        }
+      }
     },
     {
       "id": "F04",
@@ -483,7 +499,8 @@
         ],
         "currency": "CNY",
         "kind": "historical_reference"
-      }
+      },
+      "expected_sale_date": "2027-02-05"
     },
     {
       "id": "T02",
@@ -525,7 +542,8 @@
           }
         ],
         "kind": "historical_reference"
-      }
+      },
+      "expected_sale_date": "2027-02-11"
     },
     {
       "id": "T03",
@@ -545,7 +563,8 @@
           45
         ],
         "kind": "historical_reference"
-      }
+      },
+      "expected_sale_date": "2027-02-12"
     },
     {
       "id": "T04",
@@ -565,8 +584,18 @@
         "arrival": "18:24",
         "duration_minutes": 324,
         "kind": "historical_reference",
-        "confirmed": false
-      }
+        "confirmed": false,
+        "alternative_services": [
+          {
+            "train": "D3967",
+            "departure": "08:09",
+            "arrival": "14:13",
+            "status": "unverified_reference"
+          }
+        ],
+        "preferred_service_if_available": "D3967"
+      },
+      "expected_sale_date": "2027-02-14"
     },
     {
       "id": "T05",
@@ -591,7 +620,8 @@
         ],
         "currency": "USD",
         "kind": "historical_reference"
-      }
+      },
+      "expected_sale_date": "2027-02-16"
     },
     {
       "id": "T06",
@@ -613,7 +643,8 @@
         "amount": 75,
         "currency": "CNY",
         "kind": "historical_reference"
-      }
+      },
+      "expected_sale_date": "2027-02-19"
     },
     {
       "id": "T07",
@@ -634,7 +665,8 @@
         ],
         "kind": "historical_reference"
       },
-      "alternative_to": "F05"
+      "alternative_to": "F05",
+      "expected_sale_date": "2027-02-22"
     }
   ],
   "transfers": [
@@ -693,7 +725,11 @@
         "amount": 85.01,
         "currency": "EUR",
         "kind": "confirmed_booking"
-      }
+      },
+      "window": true,
+      "free_cancellation_local": "2027-02-16T18:00:00",
+      "cancellation_evidence": "original offer; verify voucher terms",
+      "nearby": "Chaoyangmen metro; Sanlitun access"
     },
     {
       "id": "H_NANJING_01",
@@ -711,7 +747,8 @@
         "amount": 143.81,
         "currency": "BRL",
         "kind": "confirmed_booking"
-      }
+      },
+      "nearby": "Changfu Street metro; central Qinhuai"
     },
     {
       "id": "H_NANJING_02",
@@ -721,31 +758,71 @@
       "checkout": "2027-02-22",
       "nights": 2,
       "guests": 2,
-      "booking_status": "planned",
+      "booking_status": "confirmed",
       "payer": "Dmitriy",
-      "payment_status": "pending_confirmation",
-      "expected_booking_date": "2026-12-06",
-      "room": "River view with balcony",
+      "payment_status": "paid",
+      "room": "Guestroom - Courtyard-View, River-View (Double Bed)",
       "shared_cost": true,
       "price": {
+        "amount": 6960.69,
+        "currency": "RUB",
+        "kind": "confirmed_booking"
+      },
+      "previous_quote": {
         "amount": 77,
         "currency": "EUR",
-        "kind": "planned"
-      }
+        "kind": "historical_reference"
+      },
+      "private_bathroom": true,
+      "river_view": true,
+      "free_cancellation_local": "2027-02-20T12:00:00",
+      "cancellation_fee": {
+        "amount": 3767.5,
+        "currency": "RUB"
+      },
+      "evidence": "Voucher inspected; both travelers; paid; VAT included",
+      "nearby": "Qinhuai River, Confucius Temple, Laomendong"
     },
     {
       "id": "H_ZHANGJIAJIE_01",
       "city": "Zhangjiajie",
-      "name": null,
+      "name": "Shile Minsu (Zhangjiajie Tianmenshan Cableway Branch)",
       "checkin": "2027-02-22",
       "checkout": "2027-02-25",
       "nights": 3,
       "guests": 2,
-      "booking_status": "undecided",
-      "payer": null,
-      "preferred_area": "Wulingyuan",
+      "booking_status": "confirmed",
+      "payer": "Dmitriy",
       "shared_cost": true,
-      "price": null
+      "price": {
+        "amount": 3762.33,
+        "currency": "RUB",
+        "kind": "confirmed_booking"
+      },
+      "payment_status": "unknown",
+      "room": "Special Queen Room",
+      "room_size_m2": 15,
+      "private_bathroom": true,
+      "window": true,
+      "non_smoking": true,
+      "price_evidence": "checkout screenshot; final amount pending voucher verification",
+      "evidence": "Helen reports confirmed; final voucher not inspected",
+      "free_cancellation_local": "2027-02-19T23:59:00",
+      "area": "Yongding / Tianmen cableway",
+      "nearby": {
+        "Tianmen cableway_m": 290,
+        "central_bus_station_m": 620
+      },
+      "rating": {
+        "value": 9.7,
+        "count": 2283,
+        "source": "Trip.com screenshot"
+      },
+      "previous_quote": {
+        "amount": 42,
+        "currency": "EUR",
+        "kind": "historical_reference"
+      }
     },
     {
       "id": "H_FURONG_01",
@@ -1000,14 +1077,213 @@
     "unknown_prices": "exclude_and_flag_incomplete",
     "planned_is_not_debt": true,
     "balance_formula": "(Helen_shared_total - Dmitriy_shared_total) / 2",
-    "current_projection_eur": {
-      "Helen": 108.35,
-      "Dmitriy": 77,
-      "difference": 31.35,
-      "equalization_estimate": 15.68,
-      "includes_unconfirmed_Bolanting": true
-    },
-    "recalculate_after_requote": true
+    "recalculate_after_requote": true,
+    "snapshot": {
+      "as_of": "2026-12-07",
+      "fx": {
+        "EUR_BRL": {
+          "rate": 6.1604,
+          "date": "2026-12-04",
+          "source": "ECB reference from prior discussion"
+        },
+        "RUB_BRL": {
+          "rate": 0.0683363,
+          "date": "2026-12-07",
+          "source": "currency source 21:25 UTC"
+        },
+        "cross_rates": "derived via BRL; mixed-date planning estimates, not settlement rates"
+      },
+      "confirmed_commitments": {
+        "Helen": {
+          "EUR": 108.35,
+          "BRL": 667.51,
+          "RUB": 9767.95
+        },
+        "Dmitriy": {
+          "EUR": 118.95,
+          "BRL": 732.77,
+          "RUB": 10723.02
+        },
+        "total": {
+          "EUR": 227.3,
+          "BRL": 1400.28,
+          "RUB": 20490.97
+        },
+        "per_person_equal_share": {
+          "EUR": 113.65,
+          "BRL": 700.14,
+          "RUB": 10245.49
+        },
+        "per_room_night": {
+          "EUR": 25.26,
+          "BRL": 155.59,
+          "RUB": 2276.77
+        },
+        "per_person_night": {
+          "EUR": 12.63,
+          "BRL": 77.79,
+          "RUB": 1138.39
+        },
+        "nights": 9,
+        "guest_nights": 18,
+        "equalization": {
+          "from": "Helen",
+          "to": "Dmitriy",
+          "amount": {
+            "EUR": 5.3,
+            "BRL": 32.63,
+            "RUB": 477.53
+          },
+          "kind": "illustrative_not_debt"
+        },
+        "shares_pct": {
+          "Helen": 47.67,
+          "Dmitriy": 52.33
+        }
+      },
+      "actual_paid_verified": {
+        "Helen": null,
+        "Dmitriy": {
+          "EUR": 77.21,
+          "BRL": 475.67,
+          "RUB": 6960.69
+        },
+        "note": "Only Bolanting voucher verifies payment. Shiguang and Shile payment status unknown; Anjia deferred. Not a complete cash balance."
+      },
+      "rows": [
+        {
+          "id": "H_BEIJING_01",
+          "payer": "Helen",
+          "nights": 3,
+          "guests": 2,
+          "original": {
+            "amount": 85.01,
+            "currency": "EUR",
+            "kind": "confirmed_booking"
+          },
+          "booking_status": "confirmed",
+          "payment_status": "scheduled",
+          "brl": 523.7,
+          "normalized": {
+            "EUR": 85.01,
+            "BRL": 523.7,
+            "RUB": 7663.51
+          },
+          "per_person_night": {
+            "EUR": 14.17,
+            "BRL": 87.28,
+            "RUB": 1277.25
+          }
+        },
+        {
+          "id": "H_NANJING_01",
+          "payer": "Helen",
+          "nights": 1,
+          "guests": 2,
+          "original": {
+            "amount": 143.81,
+            "currency": "BRL",
+            "kind": "confirmed_booking"
+          },
+          "booking_status": "confirmed",
+          "payment_status": "unknown",
+          "brl": 143.81,
+          "normalized": {
+            "EUR": 23.34,
+            "BRL": 143.81,
+            "RUB": 2104.45
+          },
+          "per_person_night": {
+            "EUR": 11.67,
+            "BRL": 71.91,
+            "RUB": 1052.22
+          }
+        },
+        {
+          "id": "H_NANJING_02",
+          "payer": "Dmitriy",
+          "nights": 2,
+          "guests": 2,
+          "original": {
+            "amount": 6960.69,
+            "currency": "RUB",
+            "kind": "confirmed_booking"
+          },
+          "booking_status": "confirmed",
+          "payment_status": "paid",
+          "brl": 475.67,
+          "normalized": {
+            "EUR": 77.21,
+            "BRL": 475.67,
+            "RUB": 6960.69
+          },
+          "per_person_night": {
+            "EUR": 19.3,
+            "BRL": 118.92,
+            "RUB": 1740.17
+          }
+        },
+        {
+          "id": "H_ZHANGJIAJIE_01",
+          "payer": "Dmitriy",
+          "nights": 3,
+          "guests": 2,
+          "original": {
+            "amount": 3762.33,
+            "currency": "RUB",
+            "kind": "confirmed_booking"
+          },
+          "booking_status": "confirmed",
+          "payment_status": "unknown",
+          "brl": 257.1,
+          "normalized": {
+            "EUR": 41.73,
+            "BRL": 257.1,
+            "RUB": 3762.33
+          },
+          "per_person_night": {
+            "EUR": 6.96,
+            "BRL": 42.85,
+            "RUB": 627.06
+          }
+        }
+      ],
+      "projection": {
+        "known_reference_additions": [
+          "H_FENGHUANG_01",
+          "H_GUANGZHOU_01"
+        ],
+        "partial_total_including_references": {
+          "EUR": 391.3,
+          "BRL": 2410.58,
+          "RUB": 35275.29
+        },
+        "not_full_trip_total": true,
+        "exclude_gift_and_solo": true,
+        "missing": [
+          "Furong",
+          "Yangshuo current quote",
+          "Shenzhen current quote",
+          "Shanghai",
+          "transport",
+          "other unpriced stays"
+        ],
+        "payer_targets": {
+          "Helen": [
+            "H_FENGHUANG_01",
+            "H_SHENZHEN_01"
+          ],
+          "Dmitriy": [
+            "H_YANGSHUO_01",
+            "H_GUANGZHOU_01"
+          ],
+          "unassigned": [
+            "H_FURONG_01",
+            "H_SHANGHAI_01"
+          ]
+        }
+      }
+    }
   },
   "contingencies": [
     {

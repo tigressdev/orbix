@@ -17,7 +17,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 from flightintel import planner  # noqa: E402
 from flightintel.core import SCHEMA, load_config  # noqa: E402
 from flightintel.intel import observations_log as L  # noqa: E402
-from flightintel.itinerary import assets, compare, ledger, manifest as M, migrate, pricing, rail, tracking, validate, view  # noqa: E402
+from flightintel.itinerary import assets, compare, costs, ledger, manifest as M, migrate, pricing, rail, tracking, validate, view  # noqa: E402
 
 MAN = M.load()
 CFG = load_config()
@@ -280,22 +280,58 @@ class RailBookingWindow(unittest.TestCase):
 
 
 class PaymentBalance(unittest.TestCase):
-    def test_views_reproduce_the_manifest_projection(self):
-        r = ledger.balance(MAN, RATES)                         # BRL via the manifest planning FX (EUR/BRL 6.1604, 2026-12-04)
-        self.assertEqual(r["actual_paid"]["shared_by"], {"Helen": "0.00", "Dmitriy": "0.00"})             # nothing has left an account yet
-        self.assertEqual(r["confirmed_commitments"]["shared_by"], {"Helen": "108.35", "Dmitriy": "0.00"})  # Anjia 85.01 + Shiguang 23.34
-        self.assertEqual(r["confirmed_commitments"]["settlement"], {"from": "Dmitriy", "to": "Helen", "amount": "54.18"})
-        cp = MAN["financial_ledger"]["current_projection_eur"]
-        p = r["projected_shared_costs"]
-        self.assertEqual((float(p["shared_by"]["Helen"]), float(p["shared_by"]["Dmitriy"]), float(p["difference"]), float(p["equalization"])),
-                         (cp["Helen"], cp["Dmitriy"], cp["difference"], cp["equalization_estimate"]))
-        self.assertIn("H_NANJING_02", p["hotels"])
-        self.assertFalse(p["is_debt"])                                                                   # planned is not debt
+    def test_views_reproduce_the_manifest_snapshot(self):
+        r = ledger.balance(MAN, RATES)                         # planning FX of the manifest snapshot (BRL pivot), not the cached RATES
+        self.assertEqual(r["actual_paid"]["shared_by"], {"Helen": "0.00", "Dmitriy": "77.21"})            # Bolanting voucher only
+        self.assertIsNone(r["actual_paid"]["settlement"])                                                 # Shiguang/Shile payment unknown
+        self.assertEqual(sorted(r["actual_paid"]["unverified_payment"]), ["H_NANJING_01", "H_ZHANGJIAJIE_01"])
+        self.assertFalse(r["actual_paid"]["complete"])
+        self.assertEqual(r["confirmed_commitments"]["shared_by"], {"Helen": "108.35", "Dmitriy": "118.95"})
+        self.assertEqual(r["confirmed_commitments"]["settlement"], {"from": "Helen", "to": "Dmitriy", "amount": "5.30"})
+        p = r["projected_shared_costs"]                                                                   # + Fenghuang 75 and Guangzhou 89 references
+        self.assertEqual((p["total"], p["shared_by"]["Helen"], p["shared_by"]["Dmitriy"]), ("391.30", "183.35", "207.95"))
+        self.assertEqual(sorted(p["hotels"]), sorted(["H_BEIJING_01", "H_NANJING_01", "H_NANJING_02", "H_ZHANGJIAJIE_01", "H_FENGHUANG_01", "H_GUANGZHOU_01"]))
         t = r["ownership_target"]
-        self.assertEqual(t["shared_by"], {"Helen": "183.35", "Dmitriy": "166.00"})
         self.assertEqual(sorted(t["unknown_amount"]), ["H_SHENZHEN_01", "H_YANGSHUO_01"])
-        self.assertEqual(sorted(t["unassigned_payer"]), [])
+        self.assertEqual(t["target_share"], {"Helen": "195.65", "Dmitriy": "195.65"})
         self.assertFalse(t["complete"])
+        for v in ledger.VIEWS:                                                                            # no projection, target or
+            self.assertFalse(r[v]["is_debt"], v)                                                           # unverified cash is a debt
+
+    def test_accommodation_ledger_brl_eur_rub(self):
+        L = costs.accommodation_ledger(MAN, RATES)
+        c = L["confirmed_commitments"]
+        self.assertEqual(costs.check_snapshot(MAN, L), [])
+        self.assertEqual((c["nights"], c["guest_nights"]), (9, 18))
+        self.assertEqual(c["total"], {"BRL": "1400.28", "EUR": "227.30", "RUB": "20490.97"})
+        self.assertEqual(c["by_person"]["Helen"], {"BRL": "667.51", "EUR": "108.35", "RUB": "9767.95"})
+        self.assertEqual(c["by_person"]["Dmitriy"], {"BRL": "732.77", "EUR": "118.95", "RUB": "10723.02"})
+        self.assertEqual(c["per_person_equal_share"]["BRL"], "700.14")
+        self.assertEqual((c["per_room_night"]["BRL"], c["per_person_night"]["BRL"]), ("155.59", "77.79"))
+        self.assertEqual(c["equalization"], {"from": "Helen", "to": "Dmitriy", "amount": {"BRL": "32.63", "EUR": "5.30", "RUB": "477.53"},
+                                             "kind": "illustrative_not_debt"})
+        self.assertEqual(c["shares_pct"], {"Helen": "47.67", "Dmitriy": "52.33"})
+        rows = {x["id"]: x for x in L["rows"]}
+        self.assertEqual(rows["H_NANJING_02"]["original"], {"amount": "6960.69", "currency": "RUB", "kind": "confirmed_booking"})
+        self.assertEqual(rows["H_NANJING_02"]["normalized"]["BRL"], "475.67")
+        self.assertEqual(rows["H_BEIJING_01"]["per_person_night"]["BRL"], "87.28")
+        self.assertIsNone(rows["H_YANGSHUO_01"]["normalized"]["BRL"])                                    # unknown is never zero
+        paid = L["actual_paid_verified"]
+        self.assertIsNone(paid["by_person"]["Helen"])                                                     # nothing verified: null, not 0
+        self.assertEqual(paid["by_person"]["Dmitriy"]["RUB"], "6960.69")
+        self.assertEqual(paid["scheduled"], [{"id": "H_BEIJING_01", "date": "2027-02-13"}])               # scheduled is not paid
+        self.assertFalse(paid["complete"])
+        self.assertEqual(L["views"]["projected_shared_costs"]["total"], {"BRL": "2410.58", "EUR": "391.30", "RUB": "35275.29"})
+        self.assertEqual({x["id"] for x in L["excluded"]}, {"H_BUDAPEST_01", "H_MOSCOW_01", "H_MOSCOW_NATIONAL"})
+
+    def test_confirmed_booking_is_not_paid_and_unknown_is_not_zero(self):
+        m = copy.deepcopy(MAN)
+        sh = next(h for h in m["hotels"] if h["id"] == "H_ZHANGJIAJIE_01")
+        self.assertEqual((sh["booking_status"], sh["payment_status"]), ("confirmed", "unknown"))
+        sh["amount"] = None                                                                              # price unknown -> commitments incomplete
+        L = costs.accommodation_ledger(m, RATES)
+        self.assertIsNone(L["confirmed_commitments"]["total"]["BRL"])
+        self.assertFalse(L["confirmed_commitments"]["complete"])
 
     def test_gift_and_solo_costs_are_outside_equalization(self):
         r = ledger.balance(MAN, RATES)
@@ -307,19 +343,22 @@ class PaymentBalance(unittest.TestCase):
         m = copy.deepcopy(MAN)                                              # even with a price and a payer the gift never counts
         nat = next(h for h in m["hotels"] if h["id"] == "H_MOSCOW_NATIONAL")
         nat.update(amount=600, currency="EUR", payer="Dmitriy", booking_status="confirmed")
-        self.assertEqual(ledger.balance(m, RATES)["confirmed_commitments"]["shared_by"]["Dmitriy"], "0.00")
+        self.assertEqual(ledger.balance(m, RATES)["confirmed_commitments"]["shared_by"], r["confirmed_commitments"]["shared_by"])
+        self.assertEqual(costs.accommodation_ledger(m, RATES)["confirmed_commitments"]["total"]["BRL"], "1400.28")
 
     def test_deferred_payments_listed(self):
         r = ledger.balance(MAN, RATES)
         d = {x["id"]: x for x in r["deferred_payments"]}
         self.assertEqual((d["H_BEIJING_01"]["payment_status"], d["H_BEIJING_01"]["payment_date"]), ("scheduled", "2027-02-13"))
         self.assertEqual(d["H_NANJING_01"]["payment_status"], "unknown")
-        self.assertEqual(d["H_NANJING_02"]["payment_status"], "pending_confirmation")
+        self.assertEqual(d["H_ZHANGJIAJIE_01"]["payment_status"], "unknown")
+        self.assertNotIn("H_NANJING_02", d)                                                               # Bolanting is paid
 
     def test_ledger_mismatch_is_an_error(self):
         m = copy.deepcopy(MAN)
-        m["financial_ledger"]["current_projection_eur"]["Dmitriy"] = 70
-        self.assertIn("LEDGER_PROJECTION_MISMATCH", codes(errors(m)))
+        m["financial_ledger"]["snapshot"]["confirmed_commitments"]["Dmitriy"]["BRL"] = 700
+        self.assertIn("LEDGER_SNAPSHOT_MISMATCH", codes(errors(m)))
+        self.assertNotIn("LEDGER_SNAPSHOT_MISMATCH", codes(errors(MAN)))
 
     def test_split_must_sum_to_one_and_payer_known(self):
         m = copy.deepcopy(MAN)
@@ -499,8 +538,62 @@ class ShareView(unittest.TestCase):
         import re
         self.assertFalse(re.search(r"(pin|voucher|passport|booking[_ ]?(no|number|ref|reference)|confirmation[_ ]?(no|number|code))", text, re.I))
         self.assertTrue(sv["share"])
-        self.assertEqual(sv["ledger"]["gifts"][0]["gift_from"], "Dmitriy")
+        self.assertNotIn("ledger", sv)                                                                    # finances never in the share
+        for h in sv["hotels"]:
+            self.assertFalse(set(h) & set(view.SHARE_FORBIDDEN), h["id"])
+        for amount in ("6960.69", "3762.33", "85.01", "143.81"):
+            self.assertNotIn(amount, text)
+        nat = next(h for h in sv["hotels"] if h["id"] == "H_MOSCOW_NATIONAL")
+        self.assertEqual((nat["possible_gift_from"], nat["gift_recipient"], nat["gift_optional"]), ("Dmitriy", "Helen", True))
         self.assertEqual(len(sv["stays"]), 12)
+        self.assertEqual(len(sv["journey"]), 42)
+
+
+class DailyJourney(unittest.TestCase):
+    def test_42_days_pt_ru_on_known_stays_and_never_scheduled(self):
+        j = M.load_journey(MAN)
+        self.assertEqual(len(j), 42)
+        self.assertEqual((j[0]["date"], j[-1]["date"]), ("2027-02-12", "2027-03-25"))
+        self.assertTrue(all(x["text"]["pt"] and x["text"]["ru"] for x in j))
+        sids = [s["id"] for s in M.stays(MAN)]
+        self.assertEqual([x["stay_id"] for x in j], sorted((x["stay_id"] for x in j), key=sids.index))  # chronological order of stays
+        self.assertEqual(next(x for x in j if x["date"] == "2027-03-19")["status"], "recommended_conditional")
+        jobs = json.dumps(tracking.active_flight_jobs(MAN, CFG["airports"]), default=str)
+        for x in j:                                                                                       # agenda text never becomes a search
+            self.assertNotIn(x["text"]["pt"][:20], jobs)
+
+    def test_bad_journey_is_rejected(self):
+        import tempfile
+        bad = json.loads(M.JOURNEY.read_text(encoding="utf-8"))
+        bad[3]["stay_id"] = "S99"
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "j.json"
+            f.write_text(json.dumps(bad), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                M.load_journey(MAN, f)
+
+
+class CA720Evidence(unittest.TestCase):
+    def test_rejected_class_t_offer_is_not_ticketed(self):
+        f03 = next(f for f in MAN["flight_tracking"] if f["id"] == "F03")
+        ev = f03["latest_evidence"]
+        self.assertEqual((ev["observed_low"]["amount"], ev["observed_low"]["currency"], ev["observed_low"]["booking_class"]), (162000, "HUF", "T"))
+        self.assertFalse(ev["ticketed"])
+        self.assertEqual(f03["booking_status"], "unbooked")
+        v = view.build(today=TODAY, m=MAN)
+        leg = next(lg for lg in v["legs"] if lg["id"] == "F03")
+        self.assertNotEqual(leg["booking_status"], "confirmed")
+        self.assertTrue(any("rejected at checkout" in d["text"] and "not an executable fare" in d["text"] for d in v["decisions"]))
+        fin = costs.build(v, MAN, CFG.get("fixed") or {}, RATES, TODAY)
+        row = next(r for r in fin["expense_rows"] if r["expense_id"] == "EXP_F03")
+        self.assertNotEqual(row["tier"], "confirmed")                                                     # never a purchase
+
+    def test_rail_sale_dates_are_travel_minus_14(self):
+        for t in MAN["rail_tracking"]:
+            self.assertEqual((M.d(t["date"]) - M.d(t["expected_sale_date"])).days, 14, t["id"])
+        r = {x["id"]: x for x in rail.schedule(MAN, TODAY, samples=[])}
+        for t in MAN["rail_tracking"]:
+            self.assertEqual(r[t["id"]]["opens_on"], t["expected_sale_date"], t["id"])
 
 
 class HistoricalData(unittest.TestCase):

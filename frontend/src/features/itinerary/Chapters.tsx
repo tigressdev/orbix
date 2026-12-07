@@ -3,6 +3,7 @@ import { clsx } from 'clsx';
 import { Chip } from '@/components/ui/primitives';
 import type { EventItem, Hotel, ItineraryBase, Lang, Stay } from '@/services/api/itinerary';
 import { Figure } from './Figure';
+import { DayList } from './Journey';
 import { T, TONE, cityName, fmtDate, type Key } from './i18n';
 
 const OTHER: Record<Lang, Lang> = { pt: 'ru', ru: 'pt', en: 'pt' };
@@ -23,6 +24,7 @@ export function Chapters({ it, events, lang }: { it: ItineraryBase; events: Even
   const order = Object.fromEntries(it.stays.map((s, i) => [s.id, i + 1]));
   return (
     <div className="flex flex-col gap-14">
+      <p className="-mb-8 max-w-3xl text-sm text-ink-2" role="note">{T.agenda_note[lang]}</p>
       {(it.editorial.chapters ?? []).map((c, ci) => {
         const stays = c.stays.map((id) => by[id]).filter(Boolean);
         const primary = c.emphasis === 'primary';
@@ -97,6 +99,7 @@ function MountainCard({ s, n, it, hotels, events, lang, wide }: { s: Stay; n: nu
           </details>
         )}
         <HotelLines s={s} hotels={hotels} lang={lang} dark labels={it.labels} />
+        <DayList days={(it.journey ?? []).filter((d) => d.stay_id === s.id)} lang={lang} dark />
       </div>
     </article>
   );
@@ -117,6 +120,7 @@ function StayRow({ s, n, it, hotels, events, lang, flip }: { s: Stay; n: number;
       <div>
         <Meta s={s} n={n} events={events} lang={lang} />
         <HotelLines s={s} hotels={hotels} lang={lang} labels={it.labels} />
+        <DayList days={(it.journey ?? []).filter((d) => d.stay_id === s.id)} lang={lang} />
       </div>
     </article>
   );

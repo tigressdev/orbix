@@ -9,6 +9,9 @@
 | `china_russia_2027.json` | Helen (gerado fora do repo) | manifesto canônico v2, guardado **byte a byte**; nunca editado pelo código |
 | `china_russia_2027.repo.json` | repo | overlay: o que o manifesto não traz e o repo precisa (horários das âncoras, `connects`, `history_products`, traslados extras, restrições críticas, buffers, perfis de modo, waypoints, mapa de imagens e textos alternativos) |
 | `archive/china_russia_2027.v1-2026-12-05.json` | — | manifesto v1, histórico |
+| `archive/china_russia_2027.v2-2026-12-06.json` | — | manifesto v2 de 2026-12-06, substituído pelo do kit de 2026-12-07 (histórico) |
+| `journey_daily.pt_ru.json` | Helen (kit 2026-12-07) | agenda diária recomendada, 42 dias (12/fev–25/mar), PT/RU; recomendação, nunca reserva nem entrada do agendador (`manifest.load_journey`) |
+| `financial_snapshot.json` | Helen (kit 2026-12-07) | cópia do `financial_ledger.snapshot` do manifesto; referência, o motor recalcula e confere |
 
 `manifest.load()` junta v2 + overlay no modelo interno (o v1 em dict ainda é aceito). IDs estáveis:
 estadias `S01`…`S12` (Madri, chegada desconhecida), voos `F01`–`F08` (F01/F02/F08 comprados; F03–F07 rastreados), trens `T01`–`T07`,
@@ -22,7 +25,7 @@ Histórico de preços **não** vive no manifesto: `history_products` (overlay) l
 | Módulo | Responsabilidade |
 |---|---|
 | `manifest.py` | carga v2 + overlay, IDs, viajantes por trecho, `hotels` unificado com a estadia derivada, detector de destino excluído |
-| `validate.py` | continuidade (chegada desconhecida = `unverified`), noites, ligação, check-in/out, hóspedes, hotel indefinido, restrições críticas, cenários de Pequim, contingências C01–C04 (derivadas, nunca aplicadas), conferência do ledger com `current_projection_eur` |
+| `validate.py` | continuidade (chegada desconhecida = `unverified`), noites, ligação, check-in/out, hóspedes, hotel indefinido, restrições críticas, cenários de Pequim, contingências C01–C04 (derivadas, nunca aplicadas), conferência do ledger com `financial_ledger.snapshot` (e `current_projection_eur` no v2 antigo) |
 | `pricing.py` | tipos de preço; `planned` do manifesto vira `observed`/`historical_reference` com `declared_kind` preservado; `apply_offer` nunca altera reserva confirmada |
 | `rail.py` | janela de venda, modos `reference_only` → `availability_tracking`, amostra por data de referência |
 | `ledger.py` | quatro visões de saldo, pagamentos diferidos, custos solo, presentes |
@@ -46,13 +49,19 @@ A disponibilidade da amostra **nunca** é copiada para a data-alvo. Depois da ab
 ## Pagamentos (quatro visões, separadas)
 | Visão | Conta |
 |---|---|
-| `actual_paid` | só pagamentos feitos |
-| `confirmed_commitments` | reservas confirmadas (dívida real quando o pagamento acontecer) |
-| `projected_shared_costs` | confirmadas + as que estão para fechar |
-| `ownership_target` | divisão-alvo (Helen: Anjia, Shiguang, Fenghuang, Shenzhen; Dmitriy: Bolanting, Yangshuo, Guangzhou) — **meta, não dívida** |
+| `actual_paid` | só pagamentos comprovados (voucher); reserva confirmada com pagamento `unknown` deixa a visão incompleta e **sem acerto** |
+| `confirmed_commitments` | reservas confirmadas, pagas ou não (compromisso, não desembolso) |
+| `projected_shared_costs` | confirmadas + `planned` + pré-selecionados **com preço** de referência (Fenghuang, Guangzhou) = projeção parcial do snapshot |
+| `ownership_target` | divisão-alvo (Helen: Anjia, Shiguang, Fenghuang, Shenzhen; Dmitriy: Bolanting, Shile, Yangshuo, Guangzhou) + `target_share` 50/50 — **meta, não dívida** |
 
-Só custos compartilhados entram; custos solo (Budapeste, hospedagem em Moscou) e presentes (`exclude_from_equalization`, Hotel National)
-ficam fora. Câmbio: referência do manifesto (EUR/BRL 6,1604); arredondamento só na exibição. Equalização = (H − D) / 2.
+Desde o kit de 2026-12-07 nenhuma visão é dívida (`is_debt` só em `actual_paid` completo e verificado); a equalização é
+`illustrative_not_debt`. Só custos compartilhados entram; custos solo (Budapeste, hospedagem em Moscou) e presentes
+(`exclude_from_equalization`, Hotel National) ficam fora. Câmbio do ledger: `financial_ledger.snapshot.fx` com pivô BRL (EUR/BRL 6,1604
+de 04/12; RUB/BRL 0,0683363 de 07/12; `costs.planning_fx`), datas mistas, só planejamento; a moeda original é a que vale; arredondamento
+só na exibição. Equalização = (H − D) / 2. `costs.accommodation_ledger()` entrega em BRL/EUR/RUB: total comprometido, contribuição de
+cada um, parte igual, média por noite de quarto e por pessoa-noite (noites × hóspedes), percentuais, equalização ilustrativa, pago
+verificado (pessoa sem nada verificado = `null`, nunca 0) e as quatro visões; `costs.check_snapshot()` confere com o snapshot do
+manifesto (`validate` → erro `LEDGER_SNAPSHOT_MISMATCH`).
 Hotel sem preço ou sem pagador marca a visão como incompleta (`unknown_amount`, `unassigned_payer`).
 
 ## Imagens

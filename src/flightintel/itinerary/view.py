@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 
 from ..core import load_config
-from . import assets, compare, ledger, manifest as M, rail, tracking, validate
+from . import assets, compare, costs, ledger, manifest as M, rail, tracking, validate
 from .pricing import hotel_price_records, load_rates, normalize
 
 LABELS = {
@@ -31,6 +31,9 @@ LABELS = {
     "pending_confirmation": {"en": "Awaiting confirmation", "pt": "Aguardando confirmação", "ru": "Ожидает подтверждения"},
     "scheduled": {"en": "Payment scheduled", "pt": "Pagamento agendado", "ru": "Оплата запланирована"},
     "unknown": {"en": "Unknown", "pt": "Desconhecido", "ru": "Неизвестно"},
+    "recommended": {"en": "Recommended", "pt": "Recomendado", "ru": "Рекомендуется"},
+    "recommended_conditional": {"en": "Conditional", "pt": "Condicional", "ru": "Под условием"},
+    "paid": {"en": "Paid", "pt": "Pago", "ru": "Оплачено"},
     "unknown_until_verified": {"en": "Window open, not verified", "pt": "Janela aberta, sem verificação", "ru": "Окно открыто, не проверено"},
     "reference_only": {"en": "Reference only", "pt": "Só referência", "ru": "Только ориентир"},
     "availability_tracking": {"en": "Tracking availability", "pt": "Acompanhando disponibilidade", "ru": "Отслеживание мест"},
@@ -71,6 +74,11 @@ def decisions(m, val, led, cmp, rails, cont):
     if f03 and f03.get("booking_status") != "confirmed":
         add("P0", ["F03"], f"Buy {f03.get('preferred_flight') or 'BUD-PEK'} (preferred {f03['date']}, alt {', '.join(f03['alternative_dates'])}) "
                            f"at <= {f03.get('currency')} {f03.get('target_price')} per person; the date decides C01/C02.")
+        ev = f03.get("latest_evidence") or {}
+        if ev and not ev.get("ticketed"):
+            lo = ev.get("observed_low") or {}
+            add("P0", ["F03"], f"{f03.get('preferred_flight') or 'F03'}: {lo.get('currency')} {lo.get('amount')} class {lo.get('booking_class')} was observed on "
+                               f"{ev.get('date')} but rejected at checkout ({ev.get('checkout_result')}); not ticketed, not an executable fare.")
     for h in M.hotels(m):
         if h.get("booking_status") == "planned" and h.get("expected_booking_date"):
             add("P1", [h["id"]], f"{h['name']}: {h.get('payer')} books by {h['expected_booking_date']} ({h.get('payment_status')}).")
@@ -119,25 +127,24 @@ def decisions(m, val, led, cmp, rails, cont):
 SHARE_STAY = ("id", "destination", "names", "country", "arrival", "departure", "nights", "lat", "lon", "travelers", "status", "hotels")
 SHARE_LEG = ("id", "kind", "connects", "origin", "destination", "date", "alternative_dates", "date_range", "travelers", "booking_status",
              "preferred_flight", "preferred_train", "comparison_only", "flight", "mode")
-SHARE_HOTEL = ("id", "name", "city", "stay", "checkin", "checkout", "nights", "guests", "booking_status", "payer", "room", "river_view",
-               "private_balcony", "shared_cost", "image", "possible_gift_from", "gift_recipient", "gift_optional", "accommodation_type")
-SHARE_LEDGER = ("shared_by", "equalization", "settlement", "complete", "is_debt")
+SHARE_HOTEL = ("id", "name", "city", "stay", "checkin", "checkout", "nights", "guests", "booking_status", "room", "river_view", "window",
+               "private_balcony", "private_bathroom", "area", "nearby", "shared_cost", "image", "possible_gift_from", "gift_recipient", "gift_optional",
+               "accommodation_type")
+SHARE_FORBIDDEN = ("payer", "payment_status", "payment_date", "price", "amount", "currency", "prices", "evidence", "price_evidence",
+                   "cancellation_fee", "free_cancellation_local", "cancellation_evidence", "previous_quote", "old_reference", "rating")
 
 
 def share(v):
-    """Presentation view Helen can send to Dmitriy: allow-listed fields only. No payment dates/status, booking references,
-    validation internals, price history or tracking details."""
-    led = v["ledger"]
-    return {"share": True, "trip_id": v["trip_id"], "version": v["version"], "editorial": v["editorial"], "map": v["map"],
+    """Presentation view Helen can send to Dmitriy: allow-listed fields only. No payer, prices, payments or ledger, booking
+    references, contact details, validation internals, price history or tracking details. The National gift stays as a story."""
+    return {"share": True, "trip_id": v["trip_id"], "version": v["version"],
+            "editorial": {k: v["editorial"].get(k) for k in ("title", "chapters", "national_note") if v["editorial"].get(k) is not None}, "map": v["map"],
             "traveler_names": v["traveler_names"], "travel_period": v["travel_period"], "events": v["experiences"],
             "stays": [{k: s.get(k) for k in SHARE_STAY} for s in v["stays"]],
             "legs": [{k: lg.get(k) for k in SHARE_LEG} for lg in v["legs"]],
             "hotels": [{k: h.get(k) for k in SHARE_HOTEL} for h in v["hotels"]],
-            "assets": v["assets"], "waypoints": v["waypoints"], "labels": v["labels"],
-            "ledger": {"base_currency": led["base_currency"], "formula": led["formula"],
-                       **{view: {k: led[view][k] for k in SHARE_LEDGER} for view in ledger.VIEWS},
-                       "gifts": [{"id": g["id"], "name": g["name"], "gift_from": g["gift_from"], "gift_to": g["gift_to"], "optional": g["optional"]}
-                                 for g in led["gifts"]]},
+            "assets": {k: v["assets"][k] for k in ("stays", "hotels", "missing")}, "waypoints": v["waypoints"], "labels": v["labels"],
+            "journey": v["journey"],
             "rail": [{k: r.get(k) for k in ("id", "date", "origin", "destination", "state", "mode", "opens_on", "comparison_only")} for r in v["rail"]]}
 
 
@@ -148,6 +155,7 @@ def build(today=None, m=None, obs_path=None, share_view=False):
     rates = load_rates()
     hist = tracking.history(m, obs_path, rates)
     led = ledger.balance(m, rates)
+    journey = M.load_journey(m)
     val = validate.validate(m, led)
     cont = validate.contingencies(m)
     rails = rail.schedule(m, today)
@@ -159,7 +167,8 @@ def build(today=None, m=None, obs_path=None, share_view=False):
         item = {k: lg.get(k) for k in ("id", "kind", "connects", "origin", "destination", "date", "date_range", "alternative_dates",
                                        "preferred_flight", "preferred_train", "preferred_train_verified", "priority", "payer", "flight",
                                        "depart_local", "arrive_local", "alternative_group", "mode", "estimated_minutes", "travelers",
-                                       "comparison_only", "target_price", "currency", "verify_full_ticket_routing", "reference")}
+                                       "comparison_only", "target_price", "currency", "verify_full_ticket_routing", "reference",
+                                       "latest_evidence", "expected_sale_date")}
         item["travelers"] = M.leg_travelers(m, lg)
         item["booking_status"] = lg.get("booking_status") or "open"
         item["tracked"] = not lg.get("anchor") and lg["kind"] != "transfer"
@@ -181,7 +190,8 @@ def build(today=None, m=None, obs_path=None, share_view=False):
          "travel_period": m["travel_period"], "today": today.isoformat(), "excluded_destinations": m["excluded_destinations"],
          "anchors": [{k: a.get(k) for k in ("id", "flight", "origin", "destination", "date", "depart_local", "arrive_local", "booking_status",
                                             "travelers", "verify_full_ticket_routing")} for a in m.get("anchors", [])],
-         "stays": stays, "legs": legs, "hotels": hotels, "experiences": m.get("fixed_experiences", []),
+         "stays": stays, "legs": legs, "hotels": hotels, "experiences": m.get("fixed_experiences", []), "journey": journey,
+         "accommodation_ledger": costs.accommodation_ledger(m, rates),
          "validation": val, "beijing_scenarios": validate.beijing_scenarios(m), "contingencies": cont, "ledger": led, "rail": rails,
          "rail_policy": m.get("rail_policy"), "comparisons": cmp, "history": hist, "decisions": decisions(m, val, led, cmp, rails, cont),
          "labels": LABELS, "editorial": m.get("editorial") or {}, "map": m.get("map") or {}, "waypoints": m.get("waypoints") or {},

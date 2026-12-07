@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/itinerary.fixture.json';
-import { arc, buildRouteGeometry, lineStatus, type LonLat } from '@/features/home/routeGeometry';
+import { arc, buildRouteGeometry, chronology, focusBounds, lineStatus, type LonLat } from '@/features/home/routeGeometry';
 import type { Leg, Stay } from '@/services/api/itinerary';
 
 const AIRPORTS: Record<string, LonLat> = { GRU: [-46.473, -23.435], MAD: [-3.7038, 40.4168], BUD: [19.04, 47.5], PEK: [116.4, 39.9], NKG: [118.8, 32.06],
@@ -86,6 +86,27 @@ describe('canonical route geometry', () => {
   it('draws continuous arcs across the antimeridian', () => {
     const pts = arc([170, 50], [-170, 52]);
     for (let i = 1; i < pts.length; i++) expect(Math.abs(pts[i]![0] - pts[i - 1]![0])).toBeLessThan(5);
+  });
+
+  it('lists the drawn legs as the actual chronological journey (Madrid start included, Guilin North before the road transfer)', () => {
+    const steps = chronology(buildRouteGeometry(base));
+    expect(steps.map((x) => x.id)).toEqual(['F01', 'F02', 'F03', 'T01', 'F04', 'T02', 'T03', 'T04', 'X01', 'T05', 'T06', 'F05', 'F06', 'F07', 'F08']);
+    expect(steps.map((x) => x.n)).toEqual(steps.map((_, i) => i + 1));
+    const dates = steps.map((x) => x.date ?? '');
+    expect([...dates].sort()).toEqual(dates);
+    expect(steps.find((x) => x.id === 'T04')).toMatchObject({ toLabel: 'Guilin North', mode: 'rail' });
+    expect(steps.find((x) => x.id === 'F02')).toMatchObject({ fromLabel: 'Madrid', toLabel: 'Budapest', status: 'booked' });
+    expect(steps.some((x) => x.id === 'T07')).toBe(false);                            // comparison only, not part of the journey
+    expect(chronology(buildRouteGeometry({ ...base, showComparison: true })).some((x) => x.id === 'T07')).toBe(true);
+  });
+
+  it('focuses the map on the mountain corridor including the Guilin North waypoint', () => {
+    const g = buildRouteGeometry(base);
+    const b = focusBounds(g, ['S04', 'S05', 'S06', 'S07'])!;
+    expect(b[0][1]).toBeLessThan(25.4);                                                // Yangshuo / Guilin North in the south
+    expect(b[1][1]).toBeGreaterThan(29);                                               // Zhangjiajie in the north
+    expect(b[1][0] - b[0][0]).toBeLessThan(2);                                         // a narrow corridor, not the whole of China
+    expect(focusBounds(g, ['NOPE'])).toBeNull();
   });
 
   it('maps booking states without promoting plans', () => {

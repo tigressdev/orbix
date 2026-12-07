@@ -161,7 +161,7 @@ export function Payments({ d, f, lang }: { d: Finance; f: Filters; lang: Lang })
       <UnknownPanel d={d} lang={lang} />
       <Card data-testid="finance-ledger4">
         <p className="font-semibold">{F.ledger4[lang]}</p>
-        {it.data ? <div className="mt-2"><Money it={it.data} lang={lang} share={false} /></div> : <p className="text-sm text-ink-2">…</p>}
+        {it.data ? <div className="mt-2"><Money it={it.data} lang={lang} /></div> : <p className="text-sm text-ink-2">…</p>}
       </Card>
     </div>
   );

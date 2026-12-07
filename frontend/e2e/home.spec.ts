@@ -105,3 +105,17 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     }
   });
 }
+
+test('main map: chronological route from GRU→Madrid to Madrid→GRU and the mountain-corridor focus', async ({ page }, info) => {
+  await page.goto('/?debug=1');
+  await expect(page.getByTestId('home-map')).toHaveAttribute('data-status', 'ready', { timeout: 30_000 });
+  const steps = await page.getByTestId('home-chronology').locator('[data-step]').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.step));
+  expect(steps).toEqual(['F01', 'F02', 'F03', 'T01', 'F04', 'T02', 'T03', 'T04', 'X01', 'T05', 'T06', 'F05', 'F06', 'F07', 'F08']);
+  await expect(page.locator('.pin[data-stop="S12"]')).toHaveAttribute('aria-label', /início da viagem/);
+  const zoom = () => page.evaluate(() => (window as unknown as { __homeMap?: { getZoom(): number } }).__homeMap?.getZoom() ?? 0);
+  const z0 = await zoom();
+  await page.getByTestId('map-focus').getByRole('button', { name: 'Corredor das montanhas' }).click();
+  await expect.poll(zoom).toBeGreaterThan(z0 + 2);
+  await page.screenshot({ path: `e2e/shots/home-mountains-${info.project.name}.png` });
+  await page.getByTestId('map-focus').getByRole('button', { name: 'Viagem inteira' }).click();
+});

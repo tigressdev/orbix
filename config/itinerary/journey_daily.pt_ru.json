@@ -1,0 +1,296 @@
+[
+  {
+    "date": "2027-02-12",
+    "stay_id": "S01",
+    "status": "recommended",
+    "pt-BR": "Chegada, Parlamento e passeio pelo Danúbio; descanso.",
+    "ru-RU": "Прибытие, Парламент и прогулка вдоль Дуная; отдых."
+  },
+  {
+    "date": "2027-02-13",
+    "stay_id": "S01",
+    "status": "recommended",
+    "pt-BR": "Bastião dos Pescadores, bairro do Castelo e banhos termais opcionais.",
+    "ru-RU": "Рыбацкий бастион, Замковый квартал и термальные купальни по желанию."
+  },
+  {
+    "date": "2027-02-14",
+    "stay_id": "S01",
+    "status": "recommended_conditional",
+    "pt-BR": "Manhã livre; aeroporto para o CA720 se emitido. Partida desejada 19h35.",
+    "ru-RU": "Свободное утро; аэропорт на рейс CA720 при наличии билета. Желаемый вылет 19:35."
+  },
+  {
+    "date": "2027-02-15",
+    "stay_id": "S02",
+    "status": "recommended_conditional",
+    "pt-BR": "Chegada prevista às 11h40; imigração, hotel ainda pendente e passeio leve.",
+    "ru-RU": "Ожидаемое прибытие в 11:40; паспортный контроль, отель ещё не выбран, лёгкая прогулка."
+  },
+  {
+    "date": "2027-02-16",
+    "stay_id": "S02",
+    "status": "recommended",
+    "pt-BR": "Check-in Anjia; Chaoyangmen, hutongs e jantar; encontro conforme chegada de Dmitriy.",
+    "ru-RU": "Заселение в Anjia; Чаоянмэнь, хутуны и ужин; встреча по фактическому прибытию Дмитрия."
+  },
+  {
+    "date": "2027-02-17",
+    "stay_id": "S02",
+    "status": "recommended",
+    "pt-BR": "Cidade Proibida e parque Jingshan; reservar entradas previamente.",
+    "ru-RU": "Запретный город и парк Цзиншань; заранее оформить входные билеты."
+  },
+  {
+    "date": "2027-02-18",
+    "stay_id": "S02",
+    "status": "recommended",
+    "pt-BR": "Grande Muralha em Mutianyu; alternativa urbana se clima ruim.",
+    "ru-RU": "Великая Китайская стена в Мутяньюй; при плохой погоде — прогулки по городу."
+  },
+  {
+    "date": "2027-02-19",
+    "stay_id": "S03",
+    "status": "recommended",
+    "pt-BR": "Trem Pequim Sul–Nanquim Sul; Shiguang; Xinjiekou e passeio leve.",
+    "ru-RU": "Поезд Пекин-Южный — Нанкин-Южный; Shiguang; Синьцзекоу и прогулка."
+  },
+  {
+    "date": "2027-02-20",
+    "stay_id": "S03",
+    "status": "recommended",
+    "pt-BR": "Troca para Bolanting; Templo de Confúcio, Laomendong e Festival das Lanternas no Qinhuai.",
+    "ru-RU": "Переезд в Bolanting; храм Конфуция, Лаомэньдун и Праздник фонарей на реке Циньхуай."
+  },
+  {
+    "date": "2027-02-21",
+    "stay_id": "S03",
+    "status": "recommended",
+    "pt-BR": "Montanha Púrpura ou museu de Nanquim; noite junto ao rio.",
+    "ru-RU": "Пурпурная гора или музей Нанкина; вечер у реки."
+  },
+  {
+    "date": "2027-02-22",
+    "stay_id": "S04",
+    "status": "recommended_conditional",
+    "pt-BR": "Manhã livre; voo para Zhangjiajie pendente, check-in Shile Minsu.",
+    "ru-RU": "Свободное утро; перелёт в Чжанцзяцзе ещё не куплен, заселение в Shile Minsu."
+  },
+  {
+    "date": "2027-02-23",
+    "stay_id": "S04",
+    "status": "recommended",
+    "pt-BR": "Wulingyuan: Yuanjiajie, elevador Bailong e mirantes; reservar transporte e ingressos.",
+    "ru-RU": "Улинъюань: Юаньцзяцзе, лифт Байлун и смотровые площадки; заранее организовать транспорт и билеты."
+  },
+  {
+    "date": "2027-02-24",
+    "stay_id": "S04",
+    "status": "recommended",
+    "pt-BR": "Tianmen: teleférico e Portão do Céu, conforme clima; alternativa segundo dia Avatar.",
+    "ru-RU": "Тяньмэнь: канатная дорога и Небесные врата по погоде; альтернатива — второй день в горах Аватара."
+  },
+  {
+    "date": "2027-02-25",
+    "stay_id": "S05",
+    "status": "recommended",
+    "pt-BR": "Trem Zhangjiajie West–Furongzhen; aldeia, cachoeira e iluminação noturna.",
+    "ru-RU": "Поезд Чжанцзяцзе-Западный — Фужунчжэнь; деревня, водопад и вечерняя подсветка."
+  },
+  {
+    "date": "2027-02-26",
+    "stay_id": "S06",
+    "status": "recommended",
+    "pt-BR": "Trem Furongzhen–Fenghuang Gucheng; pontes e margem do Tuojiang.",
+    "ru-RU": "Поезд Фужунчжэнь — Фэнхуан; мосты и набережная реки Тоцзян."
+  },
+  {
+    "date": "2027-02-27",
+    "stay_id": "S06",
+    "status": "recommended",
+    "pt-BR": "Cidade antiga, casas sobre pilares, cultura Miao e tarde livre à beira-rio.",
+    "ru-RU": "Старый город, дома на сваях, культура мяо и свободное время у реки."
+  },
+  {
+    "date": "2027-02-28",
+    "stay_id": "S07",
+    "status": "recommended",
+    "pt-BR": "Trem para Guilin North (D3967 preferido se confirmado); traslado a Yangshuo.",
+    "ru-RU": "Поезд до Гуйлинь-Северный (предпочтительно D3967 при подтверждении); трансфер в Яншо."
+  },
+  {
+    "date": "2027-03-01",
+    "stay_id": "S07",
+    "status": "recommended",
+    "pt-BR": "Rio Yulong, paisagens cársticas e Xingping se houver tempo; jangada conforme condições.",
+    "ru-RU": "Река Юйлун, карстовые пейзажи и Синпин при наличии времени; сплав по условиям."
+  },
+  {
+    "date": "2027-03-02",
+    "stay_id": "S08",
+    "status": "recommended",
+    "pt-BR": "Traslado à estação Yangshuo em Xingping; trem a Guangzhou South; jantar cantonês.",
+    "ru-RU": "Трансфер на станцию Яншо в Синпине; поезд до Гуанчжоу-Южный; кантонский ужин."
+  },
+  {
+    "date": "2027-03-03",
+    "stay_id": "S08",
+    "status": "recommended",
+    "pt-BR": "Conghua: jardim de cerejeiras Tianshi se floração confirmada; alternativa parques urbanos.",
+    "ru-RU": "Цунхуа: сад сакуры Тяньши при подтверждённом цветении; альтернатива — городские парки."
+  },
+  {
+    "date": "2027-03-04",
+    "stay_id": "S08",
+    "status": "recommended",
+    "pt-BR": "Canton Tower, Zhujiang New Town e arquitetura contemporânea; passeio no Rio das Pérolas.",
+    "ru-RU": "Кантонская башня, Чжуцзян-Нью-Таун и современная архитектура; прогулка у Жемчужной реки."
+  },
+  {
+    "date": "2027-03-05",
+    "stay_id": "S09",
+    "status": "recommended",
+    "pt-BR": "Trem Guangzhou South–Shenzhen North; check-in e Futian.",
+    "ru-RU": "Поезд Гуанчжоу-Южный — Шэньчжэнь-Северный; заселение и район Футянь."
+  },
+  {
+    "date": "2027-03-06",
+    "stay_id": "S09",
+    "status": "recommended",
+    "pt-BR": "Huaqiangbei: mercados de eletrônicos e tecnologia.",
+    "ru-RU": "Хуацянбэй: рынки электроники и технологий."
+  },
+  {
+    "date": "2027-03-07",
+    "stay_id": "S09",
+    "status": "recommended",
+    "pt-BR": "Parques, museu ou spa; dia flexível para compras e descanso.",
+    "ru-RU": "Парки, музей или спа; гибкий день для покупок и отдыха."
+  },
+  {
+    "date": "2027-03-08",
+    "stay_id": "S10",
+    "status": "recommended_conditional",
+    "pt-BR": "Voo ou trem para Xangai, ainda não comprado; passeio curto pelo Bund.",
+    "ru-RU": "Перелёт или поезд в Шанхай, билет ещё не куплен; короткая прогулка по набережной Вайтань."
+  },
+  {
+    "date": "2027-03-09",
+    "stay_id": "S10",
+    "status": "recommended",
+    "pt-BR": "Bund, Pudong e mirante panorâmico.",
+    "ru-RU": "Вайтань, Пудун и панорамная смотровая площадка."
+  },
+  {
+    "date": "2027-03-10",
+    "stay_id": "S10",
+    "status": "recommended",
+    "pt-BR": "Jardim Yu e cidade antiga; chá e gastronomia.",
+    "ru-RU": "Сад Юй и старый город; чай и местная кухня."
+  },
+  {
+    "date": "2027-03-11",
+    "stay_id": "S10",
+    "status": "recommended",
+    "pt-BR": "Antiga concessão francesa, cafés e ruas arborizadas.",
+    "ru-RU": "Бывшая Французская концессия, кафе и зелёные улицы."
+  },
+  {
+    "date": "2027-03-12",
+    "stay_id": "S10",
+    "status": "recommended",
+    "pt-BR": "Museu ou distrito de arte; tempo livre.",
+    "ru-RU": "Музей или арт-квартал; свободное время."
+  },
+  {
+    "date": "2027-03-13",
+    "stay_id": "S10",
+    "status": "recommended",
+    "pt-BR": "Spa e descanso, se desejado; preparar celebração.",
+    "ru-RU": "Спа и отдых по желанию; подготовка к празднику."
+  },
+  {
+    "date": "2027-03-14",
+    "stay_id": "S10",
+    "status": "recommended",
+    "pt-BR": "Aniversário de Helen: jantar especial e vista do skyline; reserva pendente.",
+    "ru-RU": "День рождения Хелен: особенный ужин и вид на небоскрёбы; бронирование ещё впереди."
+  },
+  {
+    "date": "2027-03-15",
+    "stay_id": "S10",
+    "status": "recommended",
+    "pt-BR": "Dia livre, compras finais e preparação para a Rússia.",
+    "ru-RU": "Свободный день, последние покупки и подготовка к России."
+  },
+  {
+    "date": "2027-03-16",
+    "stay_id": "S11",
+    "status": "recommended_conditional",
+    "pt-BR": "Voo para Moscou pendente; ajustar chegada, encontro e hospedagem.",
+    "ru-RU": "Перелёт в Москву ещё не куплен; уточнить прибытие, встречу и проживание."
+  },
+  {
+    "date": "2027-03-17",
+    "stay_id": "S11",
+    "status": "recommended",
+    "pt-BR": "Praça Vermelha, GUM e região do Kremlin, conforme acesso.",
+    "ru-RU": "Красная площадь, ГУМ и окрестности Кремля при доступности."
+  },
+  {
+    "date": "2027-03-18",
+    "stay_id": "S11",
+    "status": "recommended",
+    "pt-BR": "Metrô histórico e museu ou passeio urbano.",
+    "ru-RU": "Историческое метро и музей или прогулка по городу."
+  },
+  {
+    "date": "2027-03-19",
+    "stay_id": "S11",
+    "status": "recommended_conditional",
+    "pt-BR": "National com vista do Kremlin: desejo especial, possível presente de Dmitriy, não reservado.",
+    "ru-RU": "National с видом на Кремль: особенное желание Хелен, возможный подарок Дмитрия, пока не забронирован."
+  },
+  {
+    "date": "2027-03-20",
+    "stay_id": "S11",
+    "status": "recommended_conditional",
+    "pt-BR": "Café da manhã especial se National confirmado; restante da estadia flexível.",
+    "ru-RU": "Особенный завтрак при подтверждении National; дальнейшее пребывание гибкое."
+  },
+  {
+    "date": "2027-03-21",
+    "stay_id": "S11",
+    "status": "recommended_conditional",
+    "pt-BR": "Dia flexível em Moscou ou retorno conforme voo confirmado.",
+    "ru-RU": "Гибкий день в Москве или возвращение по подтверждённому рейсу."
+  },
+  {
+    "date": "2027-03-22",
+    "stay_id": "S11",
+    "status": "recommended_conditional",
+    "pt-BR": "Reserva de tempo para Moscou ou trânsito para Madri.",
+    "ru-RU": "Резерв времени для Москвы или перелёта в Мадрид."
+  },
+  {
+    "date": "2027-03-23",
+    "stay_id": "S12",
+    "status": "recommended_conditional",
+    "pt-BR": "Retorno provável via Madri; ajustar ao voo efetivo.",
+    "ru-RU": "Предполагаемое возвращение через Мадрид; уточнить по билету."
+  },
+  {
+    "date": "2027-03-24",
+    "stay_id": "S12",
+    "status": "recommended_conditional",
+    "pt-BR": "Dia de contingência para conexão e descanso.",
+    "ru-RU": "Резервный день для пересадки и отдыха."
+  },
+  {
+    "date": "2027-03-25",
+    "stay_id": "S12",
+    "status": "recommended_conditional",
+    "pt-BR": "Retorno internacional conforme bilhete; conferir rota completa.",
+    "ru-RU": "Международный вылет согласно билету; проверить полный маршрут."
+  }
+]

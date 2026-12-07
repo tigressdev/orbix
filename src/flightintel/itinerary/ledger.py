@@ -3,13 +3,16 @@
 Four views, never merged:
   actual_paid            money that has left an account (payment_status == "paid")
   confirmed_commitments  confirmed bookings (deferred payments included: a confirmed booking paid later is still owed)
-  projected_shared_costs confirmed + `planned` hotels with a price (e.g. Bolanting, about to be booked). Planned is NOT debt.
-  ownership_target       the agreed split of who books what, including shortlisted hotels (payer is a proposal; prices are
-                         historical references or unknown). A target, never a debt.
+  projected_shared_costs confirmed + `planned` hotels + shortlisted hotels that carry a price (historical references such as
+                         Fenghuang and Guangzhou): the partial projection of the manifest snapshot. A projection, never a debt.
+  ownership_target       the agreed split of who books what, including every shortlisted hotel (payer is a proposal; prices are
+                         historical references or unknown); `target_share` = view total x split. A target, never a debt.
 
 Only shared costs count (`shared_cost: true`); solo costs and gifts (`exclude_from_equalization`, e.g. Hotel National as a possible
 gift from Dmitriy to Helen) are listed apart. Unknown prices are excluded and the view is flagged incomplete (never zero).
-balance_formula: equalization = (Helen_shared_total - Dmitriy_shared_total) / 2 -> the person who paid less owes that amount.
+balance_formula: equalization = (Helen_shared_total - Dmitriy_shared_total) / 2 -> what the person who carries less would move to reach
+the 50/50 target. It is illustrative (`illustrative_not_debt`) in every view; only a complete, verified actual_paid view is a debt.
+FX: the manifest planning FX (financial_ledger.snapshot, BRL pivot) through costs.to_planning; cached rates only as a fallback.
 Amounts are exact Decimals; rounding (half up, 2 places) happens only in the output."""
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -30,6 +33,12 @@ def to_base(amount, ccy, base, m, rates):
         return None, None
     if ccy == base:
         return D(amount), None
+    from .costs import planning_fx, to_planning
+    pf = planning_fx(m)
+    v = to_planning(amount, ccy, base, fx=pf)
+    if v is not None:
+        return v, {"pivot": "BRL", "rates": {c: str(pf[c]) for c in (ccy, base) if c != "BRL"}, "kind": "planning_reference",
+                   "as_of": ((m.get("financial_ledger") or {}).get("snapshot") or {}).get("as_of")}
     fx = (m.get("financial_ledger") or {}).get("fx_reference") or {}
     if fx.get("base") == base and fx.get("quote") == ccy and fx.get("rate"):
         return D(amount) / D(fx["rate"]), {"rate": fx["rate"], "as_of": fx.get("as_of"), "kind": fx.get("kind"), "provider": fx.get("provider")}
@@ -44,7 +53,7 @@ def _in_view(h, view):
     if view == "confirmed_commitments":
         return st in ("confirmed", "paid")
     if view == "projected_shared_costs":
-        return st in ("confirmed", "paid", "planned")
+        return st in ("confirmed", "paid", "planned") or (st == "shortlisted" and h.get("_eur") is not None)
     return st in ("confirmed", "paid", "planned", "shortlisted")       # ownership_target
 
 
@@ -89,15 +98,22 @@ def balance(m, rates, base=None):
                 by[r["payer"]] += r["_eur"]
                 counted.append(r["id"])
         total = sum(by.values())
+        unverified = [r["id"] for r in shared if view == "actual_paid" and r["booking_status"] in ("confirmed", "paid")
+                      and r["payment_status"] in (None, "unknown")]
         bal = {p: by[p] - total * split[p] for p in people}
         creditor = max(bal, key=lambda p: bal[p])
         debtor = min(bal, key=lambda p: bal[p])
         eq = bal[creditor]
+        if unverified:                                  # unknown payment status is not zero: no cash settlement can be stated
+            eq = None
         out[view] = {"hotels": counted, "shared_by": {p: r2(x) for p, x in by.items()}, "total": r2(total),
                      "difference": r2(abs(by.get("Helen", 0) - by.get("Dmitriy", 0))) if {"Helen", "Dmitriy"} <= set(people) else None,
-                     "equalization": r2(eq), "settlement": None if eq == 0 else {"from": debtor, "to": creditor, "amount": r2(eq)},
-                     "unknown_amount": unknown, "unassigned_payer": unassigned, "complete": not unknown and not unassigned,
-                     "is_debt": view in ("actual_paid", "confirmed_commitments")}
+                     "equalization": r2(eq), "settlement": None if not eq else {"from": debtor, "to": creditor, "amount": r2(eq)},
+                     "unknown_amount": unknown, "unassigned_payer": unassigned, "unverified_payment": unverified,
+                     "complete": not unknown and not unassigned and not unverified,
+                     "target_share": {p: r2(total * split[p]) for p in people},
+                     "is_debt": view == "actual_paid" and not unknown and not unassigned and not unverified,
+                     "kind": "verified_cash" if view == "actual_paid" else "illustrative_not_debt"}
     out["deferred_payments"] = [{"id": r["id"], "name": r["name"], "payer": r["payer"], "payment_status": r["payment_status"],
                                  "payment_date": r["payment_date"], base: r[base], "native": r["native"]}
                                 for r in rows if r["booking_status"] in ("confirmed", "planned") and r["payment_status"] != "paid"]
