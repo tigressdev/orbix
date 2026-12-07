@@ -1,6 +1,6 @@
 {
   "_doc": "ORBIX repository mapping for the canonical manifest china_russia_2027.json (schema 2.0). The canonical file is kept byte-for-byte as the user delivered it; everything ORBIX needs that the manifest does not carry (airport codes of excluded destinations, which stays a leg connects, links to price history, known schedules, buffers, door-to-door profiles, image mapping) lives here. Never put prices, bookings or itinerary dates here: those belong to the manifest.",
-  "for_manifest": {"trip_id": "china_russia_2027", "schema_version": "2.0", "version": "2026-12-06"},
+  "for_manifest": {"trip_id": "china_russia_2027", "schema_version": "2.0", "version": "2026-12-07"},
   "excluded_codes": {
     "Chengdu": ["CHENGDU", "CTU", "TFU"],
     "Hong Kong": ["HONG_KONG", "HKG"],
@@ -30,7 +30,7 @@
   },
   "extra_transfers": [
     {"id": "X03", "connects": ["S01", "S02"], "date": "2027-02-15", "origin": "PEK/PKX", "destination": "Beijing hotel", "mode": "taxi / airport express", "required_by": "F03", "estimated_minutes": 60, "estimate_basis": "typical, unverified", "status": "unbooked", "renumbered_from": "X02 of the 2026-12-05 draft"},
-    {"id": "X04", "connects": ["S03", "S04"], "date": "2027-02-22", "origin": "DYG", "destination": "Zhangjiajie lodging (Wulingyuan)", "mode": "taxi", "required_by": "F04", "estimated_minutes": 45, "estimate_basis": "typical, unverified", "status": "unbooked", "renumbered_from": "X03 of the 2026-12-05 draft"}
+    {"id": "X04", "connects": ["S03", "S04"], "date": "2027-02-22", "origin": "DYG", "destination": "Shile Minsu (Yongding, Tianmen cableway)", "mode": "taxi", "required_by": "F04", "estimated_minutes": 45, "estimate_basis": "typical, unverified", "status": "unbooked", "renumbered_from": "X03 of the 2026-12-05 draft"}
   ],
   "default_priority": "high",
   "critical_constraints": {
@@ -64,6 +64,7 @@
       "H_BEIJING_01": "hotels/anjia.webp",
       "H_NANJING_01": "hotels/shiguang.webp",
       "H_NANJING_02": "hotels/bolanting.webp",
+      "H_ZHANGJIAJIE_01": "hotels/shile.webp",
       "H_FENGHUANG_01": "hotels/qingshanjian.webp",
       "H_YANGSHUO_01": "hotels/hidden-brook.webp",
       "H_GUANGZHOU_01": "derived/elaine-savile-gallery.webp",
@@ -96,6 +97,7 @@
       "hotels/anjia.webp": {"pt-BR": "Fotos do anúncio do Anjia Hotel: fachada, recepção e quartos", "ru-RU": "Фото из объявления Anjia Hotel: фасад, ресепшен и номера", "en": "Anjia Hotel listing photos: façade, lobby and rooms"},
       "hotels/shiguang.webp": {"pt-BR": "Foto do anúncio do Shiguang Blue Whale: quarto com cama de casal", "ru-RU": "Фото из объявления Shiguang Blue Whale: номер с двуспальной кроватью", "en": "Shiguang Blue Whale listing photo: double room"},
       "hotels/bolanting.webp": {"pt-BR": "Foto do anúncio do Bolanting Yinzhu: varanda com vista para o rio", "ru-RU": "Фото из объявления Bolanting Yinzhu: балкон с видом на реку", "en": "Bolanting Yinzhu listing photo: balcony overlooking the river"},
+      "hotels/shile.webp": {"pt-BR": "Foto do anúncio do Shile Minsu: quarto de casal com paredes de madeira e cortinas lilás", "ru-RU": "Фото из объявления Shile Minsu: двухместный номер с деревянными стенами и сиреневыми шторами", "en": "Shile Minsu listing photo: double room with wooden walls and lilac curtains"},
       "hotels/qingshanjian.webp": {"pt-BR": "Foto do anúncio da Qingshanjian: varanda à noite sobre o rio iluminado", "ru-RU": "Фото из объявления Qingshanjian: балкон ночью над освещённой рекой", "en": "Qingshanjian listing photo: balcony at night over the lit river"},
       "hotels/hidden-brook.webp": {"pt-BR": "Foto do anúncio do Hidden Brook: quarto com janelas panorâmicas para as montanhas", "ru-RU": "Фото из объявления Hidden Brook: номер с панорамными окнами на горы", "en": "Hidden Brook listing photo: room with panoramic mountain windows"},
       "derived/elaine-savile-gallery.webp": {"pt-BR": "Fotos do anúncio do Elaine Savile: varanda alta com vista da cidade e quartos", "ru-RU": "Фото из объявления Elaine Savile: высокий балкон с видом на город и номера", "en": "Elaine Savile listing photos: high balcony city view and rooms"},

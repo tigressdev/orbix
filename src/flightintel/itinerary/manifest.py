@@ -44,6 +44,39 @@ def load(path=MANIFEST, overlay=None):
     return raw
 
 
+JOURNEY = MANIFEST.with_name("journey_daily.pt_ru.json")
+JOURNEY_STATUSES = ("recommended", "recommended_conditional")
+
+
+def load_journey(m, path=None):
+    """Recommended daily agenda (PT/RU, local dates) delivered with the 2026-12-07 kit. A recommendation only: never a booking and
+    never a scheduler input. Each day keeps its stay id; `text` is keyed by the internal locale (pt/ru). Raises on an unknown stay
+    id, a day outside the travel period, a duplicate date or a missing translation, so the screens can trust the list."""
+    p = Path(path) if path else JOURNEY
+    if not p.exists():
+        return []
+    days = json.loads(p.read_text(encoding="utf-8"))
+    sids = {s["id"] for s in m["itinerary"]}
+    seen, out = set(), []
+    for x in days:
+        if x["stay_id"] not in sids:
+            raise ValueError(f"journey {x['date']}: unknown stay {x['stay_id']}")
+        if x["date"] in seen:
+            raise ValueError(f"journey: duplicate date {x['date']}")
+        if x.get("status") not in JOURNEY_STATUSES:
+            raise ValueError(f"journey {x['date']}: status {x.get('status')!r}")
+        if not (x.get("pt-BR") and x.get("ru-RU")):
+            raise ValueError(f"journey {x['date']}: missing pt-BR or ru-RU text")
+        seen.add(x["date"])
+        out.append({"date": x["date"], "stay_id": x["stay_id"], "status": x["status"], "conditional": x["status"] == "recommended_conditional",
+                    "text": {LOCALES[k]: x[k] for k in ("pt-BR", "ru-RU")}})
+    out.sort(key=lambda x: x["date"])
+    for a, b in zip(out, out[1:]):
+        if (d(b["date"]) - d(a["date"])).days != 1:
+            raise ValueError(f"journey: gap between {a['date']} and {b['date']}")
+    return out
+
+
 def exists(path=MANIFEST):
     return Path(path).exists()
 

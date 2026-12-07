@@ -10,7 +10,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Budapest — ilustração editorial",
+        "ru-RU": "Budapest — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/beijing.webp",
@@ -20,7 +24,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Beijing — ilustração editorial",
+        "ru-RU": "Beijing — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/nanjing.webp",
@@ -30,7 +38,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Nanjing — ilustração editorial",
+        "ru-RU": "Nanjing — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/zhangjiajie.webp",
@@ -40,7 +52,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Zhangjiajie — ilustração editorial",
+        "ru-RU": "Zhangjiajie — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/furong.webp",
@@ -50,7 +66,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Furong — ilustração editorial",
+        "ru-RU": "Furong — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/fenghuang.webp",
@@ -60,7 +80,11 @@
       "role": "concept_only",
       "width": 1448,
       "height": 1086,
-      "note": "Generic illuminated mountain village; geography is not verified and may depict a different village. Do not use as factual Fenghuang depiction; prefer hotel image."
+      "note": "Generic illuminated mountain village; geography is not verified and may depict a different village. Do not use as factual Fenghuang depiction; prefer hotel image.",
+      "alt": {
+        "pt-BR": "Fenghuang — ilustração editorial",
+        "ru-RU": "Fenghuang — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/yangshuo.webp",
@@ -70,7 +94,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Yangshuo — ilustração editorial",
+        "ru-RU": "Yangshuo — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/guangzhou.webp",
@@ -80,7 +108,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Guangzhou — ilustração editorial",
+        "ru-RU": "Guangzhou — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/shenzhen.webp",
@@ -90,7 +122,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Shenzhen — ilustração editorial",
+        "ru-RU": "Shenzhen — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/shanghai.webp",
@@ -100,7 +136,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Shanghai — ilustração editorial",
+        "ru-RU": "Shanghai — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/moscow.webp",
@@ -110,7 +150,11 @@
       "role": "hero",
       "width": 1448,
       "height": 1086,
-      "note": "Generated editorial illustration; not a verified photograph."
+      "note": "Generated editorial illustration; not a verified photograph.",
+      "alt": {
+        "pt-BR": "Moscow — ilustração editorial",
+        "ru-RU": "Moscow — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/chain-bridge.webp",
@@ -120,7 +164,11 @@
       "role": "secondary",
       "width": 1448,
       "height": 1086,
-      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction.",
+      "alt": {
+        "pt-BR": "Budapest — ilustração editorial",
+        "ru-RU": "Budapest — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/blossoms-alternate.webp",
@@ -130,7 +178,11 @@
       "role": "secondary",
       "width": 1448,
       "height": 1086,
-      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction.",
+      "alt": {
+        "pt-BR": "Guangzhou — ilustração editorial",
+        "ru-RU": "Guangzhou — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/huaqiangbei.webp",
@@ -140,7 +192,11 @@
       "role": "secondary",
       "width": 1448,
       "height": 1086,
-      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction.",
+      "alt": {
+        "pt-BR": "Shenzhen — ilustração editorial",
+        "ru-RU": "Shenzhen — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/french-concession.webp",
@@ -150,7 +206,11 @@
       "role": "secondary",
       "width": 1448,
       "height": 1086,
-      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction.",
+      "alt": {
+        "pt-BR": "Shanghai — ilustração editorial",
+        "ru-RU": "Shanghai — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/scenic/national-concept.webp",
@@ -160,7 +220,11 @@
       "role": "secondary",
       "width": 1448,
       "height": 1086,
-      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction."
+      "note": "Conceptual illustration, not a verified photograph of a specific hotel or attraction.",
+      "alt": {
+        "pt-BR": "Moscow — ilustração editorial",
+        "ru-RU": "Moscow — иллюстрация"
+      }
     },
     {
       "path": "public/images/orbix/hotels/bolanting.webp",
@@ -170,7 +234,11 @@
       "role": "hotel",
       "width": 707,
       "height": 434,
-      "note": "Listing imagery; room/view not independently verified."
+      "note": "Listing imagery; room/view not independently verified.",
+      "alt": {
+        "pt-BR": "Nanjing — imagem de anúncio",
+        "ru-RU": "Nanjing — фото объявления"
+      }
     },
     {
       "path": "public/images/orbix/hotels/hidden-brook.webp",
@@ -180,7 +248,11 @@
       "role": "hotel",
       "width": 707,
       "height": 434,
-      "note": "Listing imagery; room/view not independently verified."
+      "note": "Listing imagery; room/view not independently verified.",
+      "alt": {
+        "pt-BR": "Yangshuo — imagem de anúncio",
+        "ru-RU": "Yangshuo — фото объявления"
+      }
     },
     {
       "path": "public/images/orbix/hotels/qingshanjian.webp",
@@ -190,7 +262,11 @@
       "role": "hotel",
       "width": 349,
       "height": 202,
-      "note": "Listing imagery; room/view not independently verified."
+      "note": "Listing imagery; room/view not independently verified.",
+      "alt": {
+        "pt-BR": "Fenghuang — imagem de anúncio",
+        "ru-RU": "Fenghuang — фото объявления"
+      }
     },
     {
       "path": "public/images/orbix/hotels/anjia.webp",
@@ -200,7 +276,11 @@
       "role": "hotel",
       "width": 928,
       "height": 231,
-      "note": "Listing imagery; room/view not independently verified."
+      "note": "Listing imagery; room/view not independently verified.",
+      "alt": {
+        "pt-BR": "Beijing — imagem de anúncio",
+        "ru-RU": "Beijing — фото объявления"
+      }
     },
     {
       "path": "public/images/orbix/hotels/shiguang.webp",
@@ -210,7 +290,11 @@
       "role": "hotel",
       "width": 207,
       "height": 118,
-      "note": "Listing imagery; room/view not independently verified."
+      "note": "Listing imagery; room/view not independently verified.",
+      "alt": {
+        "pt-BR": "Nanjing — imagem de anúncio",
+        "ru-RU": "Nanjing — фото объявления"
+      }
     },
     {
       "path": "public/images/orbix/hotels/elaine-savile.webp",
@@ -220,7 +304,11 @@
       "role": "hotel",
       "width": 1263,
       "height": 850,
-      "note": "Historical listing screenshot; prices and availability not current."
+      "note": "Historical listing screenshot; prices and availability not current.",
+      "alt": {
+        "pt-BR": "Guangzhou — imagem de anúncio",
+        "ru-RU": "Guangzhou — фото объявления"
+      }
     },
     {
       "path": "public/images/orbix/hotels/xipa.webp",
@@ -230,15 +318,33 @@
       "role": "hotel",
       "width": 1258,
       "height": 797,
-      "note": "Historical listing screenshot; prices and availability not current."
+      "note": "Historical listing screenshot; prices and availability not current.",
+      "alt": {
+        "pt-BR": "Shenzhen — imagem de anúncio",
+        "ru-RU": "Shenzhen — фото объявления"
+      }
+    },
+    {
+      "path": "public/images/orbix/hotels/shile.webp",
+      "destination": "Zhangjiajie",
+      "hotel_id": "H_ZHANGJIAJIE_01",
+      "kind": "user_supplied_listing_crop",
+      "role": "hotel",
+      "note": "Listing image, not independently verified.",
+      "alt": {
+        "pt-BR": "Zhangjiajie — imagem de anúncio",
+        "ru-RU": "Zhangjiajie — фото объявления"
+      },
+      "width": 304,
+      "height": 144
     }
   ],
   "missing": [
     "Madrid scenic image",
-    "Zhangjiajie hotel",
     "Furong hotel",
     "Shanghai hotel",
     "Verified National hotel photography"
   ],
-  "privacy": "No booking vouchers included. Hotel images are listing references."
+  "privacy": "No booking vouchers included. Hotel images are listing references.",
+  "_integration": "ORBIX upgrade kit 2026-12-07: registry adopted as delivered; shile.webp width/height added from the file (304x144); 'Zhangjiajie hotel' removed from missing because shile.webp is the Zhangjiajie hotel listing crop. Localized alt text used by the app lives in config/itinerary/china_russia_2027.repo.json (assets.alt)."
 }

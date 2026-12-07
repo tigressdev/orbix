@@ -53,4 +53,11 @@ export const H = {
   ledger_open: { en: 'Open the four balances', pt: 'Ver os quatro saldos', ru: 'Открыть четыре баланса' },
   ledger_base: { en: 'Base EUR · manifest reference FX', pt: 'Base EUR · câmbio de referência do manifesto', ru: 'База EUR · курс из манифеста' },
   confirmed_view: { en: 'Confirmed bookings', pt: 'Reservas confirmadas', ru: 'Подтверждённые брони' },
+  chrono: { en: 'Chronological route', pt: 'Rota em ordem cronológica', ru: 'Маршрут по порядку' },
+  chrono_note: { en: 'Every drawn leg sorted by its local travel date. Dates of unbooked legs are the planned ones.', pt: 'Cada trecho desenhado, pela data local de viagem. Trechos não comprados mostram a data planejada.', ru: 'Все отрезки по местной дате поездки. Для некупленных — плановая дата.' },
+  focus: { en: 'Map focus', pt: 'Foco do mapa', ru: 'Масштаб карты' },
+  focus_all: { en: 'Whole journey', pt: 'Viagem inteira', ru: 'Весь маршрут' },
+  focus_china: { en: 'China', pt: 'China', ru: 'Китай' },
+  focus_mountains: { en: 'Mountain corridor', pt: 'Corredor das montanhas', ru: 'Горный коридор' },
+  also_start: { en: 'also the start of the journey', pt: 'também o início da viagem', ru: 'также начало поездки' },
 } satisfies Record<string, Record<Lang, string>>;

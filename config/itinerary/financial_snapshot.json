@@ -1,0 +1,206 @@
+{
+  "as_of": "2026-12-07",
+  "fx": {
+    "EUR_BRL": {
+      "rate": 6.1604,
+      "date": "2026-12-04",
+      "source": "ECB reference from prior discussion"
+    },
+    "RUB_BRL": {
+      "rate": 0.0683363,
+      "date": "2026-12-07",
+      "source": "currency source 21:25 UTC"
+    },
+    "cross_rates": "derived via BRL; mixed-date planning estimates, not settlement rates"
+  },
+  "confirmed_commitments": {
+    "Helen": {
+      "EUR": 108.35,
+      "BRL": 667.51,
+      "RUB": 9767.95
+    },
+    "Dmitriy": {
+      "EUR": 118.95,
+      "BRL": 732.77,
+      "RUB": 10723.02
+    },
+    "total": {
+      "EUR": 227.3,
+      "BRL": 1400.28,
+      "RUB": 20490.97
+    },
+    "per_person_equal_share": {
+      "EUR": 113.65,
+      "BRL": 700.14,
+      "RUB": 10245.49
+    },
+    "per_room_night": {
+      "EUR": 25.26,
+      "BRL": 155.59,
+      "RUB": 2276.77
+    },
+    "per_person_night": {
+      "EUR": 12.63,
+      "BRL": 77.79,
+      "RUB": 1138.39
+    },
+    "nights": 9,
+    "guest_nights": 18,
+    "equalization": {
+      "from": "Helen",
+      "to": "Dmitriy",
+      "amount": {
+        "EUR": 5.3,
+        "BRL": 32.63,
+        "RUB": 477.53
+      },
+      "kind": "illustrative_not_debt"
+    },
+    "shares_pct": {
+      "Helen": 47.67,
+      "Dmitriy": 52.33
+    }
+  },
+  "actual_paid_verified": {
+    "Helen": null,
+    "Dmitriy": {
+      "EUR": 77.21,
+      "BRL": 475.67,
+      "RUB": 6960.69
+    },
+    "note": "Only Bolanting voucher verifies payment. Shiguang and Shile payment status unknown; Anjia deferred. Not a complete cash balance."
+  },
+  "rows": [
+    {
+      "id": "H_BEIJING_01",
+      "payer": "Helen",
+      "nights": 3,
+      "guests": 2,
+      "original": {
+        "amount": 85.01,
+        "currency": "EUR",
+        "kind": "confirmed_booking"
+      },
+      "booking_status": "confirmed",
+      "payment_status": "scheduled",
+      "brl": 523.7,
+      "normalized": {
+        "EUR": 85.01,
+        "BRL": 523.7,
+        "RUB": 7663.51
+      },
+      "per_person_night": {
+        "EUR": 14.17,
+        "BRL": 87.28,
+        "RUB": 1277.25
+      }
+    },
+    {
+      "id": "H_NANJING_01",
+      "payer": "Helen",
+      "nights": 1,
+      "guests": 2,
+      "original": {
+        "amount": 143.81,
+        "currency": "BRL",
+        "kind": "confirmed_booking"
+      },
+      "booking_status": "confirmed",
+      "payment_status": "unknown",
+      "brl": 143.81,
+      "normalized": {
+        "EUR": 23.34,
+        "BRL": 143.81,
+        "RUB": 2104.45
+      },
+      "per_person_night": {
+        "EUR": 11.67,
+        "BRL": 71.91,
+        "RUB": 1052.22
+      }
+    },
+    {
+      "id": "H_NANJING_02",
+      "payer": "Dmitriy",
+      "nights": 2,
+      "guests": 2,
+      "original": {
+        "amount": 6960.69,
+        "currency": "RUB",
+        "kind": "confirmed_booking"
+      },
+      "booking_status": "confirmed",
+      "payment_status": "paid",
+      "brl": 475.67,
+      "normalized": {
+        "EUR": 77.21,
+        "BRL": 475.67,
+        "RUB": 6960.69
+      },
+      "per_person_night": {
+        "EUR": 19.3,
+        "BRL": 118.92,
+        "RUB": 1740.17
+      }
+    },
+    {
+      "id": "H_ZHANGJIAJIE_01",
+      "payer": "Dmitriy",
+      "nights": 3,
+      "guests": 2,
+      "original": {
+        "amount": 3762.33,
+        "currency": "RUB",
+        "kind": "confirmed_booking"
+      },
+      "booking_status": "confirmed",
+      "payment_status": "unknown",
+      "brl": 257.1,
+      "normalized": {
+        "EUR": 41.73,
+        "BRL": 257.1,
+        "RUB": 3762.33
+      },
+      "per_person_night": {
+        "EUR": 6.96,
+        "BRL": 42.85,
+        "RUB": 627.06
+      }
+    }
+  ],
+  "projection": {
+    "known_reference_additions": [
+      "H_FENGHUANG_01",
+      "H_GUANGZHOU_01"
+    ],
+    "partial_total_including_references": {
+      "EUR": 391.3,
+      "BRL": 2410.58,
+      "RUB": 35275.29
+    },
+    "not_full_trip_total": true,
+    "exclude_gift_and_solo": true,
+    "missing": [
+      "Furong",
+      "Yangshuo current quote",
+      "Shenzhen current quote",
+      "Shanghai",
+      "transport",
+      "other unpriced stays"
+    ],
+    "payer_targets": {
+      "Helen": [
+        "H_FENGHUANG_01",
+        "H_SHENZHEN_01"
+      ],
+      "Dmitriy": [
+        "H_YANGSHUO_01",
+        "H_GUANGZHOU_01"
+      ],
+      "unassigned": [
+        "H_FURONG_01",
+        "H_SHANGHAI_01"
+      ]
+    }
+  }
+}

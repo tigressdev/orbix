@@ -18,8 +18,10 @@ export interface MapEvent { id: string; at: LonLat; label: string; kind: 'birthd
  * Stroke style = booking status, colour = transport mode. Stops are numbered in manifest order; anchors carry their airport code.
  * Events (birthday, optional National) are small markers beside the city, never extra route nodes.
  */
-export default function WorldRouteMap({ geo, lang, selected, onSelect, events = [] }: {
+export default function WorldRouteMap({ geo, lang, selected, onSelect, events = [], focus = null, notes = {} }: {
   geo: RouteGeometry; lang: Lang; selected: string | null; onSelect: (id: string) => void; events?: MapEvent[];
+  /** bounds to fit instead of the whole journey (focus buttons) */ focus?: [LonLat, LonLat] | null;
+  /** extra accessible text per stop id, e.g. Madrid is also the start of the journey */ notes?: Record<string, string>;
 }) {
   const theme = useStudio((s) => s.prefs.theme);
   const box = useRef<HTMLDivElement>(null);
@@ -91,7 +93,8 @@ export default function WorldRouteMap({ geo, lang, selected, onSelect, events = 
       el.style.opacity = p.dimmed ? '0.35' : '1';
       el.textContent = p.kind === 'anchor' ? p.label : String(p.order);
       if (p.kind === 'anchor') { el.style.width = 'auto'; el.style.padding = '0 6px'; el.style.borderRadius = '8px'; }
-      el.setAttribute('aria-label', p.kind === 'anchor' ? `${p.label} · ${H.anchors[lang]} ${p.anchors.join(', ')}` : `${p.order}. ${p.label}`);
+      el.setAttribute('aria-label', p.kind === 'anchor' ? `${p.label} · ${H.anchors[lang]} ${p.anchors.join(', ')}` : `${p.order}. ${p.label}${notes[p.id] ? ` · ${notes[p.id]}` : ''}`);
+      if (notes[p.id]) el.title = notes[p.id]!;
       if (selected === p.id) el.style.outline = `3px solid ${css('--gold')}`;
       el.onclick = (e) => { e.stopPropagation(); onSelect(p.id); };
       markers.current.push(new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(f.geometry.coordinates as LonLat).addTo(map));
@@ -107,11 +110,12 @@ export default function WorldRouteMap({ geo, lang, selected, onSelect, events = 
       el.title = ev.label;
       markers.current.push(new maplibregl.Marker({ element: el, anchor: 'center', offset: [16, -16] }).setLngLat(ev.at).addTo(map));
     }
-    if (geo.bounds) {
+    const fit = focus ?? geo.bounds;
+    if (fit) {
       const h = box.current?.clientHeight ?? 320;
-      map.fitBounds(geo.bounds, { padding: { top: 40, bottom: Math.min(60, h * 0.14), left: 30, right: 44 }, maxZoom: 5, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500 });
+      map.fitBounds(fit, { padding: { top: 40, bottom: Math.min(60, h * 0.14), left: 30, right: 44 }, maxZoom: focus ? 6.2 : 5, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500 });
     }
-  }, [geo, ready, selected, lang, events, onSelect]);
+  }, [geo, ready, selected, lang, events, onSelect, focus, notes]);
 
   if (status === 'no-webgl') return <div className="grid size-full place-items-center bg-surface-2 p-4 text-center text-sm text-ink-2" role="note" data-testid="home-map-fallback">{H.no_webgl[lang]}</div>;
   return (

@@ -37,7 +37,7 @@ export function LedgerBar({ compact = false }: { compact?: boolean }) {
         </div>
       </button>
       <Sheet open={open} onOpenChange={setOpen} title={H.ledger[lang]} description={H.ledger_base[lang]}>
-        {q.data && <div data-testid="ledger-sheet"><Money it={q.data} lang={lang} share={false} /></div>}
+        {q.data && <div data-testid="ledger-sheet"><Money it={q.data} lang={lang} /></div>}
       </Sheet>
     </>
   );

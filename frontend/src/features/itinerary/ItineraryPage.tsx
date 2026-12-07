@@ -34,7 +34,7 @@ function Atlas({ it, events, full }: { it: ItineraryBase; events: EventItem[]; f
   const [lang, setLang] = useLang();
   const share = !full;
   const sections: [string, Record<Lang, string>][] = [['route', T.nav_route], ['chapters', T.nav_chapters], ['hotels', T.nav_hotels], ['transport', T.nav_transport],
-    ['money', T.nav_money], ...(full ? [['open', T.nav_open] as [string, Record<Lang, string>]] : [])];
+    ...(full ? [['money', T.nav_money] as [string, Record<Lang, string>], ['open', T.nav_open] as [string, Record<Lang, string>]] : [])];
   const title = loc(it.editorial.title, lang) ?? 'Itinerary';
   const heroImg = it.assets.stays.S04?.hero ?? null;
   const moments = events.filter((e) => e.date);
@@ -110,9 +110,11 @@ function Atlas({ it, events, full }: { it: ItineraryBase; events: EventItem[]; f
         </div>
       </Section>
 
-      <Section id="money" title={T.money[lang]}>
-        <Money it={it} lang={lang} share={share} />
-      </Section>
+      {full && (
+        <Section id="money" title={T.money[lang]}>
+          <Money it={full} lang={lang} />
+        </Section>
+      )}
 
       {full && <OpenItems it={full} lang={lang} />}
       {full && <p className="text-xs text-ink-2">{full.note} · manifest {full.version} (schema {full.schema_version}) · {full.tracking.active_jobs} active flight searches · {full.excluded_destinations.length} excluded destinations kept out of every search</p>}

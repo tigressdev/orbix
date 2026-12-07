@@ -72,6 +72,168 @@ def money(eur, snap):
     return out
 
 
+# ----------------------------------------------------------------------------------------------------------------- planning FX
+LEDGER_CURRENCIES = ("BRL", "EUR", "RUB")
+
+
+def planning_fx(m):
+    """The manifest's planning FX for the Helen x Dmitriy accommodation ledger: {currency: BRL per unit}, BRL as the pivot.
+    Source: financial_ledger.snapshot.fx (EUR_BRL ECB 2026-12-04, RUB_BRL 2026-12-07; mixed-date planning estimates, not
+    settlement rates), falling back to the older fx_reference (EUR/BRL). A currency without a rate is absent (never assumed)."""
+    fl = m.get("financial_ledger") or {}
+    out = {"BRL": Decimal(1)}
+    for k, x in ((fl.get("snapshot") or {}).get("fx") or {}).items():
+        if isinstance(x, dict) and k.endswith("_BRL") and x.get("rate"):
+            out[k[:-4]] = D(x["rate"])
+    ref = fl.get("fx_reference") or {}
+    if ref.get("quote") == "BRL" and ref.get("rate") and ref.get("base") not in out:
+        out[ref["base"]] = D(ref["rate"])
+    return out
+
+
+def planning_fx_meta(m):
+    fl = m.get("financial_ledger") or {}
+    snap = fl.get("snapshot") or {}
+    return {"pivot": "BRL", "as_of": snap.get("as_of"), "rates": {k: {kk: x.get(kk) for kk in ("rate", "date", "source")}
+                                                                    for k, x in (snap.get("fx") or {}).items() if isinstance(x, dict)},
+            "note": (snap.get("fx") or {}).get("cross_rates") or "planning reference, not settlement rates", "fallback": fl.get("fx_reference")}
+
+
+def to_planning(amount, ccy, target, m=None, fx=None):
+    """Exact Decimal conversion through BRL with the manifest planning FX; None when the amount or a rate is unknown."""
+    if amount is None or ccy is None:
+        return None
+    if ccy == target:
+        return D(amount)
+    fx = fx if fx is not None else planning_fx(m)
+    if ccy not in fx or target not in fx:
+        return None
+    return D(amount) * fx[ccy] / fx[target]
+
+
+def accommodation_ledger(m, rates=None):
+    """Shared accommodation commitments in BRL, EUR and RUB from the original currencies (planning FX, Decimal, rounded only here).
+
+    rows                 every shared, non-gift hotel with a price or a booking (confirmed ones first)
+    confirmed_commitments totals, per-person contributions, equal share, room-night and guest-night means, illustrative equalization
+    actual_paid_verified  only payment_status == "paid" (vouchers); a person with nothing verified is null, never 0
+    views                 the four balance views of ledger.py (paid / confirmed / projected / target) in each ledger currency
+    The equalization is a planning figure (`illustrative_not_debt`): no view turns a projection or a target into a debt."""
+    from . import ledger as LG
+    from .pricing import load_rates
+    rates = rates if rates is not None else load_rates()
+    fx = planning_fx(m)
+    split = {k: D(v) for k, v in ((m.get("monitoring") or {}).get("payment_split") or {"Helen": 0.5, "Dmitriy": 0.5}).items()}
+    people = list(split)
+    money3 = lambda x: {c: (None if x is None or x.get(c) is None else s2(x[c])) for c in LEDGER_CURRENCIES}  # noqa: E731
+    rows, conf = [], []
+    for h in M.hotels(m):
+        if h.get("possible_gift_from") or h.get("exclude_from_equalization") or h.get("shared_cost") is False:
+            continue
+        amt, ccy = h.get("amount"), h.get("currency")
+        n = h.get("nights") or ((M.d(h["checkout"]) - M.d(h["checkin"])).days if h.get("checkin") and h.get("checkout") else None)
+        g = h.get("guests")
+        norm = None if amt is None else {c: to_planning(amt, ccy, c, fx=fx) for c in LEDGER_CURRENCIES}
+        row = {"id": h["id"], "name": h.get("name"), "city": h.get("city"), "stay": h.get("stay"), "checkin": h.get("checkin"), "checkout": h.get("checkout"),
+               "nights": n, "guests": g, "guest_nights": n * g if n and g else None, "payer": h.get("payer"),
+               "payer_is_proposal": h.get("booking_status") == "shortlisted", "booking_status": h.get("booking_status"),
+               "payment_status": h.get("payment_status") if h.get("booking_status") in ("confirmed", "paid") else None,
+               "payment_date": h.get("payment_date"), "original": {"amount": None if amt is None else s2(amt), "currency": ccy, "kind": h.get("price_kind")},
+               "normalized": money3(norm),
+               "per_room_night": money3(None if norm is None or not n else {c: v / n for c, v in norm.items() if v is not None}),
+               "per_person_night": money3(None if norm is None or not (n and g) else {c: v / (n * g) for c, v in norm.items() if v is not None}),
+               "_norm": norm}
+        rows.append(row)
+        if row["booking_status"] in ("confirmed", "paid"):
+            conf.append(row)
+
+    def tot(sel, who=None):
+        if any(r["_norm"] is None for r in sel):
+            return None
+        return {c: sum((r["_norm"][c] for r in sel if who is None or r["payer"] == who), Decimal(0)) for c in LEDGER_CURRENCIES}
+
+    total = tot(conf)
+    by = {p: tot(conf, p) for p in people}
+    nights = sum(r["nights"] or 0 for r in conf)
+    gnights = sum(r["guest_nights"] or 0 for r in conf)
+    eq = None
+    if total and all(by.values()) and len(people) == 2:
+        a, b = people
+        diff = {c: (by[a][c] - by[b][c]) / 2 for c in LEDGER_CURRENCIES}
+        frm, to = (a, b) if diff["BRL"] < 0 else (b, a)
+        eq = {"from": frm, "to": to, "amount": money3({c: abs(v) for c, v in diff.items()}), "kind": "illustrative_not_debt"} if diff["BRL"] != 0 else None
+    paid = {}
+    for p in people:
+        sel = [r for r in conf if r["payer"] == p and r["payment_status"] == "paid"]
+        paid[p] = money3(tot(sel)) if sel else None
+    commitments = {
+        "hotels": [r["id"] for r in conf], "nights": nights, "guest_nights": gnights,
+        "by_person": {p: money3(by[p]) for p in people}, "total": money3(total),
+        "per_person_equal_share": money3(None if total is None else {c: v * split[people[0]] for c, v in total.items()}),
+        "per_room_night": money3(None if total is None or not nights else {c: v / nights for c, v in total.items()}),
+        "per_person_night": money3(None if total is None or not gnights else {c: v / gnights for c, v in total.items()}),
+        "shares_pct": None if total is None or not total["BRL"] else {p: s2(by[p]["BRL"] / total["BRL"] * 100) for p in people},
+        "equalization": eq, "complete": total is not None,
+        "note": "Commitments, not cash paid. Nightly means use only confirmed stays; guest nights = nights x guests."}
+    views = {}
+    for c in LEDGER_CURRENCIES:
+        b = LG.balance(m, rates, base=c)
+        for v in LG.VIEWS:
+            x = b[v]
+            views.setdefault(v, {"hotels": x["hotels"], "unknown_amount": x["unknown_amount"], "unassigned_payer": x["unassigned_payer"],
+                                 "unverified_payment": x.get("unverified_payment", []), "complete": x["complete"], "is_debt": x["is_debt"], "kind": x.get("kind"), "shared_by": {}, "total": {},
+                                 "target_share": {}, "settlement": None})
+            vv = views[v]
+            vv["total"][c] = x["total"]
+            for p in people:
+                vv["shared_by"].setdefault(p, {})[c] = x["shared_by"][p]
+                vv["target_share"].setdefault(p, {})[c] = x["target_share"][p]
+            if x["settlement"]:
+                vv["settlement"] = vv["settlement"] or {"from": x["settlement"]["from"], "to": x["settlement"]["to"], "amount": {}}
+                vv["settlement"]["amount"][c] = x["settlement"]["amount"]
+    projection = (((m.get("financial_ledger") or {}).get("snapshot") or {}).get("projection")) or {}
+    return {
+        "currencies": list(LEDGER_CURRENCIES), "fx": planning_fx_meta(m), "people": people, "split": {k: str(v) for k, v in split.items()},
+        "rows": [{k: v for k, v in r.items() if k != "_norm"} for r in rows], "confirmed_commitments": commitments,
+        "actual_paid_verified": {"by_person": paid,
+                                 "unverified": [r["id"] for r in conf if r["payment_status"] in (None, "unknown")],
+                                 "scheduled": [{"id": r["id"], "date": r["payment_date"]} for r in conf if r["payment_status"] == "scheduled"],
+                                 "complete": all(r["payment_status"] == "paid" for r in conf),
+                                 "note": "Only a voucher-verified payment counts as paid. Unknown is not zero; a scheduled payment is not paid."},
+        "views": views,
+        "projection": {"missing": projection.get("missing") or [], "not_full_trip_total": True,
+                       "payer_targets": projection.get("payer_targets") or {}},
+        "excluded": [{"id": h["id"], "name": h.get("name"), "why": "gift" if (h.get("possible_gift_from") or h.get("exclude_from_equalization")) else "solo"}
+                     for h in M.hotels(m) if h.get("possible_gift_from") or h.get("exclude_from_equalization") or h.get("shared_cost") is False],
+    }
+
+
+def check_snapshot(m, led, tol="0.02"):
+    """Differences between the engine and the manifest's own ledger snapshot (financial_ledger.snapshot). Empty = reproduced."""
+    snap = ((m.get("financial_ledger") or {}).get("snapshot") or {}).get("confirmed_commitments")
+    if not snap:
+        return []
+    c = led["confirmed_commitments"]
+    out = []
+    got = {"total": c["total"], "per_person_equal_share": c["per_person_equal_share"], "per_room_night": c["per_room_night"],
+           "per_person_night": c["per_person_night"], **{p: c["by_person"][p] for p in led["people"]},
+           "equalization": (c["equalization"] or {}).get("amount")}
+    want = {k: snap.get(k) for k in ("total", "per_person_equal_share", "per_room_night", "per_person_night")} | {p: snap.get(p) for p in led["people"]}
+    want["equalization"] = (snap.get("equalization") or {}).get("amount")
+    for k, w in want.items():
+        for cur, wv in (w or {}).items():
+            gv = (got.get(k) or {}).get(cur)
+            if gv is None or abs(D(gv) - D(wv)) > D(tol):
+                out.append(f"{k} {cur}: engine {gv} vs snapshot {wv}")
+    for k in ("nights", "guest_nights"):
+        if snap.get(k) is not None and snap[k] != c[k]:
+            out.append(f"{k}: engine {c[k]} vs snapshot {snap[k]}")
+    se = snap.get("equalization") or {}
+    if se and c["equalization"] and (se.get("from"), se.get("to")) != (c["equalization"]["from"], c["equalization"]["to"]):
+        out.append(f"equalization direction: engine {c['equalization']['from']}->{c['equalization']['to']} vs snapshot {se.get('from')}->{se.get('to')}")
+    return out
+
+
 # ----------------------------------------------------------------------------------------------------------------- rows
 def expense(expense_id, category, *, native=None, currency=None, kind="unknown", tier=None, beneficiaries=(), payer=None, payer_is_proposal=False,
             stay_id=None, leg_ids=(), date_from=None, date_to=None, basis="party_total", quantity=None, payments=(), optional=False,
@@ -501,6 +663,7 @@ def build(v, m, fixed, rates, today, assumptions=None, overrides=None):
                    "note": "Finance converts every expense with this reporting snapshot (cached ECB / CBR rates). The Helen × Dmitriy hotel ledger keeps the "
                            "manifest's planning reference (EUR/BRL 6.1604, 2026-12-04), so BRL-priced hotels can differ by a few cents between the two."},
             "ledger_views": {k: v["ledger"][k] for k in ("actual_paid", "confirmed_commitments", "projected_shared_costs", "ownership_target")} if v.get("ledger") else None,
+            "accommodation_ledger": accommodation_ledger(m, rates),
             "scenario": {"active": bool(overrides), "overrides": _ov_public(overrides)}}
     if overrides:
         b = summarize(apply_overrides(base_rows, None), people, fx_snapshot(rates, today), v.get("ledger"), today)

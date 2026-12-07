@@ -27,6 +27,11 @@ projetado / meta) — meta não é dívida; Hotel National é presente opcional,
 ORBIX 3.1 (2026-12-06, branch feature/orbix-itinerary-first-cleanup): Home `/` = mapa do manifesto (sem descoberta); nav Home ·
 Itinerary · Acquisitions · Pulse · Finances (More no cabeçalho/rodapé); `/atlas` redireciona. Finanças: motor único `itinerary/costs.py`
 (ver docs/ITINERARY_MANIFEST.md → Finanças); desconhecido nunca vira zero; finanças nunca no share. Relatório: reports/orbix-3.1/.
+Kit 2026-12-07 (reports/orbix-upgrade-2026-12-07/): manifesto trocado byte a byte (anterior em archive/…v2-2026-12-06.json); 4 hotéis
+confirmados (Anjia pagto agendado, Shiguang e Shile pagto desconhecido, Bolanting pago). Ledger BRL/EUR/RUB pelo câmbio do snapshot
+(`costs.accommodation_ledger`, pivô BRL; `validate` confere com `financial_ledger.snapshot`); nenhuma visão é dívida, equalização é
+ilustrativa. Agenda de 42 dias PT/RU em `journey_daily.pt_ru.json` (EN mostra o PT com aviso; nunca entra no agendador). Home: rota
+cronológica + foco China/corredor das montanhas. CA720 HUF 162.000 classe T = observado e rejeitado no checkout, nunca tarifa executável.
 
 ## Roteiro anterior (config/trip.json → master_plan.stops, superseded)
 Madri (11/fev) → Budapeste 12–14/fev (2 noites, obrigatória) → CA720 14/fev → Pequim 15–19/fev → Nanjing 19–21/fev (Festival das Lanternas) →

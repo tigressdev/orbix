@@ -45,12 +45,33 @@ export interface Hotel {
   shared_cost?: boolean; river_view?: boolean; private_balcony?: boolean; prepayment_required?: boolean; cancellation_window_minutes?: number;
   smoking_permitted?: boolean; accommodation_type?: string; possible_gift_from?: string; gift_recipient?: string; gift_optional?: boolean;
   preferred_area?: string; prices?: Norm[]; image?: Img | null;
+  room_size_m2?: number; window?: boolean; private_bathroom?: boolean; non_smoking?: boolean; area?: string;
+  nearby?: string | Record<string, number>; free_cancellation_local?: string; rating?: { value: number; count: number; source: string };
+}
+/** One recommended day (kit 2026-12-07): PT/RU text only; English falls back to Portuguese with a visible label. Never a booking. */
+export interface JourneyDay { date: string; stay_id: string; status: 'recommended' | 'recommended_conditional'; conditional: boolean; text: { pt: string; ru: string } }
+export type Ccy3 = Record<'BRL' | 'EUR' | 'RUB', Money>;
+/** Shared accommodation ledger (costs.accommodation_ledger): original currencies + BRL/EUR/RUB at the manifest planning FX. */
+export interface AccommodationLedger {
+  currencies: ('BRL' | 'EUR' | 'RUB')[]; people: string[]; split: Record<string, string>;
+  fx: { pivot: string; as_of: string | null; rates: Record<string, { rate: number; date: string; source: string }>; note: string };
+  rows: { id: string; name: string | null; city: string; nights: number | null; guests: number | null; payer: string | null; payer_is_proposal: boolean;
+    booking_status: string; payment_status: string | null; payment_date: string | null; original: { amount: Money; currency: string | null; kind: string | null };
+    normalized: Ccy3; per_room_night: Ccy3; per_person_night: Ccy3 }[];
+  confirmed_commitments: { hotels: string[]; nights: number; guest_nights: number; by_person: Record<string, Ccy3>; total: Ccy3; per_person_equal_share: Ccy3;
+    per_room_night: Ccy3; per_person_night: Ccy3; shares_pct: Record<string, string> | null;
+    equalization: { from: string; to: string; amount: Ccy3; kind: string } | null; complete: boolean; note: string };
+  actual_paid_verified: { by_person: Record<string, Ccy3 | null>; unverified: string[]; scheduled: { id: string; date: string | null }[]; complete: boolean; note: string };
+  views: Record<LedgerViewName, { hotels: string[]; unknown_amount: string[]; unassigned_payer: string[]; unverified_payment: string[]; complete: boolean; is_debt: boolean;
+    kind: string; shared_by: Record<string, Ccy3>; total: Ccy3; target_share: Record<string, Ccy3>; settlement: { from: string; to: string; amount: Ccy3 } | null }>;
+  projection: { missing: string[]; not_full_trip_total: boolean; payer_targets: Record<string, string[]> };
+  excluded: { id: string; name: string | null; why: 'gift' | 'solo' }[];
 }
 export interface Issue { severity: 'error' | 'warning' | 'unverified' | 'info'; code: string; ids: string[]; message: string }
 export type LedgerViewName = 'actual_paid' | 'confirmed_commitments' | 'projected_shared_costs' | 'ownership_target';
 export interface LedgerView {
   shared_by: Record<string, Money>; equalization: Money; settlement: { from: string; to: string; amount: Money } | null; complete: boolean; is_debt: boolean;
-  hotels?: string[]; total?: Money; difference?: Money; unknown_amount?: string[]; unassigned_payer?: string[];
+  hotels?: string[]; total?: Money; difference?: Money; unknown_amount?: string[]; unassigned_payer?: string[]; unverified_payment?: string[]; target_share?: Record<string, Money>;
 }
 export interface Ledger extends Record<LedgerViewName, LedgerView> {
   base_currency: string; formula: string; split?: Record<string, string>;
@@ -76,12 +97,12 @@ export interface EventItem { id: string; date?: string; date_range?: string[]; c
 /** Fields present in both payloads (full and share). */
 export interface ItineraryBase {
   trip_id: string; version: string; traveler_names: string[]; travel_period: { start: string; end: string };
-  stays: Stay[]; legs: Leg[]; hotels: Hotel[]; ledger: Ledger; rail: RailWindow[]; labels: Record<string, Record<Lang, string>>;
+  stays: Stay[]; legs: Leg[]; hotels: Hotel[]; ledger?: Ledger; rail: RailWindow[]; journey: JourneyDay[]; labels: Record<string, Record<Lang, string>>;
   editorial: Editorial; map: { ordered_stay_ids?: string[]; include_transfer_waypoints?: string[]; probable_legs_dashed?: boolean; traveler_filter?: boolean };
   waypoints: Record<string, { lat: number; lon: number }>; assets: Assets;
 }
 export interface Itinerary extends ItineraryBase {
-  share?: false; schema_version: string; revision: string; mode?: string; itinerary_locked?: boolean; travelers: number; base_currency: string; today: string;
+  share?: false; ledger: Ledger; accommodation_ledger: AccommodationLedger; schema_version: string; revision: string; mode?: string; itinerary_locked?: boolean; travelers: number; base_currency: string; today: string;
   excluded_destinations: string[];
   anchors: { id: string; flight: string | null; origin: string; destination: string; date: string; depart_local?: string; arrive_local?: string; booking_status: string; travelers?: string[]; verify_full_ticket_routing?: boolean }[];
   experiences: EventItem[]; validation: { ok: boolean; counts: Record<string, number>; issues: Issue[] };
