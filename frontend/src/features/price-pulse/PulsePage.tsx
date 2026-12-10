@@ -65,7 +65,11 @@ export default function PulsePage() {
       <div><p className="eyebrow">Price Pulse</p><h1 className="display text-4xl font-semibold leading-tight">Where prices are moving</h1>
         <p className="mt-1 text-sm text-ink-2">Prices for the legs the locked itinerary still has to buy. Observed prices are evidence, not live availability.</p></div>
       <MarketDimensions />
-      <Ca720Official />
+      <details className="rounded-2xl border border-line bg-surface px-4 py-2" data-testid="ca720-history">
+        <summary className="cursor-pointer py-1 text-sm font-semibold">CA720 · history (superseded 2026-12-10)</summary>
+        <p className="mb-3 text-sm text-ink-2">BUD → PEK is now the Turkish Airlines order via Istanbul (F03, payment approved, ticket issuance pending). CA720 readings are kept as evidence only: no collection, no alerts, never an open acquisition.</p>
+        <Ca720Official />
+      </details>
       <div className="flex rounded-full border border-line p-0.5 self-start" role="group" aria-label="Scope" data-testid="pulse-scope">
         {([['active', 'Itinerary legs (active)'], ['history', 'All tracked routes (history)']] as [Scope, string][]).map(([k, l]) => (
           <button key={k} aria-pressed={scope === k} onClick={() => setScope(k)} className={`min-h-9 rounded-full px-3 text-sm font-semibold ${scope === k ? 'bg-ink text-canvas' : 'text-ink-2'}`}>{l}</button>

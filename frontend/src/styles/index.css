@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'maplibre-gl/dist/maplibre-gl.css';
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* ORBIX design tokens: warm ivory canvas, graphite type, mineral teal, antique gold. Dark theme swaps the same names. */
@@ -47,5 +46,5 @@ body { margin: 0; font-family: var(--font-ui); color: var(--ink); background: va
 .skeleton { background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 50%, var(--surface)) 50%, var(--line) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; } }
 
-.maplibregl-ctrl-attrib { font-size: 10px; }
-.pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,.28); font: 600 11px var(--font-display); color: #fff; cursor: pointer; padding: 0; }
+/* Flat Atlas stops are SVG groups: focus ring drawn by the .ring circle, not the outline box */
+.pin:focus-visible .ring { opacity: 1; }

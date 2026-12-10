@@ -1,4 +1,6 @@
-name: CA720 watch (SerpApi)
+name: CA720 watch (SerpApi) — RETIRED 2026-12-10
+# RETIRED: F03 was bought on Turkish Airlines on 2026-12-10; CA720 is history only. The job below never runs (if: false) and
+# `trip.py ca720` refuses snapshots. Kept for the record of how the history was collected; do not re-enable.
 # CA720 BUD-PEK 2027-02-14 in USD via the SerpApi google_flights API (a paid, documented API; no scraping of Trip.com or airchina.hu).
 # MANUAL ONLY until you: (1) add the SERPAPI_KEY repository secret, (2) pick a plan, (3) uncomment the schedule.
 # Budget: each date = 1 billed search (cache hits within 1h are free). 7 runs/day x 1 date = ~210/month (fits Free: 250/month).
@@ -18,6 +20,7 @@ permissions:
 concurrency: data-branch   # shared with the other workflow that pushes to `data`, so pushes never race
 jobs:
   watch:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

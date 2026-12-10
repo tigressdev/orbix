@@ -1,5 +1,5 @@
 {
- "_note": "Subset of GET /api/intel/itinerary (manifest 2026-12-06 + overlay) used by the route-geometry tests. Regenerate from the API; never edit by hand.",
+ "_note": "Subset of GET /api/intel/itinerary (manifest 2026-12-10 + overlay) used by the route-geometry tests. Regenerate from the API; never edit by hand.",
  "stays": [
   {
    "id": "S01",
@@ -7,12 +7,12 @@
    "arrival": "2027-02-12",
    "departure": "2027-02-14",
    "nights": 2,
-   "lat": 47.4979,
-   "lon": 19.0402,
    "travelers": [
     "Helen"
    ],
    "status": "planned",
+   "lat": 47.4979,
+   "lon": 19.0402,
    "names": {
     "pt": "Budapeste",
     "ru": "Будапешт",
@@ -22,16 +22,16 @@
   {
    "id": "S02",
    "destination": "Beijing",
-   "arrival": "2027-02-16",
+   "arrival": "2027-02-15",
    "departure": "2027-02-19",
-   "nights": 3,
-   "lat": 39.9042,
-   "lon": 116.4074,
+   "nights": 4,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 39.9042,
+   "lon": 116.4074,
    "names": {
     "pt": "Pequim",
     "ru": "Пекин",
@@ -44,13 +44,13 @@
    "arrival": "2027-02-19",
    "departure": "2027-02-22",
    "nights": 3,
-   "lat": 32.0603,
-   "lon": 118.7969,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 32.0603,
+   "lon": 118.7969,
    "names": {
     "pt": "Nanquim",
     "ru": "Нанкин",
@@ -63,13 +63,13 @@
    "arrival": "2027-02-22",
    "departure": "2027-02-25",
    "nights": 3,
-   "lat": 29.345,
-   "lon": 110.55,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 29.345,
+   "lon": 110.55,
    "names": {
     "pt": "Zhangjiajie",
     "ru": "Чжанцзяцзе",
@@ -82,13 +82,13 @@
    "arrival": "2027-02-25",
    "departure": "2027-02-26",
    "nights": 1,
-   "lat": 28.75,
-   "lon": 109.96,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 28.75,
+   "lon": 109.96,
    "names": {
     "pt": "Furong",
     "ru": "Фужун",
@@ -101,13 +101,13 @@
    "arrival": "2027-02-26",
    "departure": "2027-02-28",
    "nights": 2,
-   "lat": 27.95,
-   "lon": 109.6,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 27.95,
+   "lon": 109.6,
    "names": {
     "pt": "Fenghuang (Phoenix)",
     "ru": "Фэнхуан",
@@ -120,13 +120,13 @@
    "arrival": "2027-02-28",
    "departure": "2027-03-02",
    "nights": 2,
-   "lat": 24.778,
-   "lon": 110.496,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 24.778,
+   "lon": 110.496,
    "names": {
     "pt": "Yangshuo",
     "ru": "Яншо",
@@ -139,13 +139,13 @@
    "arrival": "2027-03-02",
    "departure": "2027-03-05",
    "nights": 3,
-   "lat": 23.1291,
-   "lon": 113.2644,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 23.1291,
+   "lon": 113.2644,
    "names": {
     "pt": "Guangzhou",
     "ru": "Гуанчжоу",
@@ -158,13 +158,13 @@
    "arrival": "2027-03-05",
    "departure": "2027-03-08",
    "nights": 3,
-   "lat": 22.5431,
-   "lon": 114.0579,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 22.5431,
+   "lon": 114.0579,
    "names": {
     "pt": "Shenzhen",
     "ru": "Шэньчжэнь",
@@ -177,13 +177,13 @@
    "arrival": "2027-03-08",
    "departure": "2027-03-16",
    "nights": 8,
-   "lat": 31.2304,
-   "lon": 121.4737,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 31.2304,
+   "lon": 121.4737,
    "names": {
     "pt": "Xangai",
     "ru": "Шанхай",
@@ -196,13 +196,13 @@
    "arrival": "2027-03-16",
    "departure": "2027-03-20",
    "nights": 4,
-   "lat": 55.7558,
-   "lon": 37.6173,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "status": "planned",
+   "lat": 55.7558,
+   "lon": 37.6173,
    "names": {
     "pt": "Moscou",
     "ru": "Москва",
@@ -215,12 +215,12 @@
    "arrival": null,
    "departure": "2027-03-25",
    "nights": null,
-   "lat": 40.4168,
-   "lon": -3.7038,
    "travelers": [
     "Helen"
    ],
    "status": "probable_return",
+   "lat": 40.4168,
+   "lon": -3.7038,
    "names": {
     "pt": "Madri",
     "ru": "Мадрид",
@@ -237,14 +237,15 @@
    "destination": "MAD",
    "date": "2027-02-11",
    "date_range": null,
-   "booking_status": "reported_booked",
+   "flight": "CA898",
+   "alternative_group": null,
    "travelers": [
     "Helen"
    ],
    "comparison_only": null,
-   "alternative_group": null,
-   "tracked": false,
-   "flight": "CA898"
+   "via": null,
+   "booking_status": "reported_booked",
+   "tracked": false
   },
   {
    "id": "F02",
@@ -257,14 +258,38 @@
    "destination": "BUD",
    "date": "2027-02-12",
    "date_range": null,
-   "booking_status": "confirmed",
+   "flight": "FR6713",
+   "alternative_group": null,
    "travelers": [
     "Helen"
    ],
    "comparison_only": null,
+   "via": null,
+   "booking_status": "confirmed",
+   "tracked": false
+  },
+  {
+   "id": "F03",
+   "kind": "flight",
+   "connects": [
+    "S01",
+    "S02"
+   ],
+   "origin": "BUD",
+   "destination": "PEK",
+   "date": "2027-02-14",
+   "date_range": null,
+   "flight": null,
    "alternative_group": null,
-   "tracked": false,
-   "flight": "FR6713"
+   "travelers": [
+    "Helen"
+   ],
+   "comparison_only": null,
+   "via": [
+    "IST"
+   ],
+   "booking_status": "payment_approved_ticketing_pending",
+   "tracked": false
   },
   {
    "id": "F08",
@@ -277,39 +302,15 @@
    "destination": "GRU",
    "date": "2027-03-25",
    "date_range": null,
+   "flight": "CA897",
+   "alternative_group": null,
+   "travelers": [
+    "Helen"
+   ],
+   "comparison_only": null,
+   "via": null,
    "booking_status": "reported_booked",
-   "travelers": [
-    "Helen"
-   ],
-   "comparison_only": null,
-   "alternative_group": null,
-   "tracked": false,
-   "flight": "CA897"
-  },
-  {
-   "id": "F03",
-   "kind": "flight",
-   "connects": [
-    "S01",
-    "S02"
-   ],
-   "origin": [
-    "BUD"
-   ],
-   "destination": [
-    "PEK",
-    "PKX"
-   ],
-   "date": "2027-02-14",
-   "date_range": null,
-   "booking_status": "unbooked",
-   "travelers": [
-    "Helen"
-   ],
-   "comparison_only": null,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "tracked": false
   },
   {
    "id": "F04",
@@ -326,15 +327,16 @@
    ],
    "date": "2027-02-22",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": null,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "F05",
@@ -352,15 +354,16 @@
    ],
    "date": "2027-03-08",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": "G_SZ_SH",
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": null,
-   "alternative_group": "G_SZ_SH",
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "F06",
@@ -380,15 +383,16 @@
    ],
    "date": "2027-03-16",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": null,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "F07",
@@ -407,14 +411,15 @@
    ],
    "date": "2027-03-20",
    "date_range": null,
-   "booking_status": "probable_unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen"
    ],
    "comparison_only": null,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "probable_unbooked",
+   "tracked": true
   },
   {
    "id": "T01",
@@ -427,15 +432,16 @@
    "destination": "Nanjing South",
    "date": "2027-02-19",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": false,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "T02",
@@ -448,15 +454,16 @@
    "destination": "Furongzhen",
    "date": "2027-02-25",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": false,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "T03",
@@ -469,15 +476,16 @@
    "destination": "Fenghuang Gucheng",
    "date": "2027-02-26",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": false,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "T04",
@@ -490,15 +498,16 @@
    "destination": "Guilin North",
    "date": "2027-02-28",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": false,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "T05",
@@ -511,15 +520,16 @@
    "destination": "Guangzhou South",
    "date": "2027-03-02",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": false,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "T06",
@@ -532,15 +542,16 @@
    "destination": "Shenzhen North",
    "date": "2027-03-05",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": false,
-   "alternative_group": null,
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "T07",
@@ -553,15 +564,16 @@
    "destination": "Shanghai Hongqiao",
    "date": "2027-03-08",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": "G_SZ_SH",
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": true,
-   "alternative_group": "G_SZ_SH",
-   "tracked": true,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": true
   },
   {
    "id": "X01",
@@ -574,15 +586,16 @@
    "destination": "Hidden Brook Family Pool Retreat, Yangshuo",
    "date": "2027-02-28",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": null,
-   "alternative_group": null,
-   "tracked": false,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": false
   },
   {
    "id": "X02",
@@ -595,15 +608,16 @@
    "destination": "Yangshuo railway station (Xingping)",
    "date": "2027-03-02",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": null,
-   "alternative_group": null,
-   "tracked": false,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": false
   },
   {
    "id": "X03",
@@ -616,15 +630,16 @@
    "destination": "Beijing hotel",
    "date": "2027-02-15",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": null,
-   "alternative_group": null,
-   "tracked": false,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": false
   },
   {
    "id": "X04",
@@ -634,18 +649,19 @@
     "S04"
    ],
    "origin": "DYG",
-   "destination": "Zhangjiajie lodging (Wulingyuan)",
+   "destination": "Shile Minsu (Yongding, Tianmen cableway)",
    "date": "2027-02-22",
    "date_range": null,
-   "booking_status": "unbooked",
+   "flight": null,
+   "alternative_group": null,
    "travelers": [
     "Helen",
     "Dmitriy"
    ],
    "comparison_only": null,
-   "alternative_group": null,
-   "tracked": false,
-   "flight": null
+   "via": null,
+   "booking_status": "unbooked",
+   "tracked": false
   }
  ],
  "waypoints": {
@@ -653,6 +669,15 @@
    "lat": 25.33,
    "lon": 110.3,
    "precision": "approximate_station"
+  },
+  "Istanbul": {
+   "lat": 41.2753,
+   "lon": 28.7519,
+   "precision": "approximate_airport",
+   "code": "IST",
+   "kind": "transit",
+   "leg": "F03",
+   "overnight": false
   }
  },
  "map": {
@@ -673,7 +698,8 @@
   ],
   "geometry": "schematic_not_navigation",
   "include_transfer_waypoints": [
-   "Guilin North"
+   "Guilin North",
+   "Istanbul"
   ],
   "traveler_filter": true,
   "probable_legs_dashed": true

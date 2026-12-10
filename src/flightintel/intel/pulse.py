@@ -116,6 +116,7 @@ def build(obs=None, cfg=None):
         q = pairs.get(s["id"])
         segs.append({
             "id": s["id"], "label": s["label"], "reference_date": s["reference_date"], "focus": s["focus"], "payer": s.get("payer"),
+            "status": s.get("status", "active"), "superseded_by": s.get("superseded_by"),
             "intraday": [r for r in (intraday(obs, s["focus"], pv) for pv in providers) if r["readings"] or r["unavailable"]],
             "spread": {"family": s["spread_family"], "provider": prov,
                        "days": spread(obs, s["spread_family"], s["reference_date"], prov)} if s.get("spread_family") else None,

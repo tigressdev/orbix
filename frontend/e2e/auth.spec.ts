@@ -16,14 +16,13 @@ test('wrong password is rejected, right password opens the studio, the other per
   await expect(page.getByRole('alert')).not.toBeEmpty();
   await page.getByLabel('Password').fill(PASS);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('heading', { name: 'Across continents.' })).toBeVisible();
+  await expect(page.getByTestId('home-map')).toBeVisible();                                 // Home (itinerary-first since 3.1)
   expect(await page.evaluate(() => document.cookie)).not.toContain('fi_session');           // HttpOnly: invisible to JS
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(PASS);
   await page.goto('/more');
   await page.getByRole('button', { name: /Bob/ }).last().click();
-  await page.getByRole('link', { name: 'Journey' }).first().click();                         // in-app navigation keeps the chosen workspace
-  await expect(page.getByRole('status')).toContainText('View only');
-  await expect(page.getByRole('button', { name: 'Explore next' })).toBeDisabled();
+  await page.getByRole('link', { name: 'Home' }).first().click();                            // in-app navigation keeps the chosen workspace
+  await expect(page.getByText(/View only: nothing here can be changed/)).toBeVisible();
   const put = await page.request.put('/api/state', { data: { state: { v: 1 } } });          // the server writes only the signed-in user's own space
   expect(put.status()).toBeLessThan(500);
 });

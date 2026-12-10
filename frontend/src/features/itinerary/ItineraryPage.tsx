@@ -9,7 +9,8 @@ import { Figure } from './Figure';
 import { Hotels, Money } from './HotelsMoney';
 import { LANGS, T, cityName, fmtDate, loc } from './i18n';
 import { useLang } from '@/features/home/i18n';
-import { RouteMap } from './RouteMap';
+import { FlatAtlas } from '@/features/atlas/FlatAtlas';
+import { AtlasControls, AtlasLegend, useAtlasModel } from '@/features/atlas/RouteAtlas';
 import { Comparison, LegList, PriceHistory, Rail } from './Transport';
 
 /** /itinerary — the working view (prices, decisions, validation). */
@@ -72,7 +73,7 @@ function Atlas({ it, events, full }: { it: ItineraryBase; events: EventItem[]; f
 
       <Section id="route" title={T.route_title[lang]}>
         <div className="grid gap-8 xl:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
-          <RouteMap stays={it.stays} legs={it.legs} lang={lang} waypoints={it.waypoints} travelers={it.traveler_names} filter={it.map.traveler_filter !== false} />
+          <RouteSection it={it} lang={lang} />
           <div>
             <h3 className="display text-xl font-semibold">{T.timeline[lang]}</h3>
             <ol className="mt-2 flex flex-col">
@@ -167,5 +168,20 @@ function OpenItems({ it, lang }: { it: Itinerary; lang: Lang }) {
         ))}
       </ul>
     </Section>
+  );
+}
+
+/** The same Flat Atlas as Home (same geometry and route data), framed for the itinerary and the share view. */
+function RouteSection({ it, lang }: { it: ItineraryBase; lang: Lang }) {
+  const m = useAtlasModel(it, lang);
+  const [sel, setSel] = useState<string | null>(null);
+  return (
+    <figure className="flex min-w-0 flex-col gap-3">
+      <AtlasControls m={m} lang={lang} />
+      <div className="h-[340px] overflow-hidden rounded-2xl border border-line sm:h-[460px]">
+        <FlatAtlas geo={m.geo} lang={lang} focus={m.focusBox} selected={sel} onSelect={(id) => { setSel(id); document.getElementById(`chapter-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} testId="route-map" />
+      </div>
+      <figcaption><AtlasLegend lang={lang} /></figcaption>
+    </figure>
   );
 }

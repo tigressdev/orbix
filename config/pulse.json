@@ -3,7 +3,8 @@
   "sweep_window_min": 30,
   "segments": [
     {"id": "BUD-PEK", "label": "Budapest → Beijing", "origin": "BUD", "destination": "PEK", "reference_date": "2027-02-14",
-     "focus": "CA720 BUD-PEK 2027-02-14 19:35", "spread_family": "CA720 BUD-PEK 19:35", "spread_provider": "Google Flights"},
+     "focus": "CA720 BUD-PEK 2027-02-14 19:35", "spread_family": "CA720 BUD-PEK 19:35", "spread_provider": "Google Flights",
+     "status": "historical_superseded", "superseded_on": "2026-12-10", "superseded_by": "F03 Turkish Airlines via Trip.com (BUD-IST-PEK)"},
     {"id": "PVG-SVO", "label": "Shanghai → Moscow", "origin": "PVG", "destination": "SVO", "reference_date": "2027-03-16",
      "focus": "MU PVG-SVO 2027-03-16 09:25", "payer": "Dmitriy", "spread_family": null, "spread_provider": "Google Flights"},
     {"id": "SVO-MAD", "label": "Moscow → Madrid", "origin": "SVO", "destination": "MAD", "reference_date": "2027-03-23",

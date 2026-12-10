@@ -1,296 +1,2052 @@
 [
-  {
-    "date": "2027-02-12",
-    "stay_id": "S01",
-    "status": "recommended",
-    "pt-BR": "Chegada, Parlamento e passeio pelo Danúbio; descanso.",
-    "ru-RU": "Прибытие, Парламент и прогулка вдоль Дуная; отдых."
+ {
+  "date": "2027-02-12",
+  "stay_id": "S01",
+  "status": "recommended",
+  "pt-BR": "Chegada, Parlamento e passeio pelo Danúbio; descanso.",
+  "ru-RU": "Прибытие, Парламент и прогулка вдоль Дуная; отдых.",
+  "chapter": "danube",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "FR6713 sai de Madri às 06:00 e pousa em Budapeste às 09:10; deixar a mala e tomar um café na Andrássy.",
+    "ru-RU": "FR6713 вылетает из Мадрида в 06:00 и прилетает в Будапешт в 09:10; оставить багаж и выпить кофе на проспекте Андраши.",
+    "en": "FR6713 leaves Madrid at 06:00 and lands in Budapest at 09:10; drop the bag and have coffee on Andrássy Avenue."
+   },
+   "afternoon": {
+    "pt-BR": "Parlamento por fora e margem do Danúbio em Pest; Sapatos à Beira do Danúbio.",
+    "ru-RU": "Парламент снаружи и набережная Дуная в Пеште; мемориал «Туфли на набережной Дуная».",
+    "en": "Parliament from outside and the Pest embankment; the Shoes on the Danube Bank memorial."
+   },
+   "evening": {
+    "pt-BR": "Ponte das Correntes iluminada e jantar húngaro leve; dormir cedo depois da madrugada.",
+    "ru-RU": "Освещённый Цепной мост и лёгкий венгерский ужин; лечь пораньше после раннего подъёма.",
+    "en": "The lit Chain Bridge and a light Hungarian dinner; early night after the dawn flight."
+   }
   },
-  {
-    "date": "2027-02-13",
-    "stay_id": "S01",
-    "status": "recommended",
-    "pt-BR": "Bastião dos Pescadores, bairro do Castelo e banhos termais opcionais.",
-    "ru-RU": "Рыбацкий бастион, Замковый квартал и термальные купальни по желанию."
+  "context": {
+   "pt-BR": "Budapeste nasceu da união de Buda, Óbuda e Pest em 1873; o Parlamento neogótico é o símbolo da cidade.",
+   "ru-RU": "Будапешт возник в 1873 году из Буды, Обуды и Пешта; неоготический Парламент — символ города.",
+   "en": "Budapest was formed in 1873 from Buda, Óbuda and Pest; the neo-Gothic Parliament is its emblem."
   },
-  {
-    "date": "2027-02-14",
-    "stay_id": "S01",
-    "status": "recommended_conditional",
-    "pt-BR": "Manhã livre; aeroporto para o CA720 se emitido. Partida desejada 19h35.",
-    "ru-RU": "Свободное утро; аэропорт на рейс CA720 при наличии билета. Желаемый вылет 19:35."
+  "logistics": {
+   "pt-BR": "Do aeroporto ao centro: ônibus 100E ou táxi oficial; hospedagem de Budapeste ainda não escolhida.",
+   "ru-RU": "Из аэропорта в центр: автобус 100E или официальное такси; жильё в Будапеште ещё не выбрано.",
+   "en": "Airport to centre: bus 100E or the official taxi rank; Budapest lodging not chosen yet."
   },
-  {
-    "date": "2027-02-15",
-    "stay_id": "S02",
-    "status": "recommended_conditional",
-    "pt-BR": "Chegada prevista às 11h40; imigração, hotel ainda pendente e passeio leve.",
-    "ru-RU": "Ожидаемое прибытие в 11:40; паспортный контроль, отель ещё не выбран, лёгкая прогулка."
+  "weather_alternative": {
+   "pt-BR": "Fevereiro costuma ser frio (perto de 0 °C): com chuva ou neve, trocar a caminhada pelo Mercado Central coberto.",
+   "ru-RU": "Февраль обычно холодный (около 0 °C): при дожде или снеге вместо прогулки — крытый Центральный рынок.",
+   "en": "February is usually cold (around 0 °C): in rain or snow, swap the walk for the covered Central Market Hall."
   },
-  {
-    "date": "2027-02-16",
-    "stay_id": "S02",
-    "status": "recommended",
-    "pt-BR": "Check-in Anjia; Chaoyangmen, hutongs e jantar; encontro conforme chegada de Dmitriy.",
-    "ru-RU": "Заселение в Anjia; Чаоянмэнь, хутуны и ужин; встреча по фактическому прибытию Дмитрия."
+  "bookings": [
+   {
+    "id": "B_BUD_PARLIAMENT",
+    "optional": true,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Visita guiada ao Parlamento",
+     "ru-RU": "Экскурсия по Парламенту",
+     "en": "Parliament guided tour"
+    },
+    "rule": "timed tickets; verify availability and language slots"
+   }
+  ],
+  "optional": [
+   {
+    "pt-BR": "Visita guiada ao Parlamento (horário marcado).",
+    "ru-RU": "Экскурсия по Парламенту (по времени).",
+    "en": "Parliament guided tour (timed entry)."
+   }
+  ]
+ },
+ {
+  "date": "2027-02-13",
+  "stay_id": "S01",
+  "status": "recommended",
+  "pt-BR": "Bastião dos Pescadores, bairro do Castelo e banhos termais opcionais.",
+  "ru-RU": "Рыбацкий бастион, Замковый квартал и термальные купальни по желанию.",
+  "chapter": "danube",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Funicular ou subida a pé ao Castelo de Buda; Bastião dos Pescadores antes das multidões.",
+    "ru-RU": "Фуникулёр или пешком к Будайской крепости; Рыбацкий бастион до наплыва туристов.",
+    "en": "Funicular or a walk up to Buda Castle; Fisherman's Bastion before the crowds."
+   },
+   "afternoon": {
+    "pt-BR": "Igreja de Matias e ruas do bairro do Castelo; descida para o Danúbio.",
+    "ru-RU": "Церковь Матьяша и улицы Замкового квартала; спуск к Дунаю.",
+    "en": "Matthias Church and the Castle District lanes; walk down to the Danube."
+   },
+   "evening": {
+    "pt-BR": "Banho termal opcional (Széchenyi ou Gellért) e jantar; preparar a mala para o voo das 09:10.",
+    "ru-RU": "Термальные купальни по желанию (Сечени или Геллерт) и ужин; собрать вещи к рейсу в 09:10.",
+    "en": "Optional thermal bath (Széchenyi or Gellért) and dinner; pack for the 09:10 flight."
+   }
   },
-  {
-    "date": "2027-02-17",
-    "stay_id": "S02",
-    "status": "recommended",
-    "pt-BR": "Cidade Proibida e parque Jingshan; reservar entradas previamente.",
-    "ru-RU": "Запретный город и парк Цзиншань; заранее оформить входные билеты."
+  "context": {
+   "pt-BR": "As termas são herança romana e otomana; o bairro do Castelo é Patrimônio Mundial da UNESCO.",
+   "ru-RU": "Купальни — наследие римлян и османов; Замковый квартал входит в список ЮНЕСКО.",
+   "en": "The baths are a Roman and Ottoman legacy; the Castle District is a UNESCO World Heritage site."
   },
-  {
-    "date": "2027-02-18",
-    "stay_id": "S02",
-    "status": "recommended",
-    "pt-BR": "Grande Muralha em Mutianyu; alternativa urbana se clima ruim.",
-    "ru-RU": "Великая Китайская стена в Мутяньюй; при плохой погоде — прогулки по городу."
+  "logistics": {
+   "pt-BR": "Ônibus 16 ou funicular até o Castelo; levar roupa de banho e chinelo para as termas.",
+   "ru-RU": "Автобус 16 или фуникулёр до крепости; взять купальник и шлёпанцы для купален.",
+   "en": "Bus 16 or the funicular to the castle; bring swimwear and sandals for the baths."
   },
-  {
-    "date": "2027-02-19",
-    "stay_id": "S03",
-    "status": "recommended",
-    "pt-BR": "Trem Pequim Sul–Nanquim Sul; Shiguang; Xinjiekou e passeio leve.",
-    "ru-RU": "Поезд Пекин-Южный — Нанкин-Южный; Shiguang; Синьцзекоу и прогулка."
+  "weather_alternative": {
+   "pt-BR": "Com frio forte, priorizar museus do Castelo (Galeria Nacional) e deixar as termas para o fim do dia.",
+   "ru-RU": "В сильный мороз — музеи крепости (Национальная галерея), а купальни оставить на вечер.",
+   "en": "In hard frost, favour the castle museums (National Gallery) and keep the baths for the evening."
   },
-  {
-    "date": "2027-02-20",
-    "stay_id": "S03",
-    "status": "recommended",
-    "pt-BR": "Troca para Bolanting; Templo de Confúcio, Laomendong e Festival das Lanternas no Qinhuai.",
-    "ru-RU": "Переезд в Bolanting; храм Конфуция, Лаомэньдун и Праздник фонарей на реке Циньхуай."
+  "bookings": [
+   {
+    "id": "B_BUD_BATHS",
+    "optional": true,
+    "advance_booking": false,
+    "label": {
+     "pt-BR": "Termas de Budapeste",
+     "ru-RU": "Купальни Будапешта",
+     "en": "Budapest thermal baths"
+    },
+    "rule": "online tickets usually available; verify hours"
+   }
+  ],
+  "optional": [
+   {
+    "pt-BR": "Termas Széchenyi ao ar livre mesmo no inverno.",
+    "ru-RU": "Купальни Сечени под открытым небом даже зимой.",
+    "en": "Open-air Széchenyi baths even in winter."
+   }
+  ]
+ },
+ {
+  "date": "2027-02-14",
+  "stay_id": "S01",
+  "status": "recommended_conditional",
+  "pt-BR": "Turkish via Istambul: saída 09:10 de Budapeste, conexão de 110 min, chegada a Pequim 15/fev 05:10.",
+  "ru-RU": "Turkish через Стамбул: вылет из Будапешта в 09:10, стыковка 110 мин, прилёт в Пекин 15 февраля в 05:10.",
+  "en": "Turkish via Istanbul: 09:10 from Budapest, 110-minute connection, Beijing 15 Feb at 05:10.",
+  "chapter": "danube",
+  "effort": "high",
+  "plan": {
+   "morning": {
+    "pt-BR": "Check-out cedo e aeroporto de Budapeste (chegar cerca de 2–3 h antes); voo para Istambul às 09:10.",
+    "ru-RU": "Ранний выезд и аэропорт Будапешта (за 2–3 часа); рейс в Стамбул в 09:10.",
+    "en": "Early check-out and Budapest airport (2–3 h ahead); 09:10 flight to Istanbul."
+   },
+   "afternoon": {
+    "pt-BR": "Pouso em Istambul 13:25; conexão de 110 min para o TK196 das 15:15 — Istambul é só trânsito, sem pernoite.",
+    "ru-RU": "Посадка в Стамбуле в 13:25; стыковка 110 мин на TK196 в 15:15 — Стамбул только транзит, без ночёвки.",
+    "en": "Land in Istanbul at 13:25; 110-minute connection to TK196 at 15:15 — Istanbul is transit only, no overnight."
+   },
+   "evening": {
+    "pt-BR": "Noite a bordo rumo a Pequim; dormir e hidratar para chegar às 05:10.",
+    "ru-RU": "Ночь в самолёте до Пекина; поспать и пить воду, чтобы прилететь в 05:10.",
+    "en": "Night on board towards Beijing; sleep and hydrate for the 05:10 arrival."
+   }
   },
-  {
-    "date": "2027-02-21",
-    "stay_id": "S03",
-    "status": "recommended",
-    "pt-BR": "Montanha Púrpura ou museu de Nanquim; noite junto ao rio.",
-    "ru-RU": "Пурпурная гора или музей Нанкина; вечер у реки."
+  "context": {
+   "pt-BR": "O aeroporto de Istambul é um dos maiores hubs entre Europa e Ásia.",
+   "ru-RU": "Аэропорт Стамбула — один из крупнейших хабов между Европой и Азией.",
+   "en": "Istanbul Airport is one of the largest hubs between Europe and Asia."
   },
-  {
-    "date": "2027-02-22",
-    "stay_id": "S04",
-    "status": "recommended_conditional",
-    "pt-BR": "Manhã livre; voo para Zhangjiajie pendente, check-in Shile Minsu.",
-    "ru-RU": "Свободное утро; перелёт в Чжанцзяцзе ещё не куплен, заселение в Shile Minsu."
+  "logistics": {
+   "pt-BR": "Bagagem: 20 kg despachados, 8 kg de mão, 4 kg de item pessoal. Istambul é só conexão (110 min, sem sair do aeroporto).",
+   "ru-RU": "Багаж: 20 кг в багаж, 8 кг ручная кладь, 4 кг личная вещь. Стамбул — только пересадка (110 мин, не выходя из аэропорта).",
+   "en": "Baggage: 20 kg checked, 8 kg cabin, 4 kg personal item. Istanbul is a connection only (110 min airside)."
   },
-  {
-    "date": "2027-02-23",
-    "stay_id": "S04",
-    "status": "recommended",
-    "pt-BR": "Wulingyuan: Yuanjiajie, elevador Bailong e mirantes; reservar transporte e ingressos.",
-    "ru-RU": "Улинъюань: Юаньцзяцзе, лифт Байлун и смотровые площадки; заранее организовать транспорт и билеты."
+  "weather_alternative": {
+   "pt-BR": "Neve em Budapeste ou Istambul pode atrasar o primeiro voo; acompanhar o status do voo.",
+   "ru-RU": "Снег в Будапеште или Стамбуле может задержать первый рейс; следить за статусом рейса.",
+   "en": "Snow in Budapest or Istanbul can delay the first flight; watch the flight status."
   },
-  {
-    "date": "2027-02-24",
-    "stay_id": "S04",
-    "status": "recommended",
-    "pt-BR": "Tianmen: teleférico e Portão do Céu, conforme clima; alternativa segundo dia Avatar.",
-    "ru-RU": "Тяньмэнь: канатная дорога и Небесные врата по погоде; альтернатива — второй день в горах Аватара."
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-02-15",
+  "stay_id": "S02",
+  "status": "recommended_conditional",
+  "pt-BR": "Chegada às 05:10 (TK196); imigração e noite extra em Pequim ainda a reservar; passeio leve.",
+  "ru-RU": "Прилёт в 05:10 (TK196); паспортный контроль, дополнительная ночь в Пекине ещё не забронирована; лёгкая прогулка.",
+  "en": "05:10 arrival (TK196); immigration, the extra Beijing night still to book; easy walk.",
+  "chapter": "celestial",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Imigração no PEK, chip/eSIM e carteiras no celular (Alipay/WeChat); seguir para a hospedagem da primeira noite (a reservar) e guardar a mala.",
+    "ru-RU": "Паспортный контроль в PEK, сим-карта/eSIM и кошельки в телефоне (Alipay/WeChat); в жильё на первую ночь (ещё не забронировано), оставить вещи.",
+    "en": "Immigration at PEK, SIM/eSIM and phone wallets (Alipay/WeChat); head to the first-night lodging (still to book) and leave the bag."
+   },
+   "afternoon": {
+    "pt-BR": "Descanso; à tarde, Templo do Céu ou o parque Ritan, sem pressa.",
+    "ru-RU": "Отдых; днём — Храм Неба или парк Житань, без спешки.",
+    "en": "Rest; in the afternoon, the Temple of Heaven or Ritan Park at an easy pace."
+   },
+   "evening": {
+    "pt-BR": "Jantar simples perto do hotel; dormir cedo para recuperar o fuso.",
+    "ru-RU": "Простой ужин рядом с отелем; лечь пораньше, чтобы перестроиться на часовой пояс.",
+    "en": "Simple dinner near the hotel; early night to recover from the time change."
+   }
   },
-  {
-    "date": "2027-02-25",
-    "stay_id": "S05",
-    "status": "recommended",
-    "pt-BR": "Trem Zhangjiajie West–Furongzhen; aldeia, cachoeira e iluminação noturna.",
-    "ru-RU": "Поезд Чжанцзяцзе-Западный — Фужунчжэнь; деревня, водопад и вечерняя подсветка."
+  "context": {
+   "pt-BR": "Fevereiro de 2027 ainda é período do Ano-Novo Chinês (Festa da Primavera em 6/fev): decorações e movimento extra.",
+   "ru-RU": "Февраль 2027 — ещё время китайского Нового года (Праздник весны 6 февраля): украшения и много людей.",
+   "en": "February 2027 is still Chinese New Year season (Spring Festival on 6 Feb): decorations and extra crowds."
   },
-  {
-    "date": "2027-02-26",
-    "stay_id": "S06",
-    "status": "recommended",
-    "pt-BR": "Trem Furongzhen–Fenghuang Gucheng; pontes e margem do Tuojiang.",
-    "ru-RU": "Поезд Фужунчжэнь — Фэнхуан; мосты и набережная реки Тоцзян."
+  "logistics": {
+   "pt-BR": "Chegada às 05:10: o check-in padrão costuma ser à tarde — combinar early check-in ou day-use com a hospedagem. Airport Express ou táxi oficial até o centro.",
+   "ru-RU": "Прилёт в 05:10: заселение обычно днём — договориться о раннем заезде или дневном номере. Airport Express или официальное такси в центр.",
+   "en": "05:10 arrival: standard check-in is usually in the afternoon — arrange early check-in or day-use. Airport Express or the official taxi rank into town."
   },
-  {
-    "date": "2027-02-27",
-    "stay_id": "S06",
-    "status": "recommended",
-    "pt-BR": "Cidade antiga, casas sobre pilares, cultura Miao e tarde livre à beira-rio.",
-    "ru-RU": "Старый город, дома на сваях, культура мяо и свободное время у реки."
+  "weather_alternative": {
+   "pt-BR": "Frio seco (abaixo de zero de manhã): com vento forte, trocar o parque por um museu aquecido.",
+   "ru-RU": "Сухой мороз (утром ниже нуля): при сильном ветре парк заменить тёплым музеем.",
+   "en": "Dry cold (below zero in the morning): in strong wind, swap the park for a heated museum."
   },
-  {
-    "date": "2027-02-28",
-    "stay_id": "S07",
-    "status": "recommended",
-    "pt-BR": "Trem para Guilin North (D3967 preferido se confirmado); traslado a Yangshuo.",
-    "ru-RU": "Поезд до Гуйлинь-Северный (предпочтительно D3967 при подтверждении); трансфер в Яншо."
+  "bookings": [
+   {
+    "id": "B_BJ_TEMPLE_OF_HEAVEN",
+    "optional": true,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Templo do Céu",
+     "ru-RU": "Храм Неба",
+     "en": "Temple of Heaven"
+    },
+    "rule": "real-name online tickets; verify"
+   }
+  ],
+  "optional": [
+   {
+    "pt-BR": "Templo do Céu ao entardecer.",
+    "ru-RU": "Храм Неба на закате.",
+    "en": "Temple of Heaven at dusk."
+   }
+  ]
+ },
+ {
+  "date": "2027-02-16",
+  "stay_id": "S02",
+  "status": "recommended",
+  "pt-BR": "Check-in Anjia; Chaoyangmen, hutongs e jantar; encontro conforme chegada de Dmitriy.",
+  "ru-RU": "Заселение в Anjia; Чаоянмэнь, хутуны и ужин; встреча по фактическому прибытию Дмитрия.",
+  "chapter": "celestial",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Mudança para o Anjia (reserva confirmada 16–19/fev) perto de Chaoyangmen.",
+    "ru-RU": "Переезд в Anjia (бронь подтверждена на 16–19 февраля) у Чаоянмэнь.",
+    "en": "Move to the Anjia (confirmed booking 16–19 Feb) near Chaoyangmen."
+   },
+   "afternoon": {
+    "pt-BR": "Hutongs de Dongcheng a pé: Nanluoguxiang cedo, depois becos mais calmos ao redor.",
+    "ru-RU": "Пешком по хутунам Дунчэна: Наньлогусян пораньше, затем тихие переулки рядом.",
+    "en": "Dongcheng hutongs on foot: Nanluoguxiang early, then the quieter lanes around it."
+   },
+   "evening": {
+    "pt-BR": "Encontro com Dmitriy conforme a chegada dele (ainda não confirmada); jantar de pato laqueado.",
+    "ru-RU": "Встреча с Дмитрием по его прилёту (ещё не подтверждён); ужин — утка по-пекински.",
+    "en": "Meet Dmitriy depending on his arrival (not confirmed yet); Peking duck dinner."
+   }
   },
-  {
-    "date": "2027-03-01",
-    "stay_id": "S07",
-    "status": "recommended",
-    "pt-BR": "Rio Yulong, paisagens cársticas e Xingping se houver tempo; jangada conforme condições.",
-    "ru-RU": "Река Юйлун, карстовые пейзажи и Синпин при наличии времени; сплав по условиям."
+  "context": {
+   "pt-BR": "Os hutongs são becos residenciais com casas de pátio (siheyuan), parte viva da Pequim imperial.",
+   "ru-RU": "Хутуны — жилые переулки с домами-двориками (сыхэюань), живая часть императорского Пекина.",
+   "en": "Hutongs are residential lanes of courtyard houses (siheyuan), a living part of imperial Beijing."
   },
-  {
-    "date": "2027-03-02",
-    "stay_id": "S08",
-    "status": "recommended",
-    "pt-BR": "Traslado à estação Yangshuo em Xingping; trem a Guangzhou South; jantar cantonês.",
-    "ru-RU": "Трансфер на станцию Яншо в Синпине; поезд до Гуанчжоу-Южный; кантонский ужин."
+  "logistics": {
+   "pt-BR": "Metrô Chaoyangmen (linhas 2 e 6); Sanlitun fica perto.",
+   "ru-RU": "Метро Чаоянмэнь (линии 2 и 6); рядом Санлитунь.",
+   "en": "Chaoyangmen metro (lines 2 and 6); Sanlitun is close."
   },
-  {
-    "date": "2027-03-03",
-    "stay_id": "S08",
-    "status": "recommended",
-    "pt-BR": "Conghua: jardim de cerejeiras Tianshi se floração confirmada; alternativa parques urbanos.",
-    "ru-RU": "Цунхуа: сад сакуры Тяньши при подтверждённом цветении; альтернатива — городские парки."
+  "weather_alternative": {
+   "pt-BR": "Muito frio: alternar trechos a pé com casas de chá aquecidas.",
+   "ru-RU": "Очень холодно: чередовать прогулку с тёплыми чайными.",
+   "en": "Very cold: alternate walking stretches with heated tea houses."
   },
-  {
-    "date": "2027-03-04",
-    "stay_id": "S08",
-    "status": "recommended",
-    "pt-BR": "Canton Tower, Zhujiang New Town e arquitetura contemporânea; passeio no Rio das Pérolas.",
-    "ru-RU": "Кантонская башня, Чжуцзян-Нью-Таун и современная архитектура; прогулка у Жемчужной реки."
+  "bookings": [],
+  "optional": [
+   {
+    "pt-BR": "Torre do Tambor e do Sino.",
+    "ru-RU": "Барабанная и Колокольная башни.",
+    "en": "Drum and Bell Towers."
+   }
+  ]
+ },
+ {
+  "date": "2027-02-17",
+  "stay_id": "S02",
+  "status": "recommended",
+  "pt-BR": "Cidade Proibida e parque Jingshan; reservar entradas previamente.",
+  "ru-RU": "Запретный город и парк Цзиншань; заранее оформить входные билеты.",
+  "chapter": "celestial",
+  "effort": "high",
+  "plan": {
+   "morning": {
+    "pt-BR": "Cidade Proibida pela Porta Meridiana, com entrada reservada; reservar 3–4 h.",
+    "ru-RU": "Запретный город через ворота Умэнь по заранее забронированному билету; заложить 3–4 часа.",
+    "en": "Forbidden City through the Meridian Gate with a booked entry; allow 3–4 hours."
+   },
+   "afternoon": {
+    "pt-BR": "Saída pelo norte e subida ao parque Jingshan para a vista sobre os telhados dourados.",
+    "ru-RU": "Выход через северные ворота и подъём на холм Цзиншань ради вида на золотые крыши.",
+    "en": "Exit north and climb Jingshan Park for the view over the golden roofs."
+   },
+   "evening": {
+    "pt-BR": "Parque Beihai ou Houhai iluminado; jantar perto dos lagos.",
+    "ru-RU": "Парк Бэйхай или освещённый Хоухай; ужин у озёр.",
+    "en": "Beihai Park or lit Houhai; dinner by the lakes."
+   }
   },
-  {
-    "date": "2027-03-05",
-    "stay_id": "S09",
-    "status": "recommended",
-    "pt-BR": "Trem Guangzhou South–Shenzhen North; check-in e Futian.",
-    "ru-RU": "Поезд Гуанчжоу-Южный — Шэньчжэнь-Северный; заселение и район Футянь."
+  "context": {
+   "pt-BR": "Residência de 24 imperadores Ming e Qing por quase 500 anos; hoje Museu do Palácio.",
+   "ru-RU": "Резиденция 24 императоров Мин и Цин почти 500 лет; сегодня Музей Гугун.",
+   "en": "Home to 24 Ming and Qing emperors for almost 500 years; today the Palace Museum."
   },
-  {
-    "date": "2027-03-06",
-    "stay_id": "S09",
-    "status": "recommended",
-    "pt-BR": "Huaqiangbei: mercados de eletrônicos e tecnologia.",
-    "ru-RU": "Хуацянбэй: рынки электроники и технологий."
+  "logistics": {
+   "pt-BR": "Entrada nominal com passaporte e reserva antecipada; o museu costuma fechar às segundas (17/fev é quarta). Confirmar no site oficial.",
+   "ru-RU": "Именной билет по паспорту и предварительная бронь; музей обычно закрыт по понедельникам (17 февраля — среда). Проверить на официальном сайте.",
+   "en": "Named entry with passport and advance booking; the museum usually closes on Mondays (17 Feb is a Wednesday). Confirm on the official site."
   },
-  {
-    "date": "2027-03-07",
-    "stay_id": "S09",
-    "status": "recommended",
-    "pt-BR": "Parques, museu ou spa; dia flexível para compras e descanso.",
-    "ru-RU": "Парки, музей или спа; гибкий день для покупок и отдыха."
+  "weather_alternative": {
+   "pt-BR": "Pátios abertos e gelados: roupa térmica; com neve, a vista do Jingshan fica ainda mais bonita, mas escorregadia.",
+   "ru-RU": "Открытые ледяные дворы: термобельё; в снег вид с Цзиншаня ещё красивее, но скользко.",
+   "en": "Open, icy courtyards: thermal layers; in snow the Jingshan view is lovelier but slippery."
   },
-  {
-    "date": "2027-03-08",
-    "stay_id": "S10",
-    "status": "recommended_conditional",
-    "pt-BR": "Voo ou trem para Xangai, ainda não comprado; passeio curto pelo Bund.",
-    "ru-RU": "Перелёт или поезд в Шанхай, билет ещё не куплен; короткая прогулка по набережной Вайтань."
+  "bookings": [
+   {
+    "id": "B_BJ_FORBIDDEN_CITY",
+    "optional": false,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Cidade Proibida (entrada nominal)",
+     "ru-RU": "Запретный город (именной билет)",
+     "en": "Forbidden City (named entry)"
+    },
+    "rule": "advance real-name reservation; release window and Monday closure to verify on the official site"
+   }
+  ],
+  "optional": [
+   {
+    "pt-BR": "Galeria do Tesouro (ingresso à parte).",
+    "ru-RU": "Сокровищница (отдельный билет).",
+    "en": "Treasure Gallery (separate ticket)."
+   }
+  ]
+ },
+ {
+  "date": "2027-02-18",
+  "stay_id": "S02",
+  "status": "recommended",
+  "pt-BR": "Grande Muralha em Mutianyu; alternativa urbana se clima ruim.",
+  "ru-RU": "Великая Китайская стена в Мутяньюй; при плохой погоде — прогулки по городу.",
+  "chapter": "celestial",
+  "effort": "high",
+  "plan": {
+   "morning": {
+    "pt-BR": "Saída cedo para a Grande Muralha em Mutianyu (cerca de 1,5–2 h de estrada).",
+    "ru-RU": "Ранний выезд к Великой стене в Мутяньюй (около 1,5–2 часов дороги).",
+    "en": "Early departure to the Great Wall at Mutianyu (about 1.5–2 h by road)."
+   },
+   "afternoon": {
+    "pt-BR": "Teleférico ou cadeirinha até as torres restauradas; descida de tobogã se estiver operando.",
+    "ru-RU": "Канатная дорога или кресельный подъёмник к отреставрированным башням; спуск на тобоггане, если работает.",
+    "en": "Cable car or chairlift up to the restored towers; toboggan down if it is running."
+   },
+   "evening": {
+    "pt-BR": "Volta a Pequim e jantar de hot pot; noite tranquila.",
+    "ru-RU": "Возвращение в Пекин и ужин хого; спокойный вечер.",
+    "en": "Back to Beijing and a hot-pot dinner; quiet evening."
+   }
   },
-  {
-    "date": "2027-03-09",
-    "stay_id": "S10",
-    "status": "recommended",
-    "pt-BR": "Bund, Pudong e mirante panorâmico.",
-    "ru-RU": "Вайтань, Пудун и панорамная смотровая площадка."
+  "context": {
+   "pt-BR": "Mutianyu é um trecho Ming restaurado, menos lotado que Badaling e com vistas de montanha.",
+   "ru-RU": "Мутяньюй — отреставрированный участок эпохи Мин, менее людный, чем Бадалин, с горными видами.",
+   "en": "Mutianyu is a restored Ming section, less crowded than Badaling, with mountain views."
   },
-  {
-    "date": "2027-03-10",
-    "stay_id": "S10",
-    "status": "recommended",
-    "pt-BR": "Jardim Yu e cidade antiga; chá e gastronomia.",
-    "ru-RU": "Сад Юй и старый город; чай и местная кухня."
+  "logistics": {
+   "pt-BR": "Carro com motorista ou ônibus turístico; ingresso e teleférico com regras a verificar.",
+   "ru-RU": "Машина с водителем или туристический автобус; правила билетов и канатки уточнить.",
+   "en": "Car with driver or tour bus; ticket and cable-car rules to verify."
   },
-  {
-    "date": "2027-03-11",
-    "stay_id": "S10",
-    "status": "recommended",
-    "pt-BR": "Antiga concessão francesa, cafés e ruas arborizadas.",
-    "ru-RU": "Бывшая Французская концессия, кафе и зелёные улицы."
+  "weather_alternative": {
+   "pt-BR": "Neve, gelo ou vento forte fecham trechos: alternativa urbana — Palácio de Verão ou Museu Nacional.",
+   "ru-RU": "Снег, лёд или сильный ветер закрывают участки: альтернатива в городе — Летний дворец или Национальный музей.",
+   "en": "Snow, ice or strong wind close sections: city alternative — the Summer Palace or the National Museum."
   },
-  {
-    "date": "2027-03-12",
-    "stay_id": "S10",
-    "status": "recommended",
-    "pt-BR": "Museu ou distrito de arte; tempo livre.",
-    "ru-RU": "Музей или арт-квартал; свободное время."
+  "bookings": [
+   {
+    "id": "B_BJ_MUTIANYU",
+    "optional": false,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Mutianyu: ingresso e transporte",
+     "ru-RU": "Мутяньюй: билет и транспорт",
+     "en": "Mutianyu: ticket and transport"
+    },
+    "rule": "verify ticket, cable car and transport operation for the date"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-02-19",
+  "stay_id": "S03",
+  "status": "recommended",
+  "pt-BR": "Trem Pequim Sul–Nanquim Sul; Shiguang; Xinjiekou e passeio leve.",
+  "ru-RU": "Поезд Пекин-Южный — Нанкин-Южный; Shiguang; Синьцзекоу и прогулка.",
+  "chapter": "lanterns",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Check-out do Anjia; trem Pequim Sul → Nanquim Sul (cerca de 3–4,5 h, compra quando a venda abrir em 5/fev).",
+    "ru-RU": "Выезд из Anjia; поезд Пекин-Южный → Нанкин-Южный (около 3–4,5 ч, продажа откроется 5 февраля).",
+    "en": "Check out of the Anjia; train Beijing South → Nanjing South (about 3–4.5 h, on sale from 5 Feb)."
+   },
+   "afternoon": {
+    "pt-BR": "Check-in no Shiguang Blue Whale; Xinjiekou a pé.",
+    "ru-RU": "Заселение в Shiguang Blue Whale; прогулка по Синьцзекоу.",
+    "en": "Check in at the Shiguang Blue Whale; walk around Xinjiekou."
+   },
+   "evening": {
+    "pt-BR": "Jantar de pato salgado de Nanquim; passeio curto.",
+    "ru-RU": "Ужин: нанкинская солёная утка; короткая прогулка.",
+    "en": "Dinner of Nanjing salted duck; short stroll."
+   }
   },
-  {
-    "date": "2027-03-13",
-    "stay_id": "S10",
-    "status": "recommended",
-    "pt-BR": "Spa e descanso, se desejado; preparar celebração.",
-    "ru-RU": "Спа и отдых по желанию; подготовка к празднику."
+  "context": {
+   "pt-BR": "Nanquim foi capital de seis dinastias e da República da China; a muralha Ming ainda cerca a cidade.",
+   "ru-RU": "Нанкин был столицей шести династий и Китайской Республики; городская стена Мин всё ещё окружает город.",
+   "en": "Nanjing was capital of six dynasties and of the Republic of China; the Ming wall still rings the city."
   },
-  {
-    "date": "2027-03-14",
-    "stay_id": "S10",
-    "status": "recommended",
-    "pt-BR": "Aniversário de Helen: jantar especial e vista do skyline; reserva pendente.",
-    "ru-RU": "День рождения Хелен: особенный ужин и вид на небоскрёбы; бронирование ещё впереди."
+  "logistics": {
+   "pt-BR": "Chegar à estação Pequim Sul com 45 min de folga (segurança e passaporte). Bilhete só depois da abertura (T−14).",
+   "ru-RU": "Быть на вокзале Пекин-Южный за 45 минут (досмотр и паспорт). Билет — только после открытия продаж (T−14).",
+   "en": "Be at Beijing South 45 min early (security and passport). Ticket only after sales open (T−14)."
   },
-  {
-    "date": "2027-03-15",
-    "stay_id": "S10",
-    "status": "recommended",
-    "pt-BR": "Dia livre, compras finais e preparação para a Rússia.",
-    "ru-RU": "Свободный день, последние покупки и подготовка к России."
+  "weather_alternative": {
+   "pt-BR": "Trem não depende do clima; em Nanquim chuvoso, trocar a caminhada por um shopping coberto.",
+   "ru-RU": "Поезд от погоды не зависит; в дождливом Нанкине — крытый торговый центр вместо прогулки.",
+   "en": "The train is weather-proof; in rainy Nanjing, swap the walk for a covered mall."
   },
-  {
-    "date": "2027-03-16",
-    "stay_id": "S11",
-    "status": "recommended_conditional",
-    "pt-BR": "Voo para Moscou pendente; ajustar chegada, encontro e hospedagem.",
-    "ru-RU": "Перелёт в Москву ещё не куплен; уточнить прибытие, встречу и проживание."
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-02-20",
+  "stay_id": "S03",
+  "status": "recommended",
+  "pt-BR": "Troca para Bolanting; Templo de Confúcio, Laomendong e Festival das Lanternas no Qinhuai.",
+  "ru-RU": "Переезд в Bolanting; храм Конфуция, Лаомэньдун и Праздник фонарей на реке Циньхуай.",
+  "chapter": "lanterns",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Mudança para o Bolanting Yinzhu (confirmado, à beira do Qinhuai); Templo de Confúcio.",
+    "ru-RU": "Переезд в Bolanting Yinzhu (подтверждено, у реки Циньхуай); Храм Конфуция.",
+    "en": "Move to the Bolanting Yinzhu (confirmed, on the Qinhuai); Confucius Temple."
+   },
+   "afternoon": {
+    "pt-BR": "Laomendong e muralha perto do Portão Zhonghua; descanso antes da noite.",
+    "ru-RU": "Лаомэньдун и стена у ворот Чжунхуа; отдых перед вечером.",
+    "en": "Laomendong and the wall near Zhonghua Gate; rest before the evening."
+   },
+   "evening": {
+    "pt-BR": "Festival das Lanternas no Qinhuai (15º dia do ano lunar): programação ainda não verificada.",
+    "ru-RU": "Праздник фонарей на Циньхуай (15-й день лунного года): программа ещё не проверена.",
+    "en": "Lantern Festival on the Qinhuai (15th day of the lunar year): programme not verified yet."
+   }
   },
-  {
-    "date": "2027-03-17",
-    "stay_id": "S11",
-    "status": "recommended",
-    "pt-BR": "Praça Vermelha, GUM e região do Kremlin, conforme acesso.",
-    "ru-RU": "Красная площадь, ГУМ и окрестности Кремля при доступности."
+  "context": {
+   "pt-BR": "A feira de lanternas do Qinhuai é uma tradição de séculos; o festival encerra a temporada do Ano-Novo.",
+   "ru-RU": "Ярмарка фонарей на Циньхуай — многовековая традиция; праздник завершает новогодний сезон.",
+   "en": "The Qinhuai lantern fair is centuries old; the festival closes the New Year season."
   },
-  {
-    "date": "2027-03-18",
-    "stay_id": "S11",
-    "status": "recommended",
-    "pt-BR": "Metrô histórico e museu ou passeio urbano.",
-    "ru-RU": "Историческое метро и музей или прогулка по городу."
+  "logistics": {
+   "pt-BR": "Multidões grandes: combinar ponto de encontro, celular carregado e possível controle de acesso.",
+   "ru-RU": "Очень много людей: договориться о месте встречи, зарядить телефон, возможен контроль доступа.",
+   "en": "Very large crowds: agree a meeting point, charge phones, expect possible access control."
   },
-  {
-    "date": "2027-03-19",
-    "stay_id": "S11",
-    "status": "recommended_conditional",
-    "pt-BR": "National com vista do Kremlin: desejo especial, possível presente de Dmitriy, não reservado.",
-    "ru-RU": "National с видом на Кремль: особенное желание Хелен, возможный подарок Дмитрия, пока не забронирован."
+  "weather_alternative": {
+   "pt-BR": "Com chuva, ver as lanternas cedo e voltar ao hotel à beira-rio para a vista da varanda.",
+   "ru-RU": "В дождь — посмотреть фонари пораньше и вернуться в отель на реке ради вида с балкона.",
+   "en": "In rain, see the lanterns early and enjoy the view from the riverside hotel balcony."
   },
-  {
-    "date": "2027-03-20",
-    "stay_id": "S11",
-    "status": "recommended_conditional",
-    "pt-BR": "Café da manhã especial se National confirmado; restante da estadia flexível.",
-    "ru-RU": "Особенный завтрак при подтверждении National; дальнейшее пребывание гибкое."
+  "bookings": [
+   {
+    "id": "B_NJ_LANTERN",
+    "optional": false,
+    "advance_booking": false,
+    "label": {
+     "pt-BR": "Festival das Lanternas do Qinhuai",
+     "ru-RU": "Праздник фонарей Циньхуай",
+     "en": "Qinhuai Lantern Festival"
+    },
+    "rule": "programme, ticketed zones and crowd controls unverified"
+   }
+  ],
+  "optional": [
+   {
+    "pt-BR": "Passeio de barco no Qinhuai (sujeito à lotação).",
+    "ru-RU": "Прогулка на лодке по Циньхуай (при наличии мест).",
+    "en": "Qinhuai boat ride (subject to capacity)."
+   }
+  ]
+ },
+ {
+  "date": "2027-02-21",
+  "stay_id": "S03",
+  "status": "recommended",
+  "pt-BR": "Montanha Púrpura ou museu de Nanquim; noite junto ao rio.",
+  "ru-RU": "Пурпурная гора или музей Нанкина; вечер у реки.",
+  "chapter": "lanterns",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Montanha Púrpura: Mausoléu de Sun Yat-sen ou túmulo Ming Xiaoling.",
+    "ru-RU": "Пурпурная гора: мавзолей Сунь Ятсена или гробница Мин Сяолин.",
+    "en": "Purple Mountain: Sun Yat-sen Mausoleum or the Ming Xiaoling tomb."
+   },
+   "afternoon": {
+    "pt-BR": "Museu de Nanquim (alternativa coberta) ou Memorial do Massacre de Nanquim, com tempo para reflexão.",
+    "ru-RU": "Нанкинский музей (крытая альтернатива) или Мемориал жертв Нанкинской резни, с временем для осмысления.",
+    "en": "Nanjing Museum (indoor alternative) or the Nanjing Massacre Memorial, with time to reflect."
+   },
+   "evening": {
+    "pt-BR": "Última noite junto ao rio; preparar a mala para o voo a Zhangjiajie.",
+    "ru-RU": "Последний вечер у реки; собрать вещи к рейсу в Чжанцзяцзе.",
+    "en": "Last evening by the river; pack for the Zhangjiajie flight."
+   }
   },
-  {
-    "date": "2027-03-21",
-    "stay_id": "S11",
-    "status": "recommended_conditional",
-    "pt-BR": "Dia flexível em Moscou ou retorno conforme voo confirmado.",
-    "ru-RU": "Гибкий день в Москве или возвращение по подтверждённому рейсу."
+  "context": {
+   "pt-BR": "O Mausoléu de Sun Yat-sen homenageia o fundador da China republicana.",
+   "ru-RU": "Мавзолей Сунь Ятсена посвящён основателю республиканского Китая.",
+   "en": "The Sun Yat-sen Mausoleum honours the founder of republican China."
   },
-  {
-    "date": "2027-03-22",
-    "stay_id": "S11",
-    "status": "recommended_conditional",
-    "pt-BR": "Reserva de tempo para Moscou ou trânsito para Madri.",
-    "ru-RU": "Резерв времени для Москвы или перелёта в Мадрид."
+  "logistics": {
+   "pt-BR": "Museus e memoriais costumam exigir reserva gratuita e passaporte; horários a verificar.",
+   "ru-RU": "Музеи и мемориалы обычно требуют бесплатной брони и паспорта; часы уточнить.",
+   "en": "Museums and memorials usually need a free booking and passport; hours to verify."
   },
-  {
-    "date": "2027-03-23",
-    "stay_id": "S12",
-    "status": "recommended_conditional",
+  "weather_alternative": {
+   "pt-BR": "Chuva: Museu de Nanquim o dia todo.",
+   "ru-RU": "Дождь: весь день в Нанкинском музее.",
+   "en": "Rain: the Nanjing Museum all day."
+  },
+  "bookings": [
+   {
+    "id": "B_NJ_MUSEUM",
+    "optional": true,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Museu de Nanquim",
+     "ru-RU": "Нанкинский музей",
+     "en": "Nanjing Museum"
+    },
+    "rule": "free timed reservation with passport; verify"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-02-22",
+  "stay_id": "S04",
+  "status": "recommended_conditional",
+  "pt-BR": "Saída do Bolanting; voo Nanquim → Zhangjiajie ainda a comprar (prioridade máxima); check-in no Shile Minsu.",
+  "ru-RU": "Выезд из Bolanting; рейс Нанкин → Чжанцзяцзе ещё не куплен (высший приоритет); заселение в Shile Minsu.",
+  "en": "Leave the Bolanting; Nanjing → Zhangjiajie flight still to buy (top priority); check in at Shile Minsu.",
+  "chapter": "mountains",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Check-out do Bolanting; manhã livre no Qinhuai.",
+    "ru-RU": "Выезд из Bolanting; свободное утро на Циньхуай.",
+    "en": "Check out of the Bolanting; free morning on the Qinhuai."
+   },
+   "afternoon": {
+    "pt-BR": "Voo NKG → DYG (referência histórica 17:40–19:40, não reservado); táxi até Yongding.",
+    "ru-RU": "Рейс NKG → DYG (историческая справка 17:40–19:40, не куплен); такси до Юндина.",
+    "en": "Flight NKG → DYG (historical reference 17:40–19:40, not booked); taxi to Yongding."
+   },
+   "evening": {
+    "pt-BR": "Check-in no Shile Minsu, a 290 m do teleférico de Tianmen; jantar Tujia simples.",
+    "ru-RU": "Заселение в Shile Minsu, в 290 м от канатной дороги Тяньмэнь; простой ужин тусцзя.",
+    "en": "Check in at Shile Minsu, 290 m from the Tianmen cableway; simple Tujia dinner."
+   }
+  },
+  "context": {
+   "pt-BR": "Zhangjiajie é terra dos povos Tujia e Bai; os pináculos de arenito inspiraram as montanhas de 'Avatar'.",
+   "ru-RU": "Чжанцзяцзе — земля народов туцзя и бай; песчаниковые столбы вдохновили горы «Аватара».",
+   "en": "Zhangjiajie is home to the Tujia and Bai peoples; its sandstone pillars inspired the mountains of 'Avatar'."
+  },
+  "logistics": {
+   "pt-BR": "Voo dentro da alta demanda pós-Ano-Novo e com poucas opções diretas: comprar agora. Shile 22–25/fev já confirmado.",
+   "ru-RU": "Рейс в период высокого спроса после Нового года и с немногими прямыми вариантами: купить сейчас. Shile 22–25 февраля уже подтверждён.",
+   "en": "Flight in the post-New-Year peak with few nonstop options: buy now. Shile 22–25 Feb is already confirmed."
+  },
+  "weather_alternative": {
+   "pt-BR": "Neblina em Zhangjiajie pode atrasar pousos: ter o contato do hotel para chegada tardia.",
+   "ru-RU": "Туман в Чжанцзяцзе может задержать посадку: иметь контакт отеля на случай позднего приезда.",
+   "en": "Fog at Zhangjiajie can delay landings: keep the hotel's contact for a late arrival."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-02-23",
+  "stay_id": "S04",
+  "status": "recommended",
+  "pt-BR": "Wulingyuan: Yuanjiajie, elevador Bailong e mirantes; reservar transporte e ingressos.",
+  "ru-RU": "Улинъюань: Юаньцзяцзе, лифт Байлун и смотровые площадки; заранее организовать транспорт и билеты.",
+  "chapter": "mountains",
+  "effort": "high",
+  "plan": {
+   "morning": {
+    "pt-BR": "Parque Florestal de Wulingyuan: Yuanjiajie e os pilares 'Hallelujah'.",
+    "ru-RU": "Лесной парк Улинъюань: Юаньцзяцзе и столбы «Аллилуйя».",
+    "en": "Wulingyuan Forest Park: Yuanjiajie and the 'Hallelujah' pillars."
+   },
+   "afternoon": {
+    "pt-BR": "Elevador Bailong e mirantes; descida pelo riacho Golden Whip se houver energia.",
+    "ru-RU": "Лифт Байлун и смотровые площадки; спуск вдоль ручья Золотой Хлыст, если хватит сил.",
+    "en": "Bailong Elevator and viewpoints; down along Golden Whip Stream if energy allows."
+   },
+   "evening": {
+    "pt-BR": "Volta a Yongding; massagem nos pés e jantar.",
+    "ru-RU": "Возвращение в Юндин; массаж ног и ужин.",
+    "en": "Back to Yongding; foot massage and dinner."
+   }
+  },
+  "context": {
+   "pt-BR": "Wulingyuan é Patrimônio Mundial da UNESCO, com mais de 3.000 pilares de quartzo-arenito.",
+   "ru-RU": "Улинъюань — объект ЮНЕСКО с более чем 3000 кварцево-песчаниковых столбов.",
+   "en": "Wulingyuan is a UNESCO World Heritage site with over 3,000 quartz-sandstone pillars."
+  },
+  "logistics": {
+   "pt-BR": "Ingresso de vários dias com biometria e ônibus internos; elevador e teleféricos à parte. Tudo a verificar.",
+   "ru-RU": "Многодневный билет с биометрией и внутренние автобусы; лифт и канатки отдельно. Всё уточнить.",
+   "en": "Multi-day ticket with biometrics and park buses; elevator and cableways extra. All to verify."
+  },
+  "weather_alternative": {
+   "pt-BR": "Neblina densa ou gelo: preferir o Grand Canyon de vidro ou o museu local; mirantes podem fechar.",
+   "ru-RU": "Густой туман или лёд: стеклянный Гранд-каньон или местный музей; площадки могут закрыть.",
+   "en": "Thick fog or ice: prefer the glass Grand Canyon or the local museum; viewpoints may close."
+  },
+  "bookings": [
+   {
+    "id": "B_ZJJ_WULINGYUAN",
+    "optional": false,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Wulingyuan: ingresso, elevador e ônibus",
+     "ru-RU": "Улинъюань: билет, лифт и автобусы",
+     "en": "Wulingyuan: ticket, elevator and buses"
+    },
+    "rule": "verify ticket validity days, biometric entry and elevator operation"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-02-24",
+  "stay_id": "S04",
+  "status": "recommended",
+  "pt-BR": "Tianmen: teleférico e Portão do Céu, conforme clima; alternativa segundo dia Avatar.",
+  "ru-RU": "Тяньмэнь: канатная дорога и Небесные врата по погоде; альтернатива — второй день в горах Аватара.",
+  "chapter": "mountains",
+  "effort": "high",
+  "plan": {
+   "morning": {
+    "pt-BR": "Teleférico de Tianmen (sai perto do hotel) até a montanha; trilhas no penhasco.",
+    "ru-RU": "Канатная дорога Тяньмэнь (рядом с отелем) на гору; тропы по скалам.",
+    "en": "Tianmen cableway (next to the hotel) up the mountain; cliff walkways."
+   },
+   "afternoon": {
+    "pt-BR": "Portão do Céu pelas escadas rolantes internas ou pelos 999 degraus; descida de ônibus pela estrada das 99 curvas.",
+    "ru-RU": "Небесные врата по внутренним эскалаторам или по 999 ступеням; спуск на автобусе по дороге 99 поворотов.",
+    "en": "Heaven's Gate by the inner escalators or the 999 steps; bus down the 99-bend road."
+   },
+   "evening": {
+    "pt-BR": "Noite livre; preparar a mudança para Furong.",
+    "ru-RU": "Свободный вечер; подготовка к переезду в Фужун.",
+    "en": "Free evening; prepare the move to Furong."
+   }
+  },
+  "context": {
+   "pt-BR": "O Portão do Céu é um arco natural de 131 m na rocha da montanha Tianmen.",
+   "ru-RU": "Небесные врата — природная арка высотой 131 м в скале горы Тяньмэнь.",
+   "en": "Heaven's Gate is a 131 m natural arch in the rock of Tianmen Mountain."
+  },
+  "logistics": {
+   "pt-BR": "Bilhetes com rota e horário (linhas A/B/C) — verificar qual inclui teleférico na subida.",
+   "ru-RU": "Билеты с маршрутом и временем (линии A/B/C) — проверить, какая включает канатку на подъём.",
+   "en": "Timed route tickets (lines A/B/C) — verify which includes the cableway up."
+  },
+  "weather_alternative": {
+   "pt-BR": "Com gelo as passarelas de vidro fecham; alternativa: segundo dia em Wulingyuan (vale Avatar).",
+   "ru-RU": "При гололёде стеклянные тропы закрывают; альтернатива — второй день в Улинъюане.",
+   "en": "Ice closes the glass walkways; alternative: a second day in Wulingyuan."
+  },
+  "bookings": [
+   {
+    "id": "B_ZJJ_TIANMEN",
+    "optional": false,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Montanha Tianmen: teleférico e rota",
+     "ru-RU": "Гора Тяньмэнь: канатка и маршрут",
+     "en": "Tianmen Mountain: cableway and route"
+    },
+    "rule": "timed route tickets; verify line and weather closures"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-02-25",
+  "stay_id": "S05",
+  "status": "recommended",
+  "pt-BR": "Trem Zhangjiajie West–Furongzhen; aldeia, cachoeira e iluminação noturna.",
+  "ru-RU": "Поезд Чжанцзяцзе-Западный — Фужунчжэнь; деревня, водопад и вечерняя подсветка.",
+  "chapter": "mountains",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Check-out do Shile; trem Zhangjiajie West → Furongzhen (~23 min; venda abre 11/fev).",
+    "ru-RU": "Выезд из Shile; поезд Чжанцзяцзе-Западный → Фужунчжэнь (~23 мин; продажа с 11 февраля).",
+    "en": "Check out of the Shile; train Zhangjiajie West → Furongzhen (~23 min; on sale from 11 Feb)."
+   },
+   "afternoon": {
+    "pt-BR": "Vila de Furong sobre a cachoeira; ruas de pedra e casas sobre pilares.",
+    "ru-RU": "Деревня Фужун над водопадом; каменные улочки и дома на сваях.",
+    "en": "Furong village above the waterfall; stone lanes and stilt houses."
+   },
+   "evening": {
+    "pt-BR": "Cachoeira iluminada à noite; jantar com tofu de arroz local.",
+    "ru-RU": "Освещённый водопад вечером; ужин с местным рисовым тофу.",
+    "en": "The waterfall lit at night; dinner with local rice tofu."
+   }
+  },
+  "context": {
+   "pt-BR": "Furong (Wangcun) é uma vila Tujia de mais de 2.000 anos, à beira de uma cachoeira de 60 m.",
+   "ru-RU": "Фужун (Ванцунь) — деревня туцзя с более чем 2000-летней историей у 60-метрового водопада.",
+   "en": "Furong (Wangcun) is a Tujia village over 2,000 years old beside a 60 m waterfall."
+  },
+  "logistics": {
+   "pt-BR": "Hospedagem de Furong ainda não escolhida (preferência: vista da cachoeira).",
+   "ru-RU": "Жильё в Фужуне ещё не выбрано (желательно с видом на водопад).",
+   "en": "Furong lodging not chosen yet (waterfall view preferred)."
+  },
+  "weather_alternative": {
+   "pt-BR": "Escadas molhadas com chuva: calçado firme e passeio mais curto.",
+   "ru-RU": "В дождь мокрые ступени: надёжная обувь и короче прогулка.",
+   "en": "Wet steps in rain: sturdy shoes and a shorter walk."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-02-26",
+  "stay_id": "S06",
+  "status": "recommended",
+  "pt-BR": "Trem Furongzhen–Fenghuang Gucheng; pontes e margem do Tuojiang.",
+  "ru-RU": "Поезд Фужунчжэнь — Фэнхуан; мосты и набережная реки Тоцзян.",
+  "chapter": "mountains",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Trem Furongzhen → Fenghuang Gucheng (30–45 min; venda abre 12/fev).",
+    "ru-RU": "Поезд Фужунчжэнь → Фэнхуан-Гучэн (30–45 мин; продажа с 12 февраля).",
+    "en": "Train Furongzhen → Fenghuang Gucheng (30–45 min; on sale from 12 Feb)."
+   },
+   "afternoon": {
+    "pt-BR": "Check-in na pousada de palafitas pré-selecionada; pontes e margem do Tuojiang.",
+    "ru-RU": "Заселение в выбранный гостевой дом на сваях; мосты и берег реки Тоцзян.",
+    "en": "Check in at the shortlisted stilt-house inn; bridges and the Tuojiang banks."
+   },
+   "evening": {
+    "pt-BR": "Cidade antiga iluminada vista da varanda; bares à beira-rio podem ser barulhentos.",
+    "ru-RU": "Освещённый старый город с балкона; бары у реки бывают шумными.",
+    "en": "The lit old town from the balcony; riverside bars can be noisy."
+   }
+  },
+  "context": {
+   "pt-BR": "Fenghuang foi posto de fronteira Qing; terra natal do escritor Shen Congwen.",
+   "ru-RU": "Фэнхуан был пограничным постом эпохи Цин; родина писателя Шэнь Цунвэня.",
+   "en": "Fenghuang was a Qing frontier post; birthplace of the writer Shen Congwen."
+  },
+  "logistics": {
+   "pt-BR": "Pousada pré-selecionada: conferir política de fumo e de cancelamento antes de reservar.",
+   "ru-RU": "Выбранный дом: уточнить правила о курении и отмене перед бронированием.",
+   "en": "Shortlisted inn: check the smoking and cancellation policy before booking."
+  },
+  "weather_alternative": {
+   "pt-BR": "Com chuva, casas de chá e o museu da cidade antiga.",
+   "ru-RU": "В дождь — чайные и музей старого города.",
+   "en": "In rain, tea houses and the old-town museum."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-02-27",
+  "stay_id": "S06",
+  "status": "recommended",
+  "pt-BR": "Cidade antiga, casas sobre pilares, cultura Miao e tarde livre à beira-rio.",
+  "ru-RU": "Старый город, дома на сваях, культура мяо и свободное время у реки.",
+  "chapter": "mountains",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Cidade antiga cedo, antes dos grupos; casas sobre pilares e muralha.",
+    "ru-RU": "Старый город рано утром до групп; дома на сваях и стена.",
+    "en": "The old town early, before the groups; stilt houses and the wall."
+   },
+   "afternoon": {
+    "pt-BR": "Cultura Miao: bordados de prata e aldeias próximas; tarde livre à beira-rio.",
+    "ru-RU": "Культура мяо: серебряная вышивка и соседние деревни; свободный день у реки.",
+    "en": "Miao culture: silver embroidery and nearby villages; free afternoon by the river."
+   },
+   "evening": {
+    "pt-BR": "Barco ou caminhada noturna; descanso.",
+    "ru-RU": "Лодка или вечерняя прогулка; отдых.",
+    "en": "Boat or evening walk; rest."
+   }
+  },
+  "context": {
+   "pt-BR": "Os Miao (Hmong) são conhecidos pelos adornos de prata e pelos bordados.",
+   "ru-RU": "Мяо (хмонги) известны серебряными украшениями и вышивкой.",
+   "en": "The Miao (Hmong) are known for silver ornaments and embroidery."
+  },
+  "logistics": {
+   "pt-BR": "Ingresso combinado da cidade antiga pode ser exigido em alguns pontos: verificar.",
+   "ru-RU": "В некоторых местах может требоваться единый билет старого города: проверить.",
+   "en": "A combined old-town ticket may be required at some sites: verify."
+  },
+  "weather_alternative": {
+   "pt-BR": "Dia flexível: com chuva, ficar nas casas de chá e museus.",
+   "ru-RU": "Гибкий день: в дождь — чайные и музеи.",
+   "en": "Flexible day: in rain, tea houses and museums."
+  },
+  "bookings": [],
+  "optional": [
+   {
+    "pt-BR": "Aldeia Miao de Laodong (passeio de meio dia).",
+    "ru-RU": "Деревня мяо Лаодун (полдня).",
+    "en": "Laodong Miao village (half day)."
+   }
+  ]
+ },
+ {
+  "date": "2027-02-28",
+  "stay_id": "S07",
+  "status": "recommended",
+  "pt-BR": "Trem para Guilin North (D3967 preferido se confirmado); traslado a Yangshuo.",
+  "ru-RU": "Поезд до Гуйлинь-Северный (предпочтительно D3967 при подтверждении); трансфер в Яншо.",
+  "chapter": "mountains",
+  "effort": "high",
+  "plan": {
+   "morning": {
+    "pt-BR": "Trem Fenghuang → Guilin North: D3967 (08:09) preferido se confirmado; D3969 (13:00) é a referência.",
+    "ru-RU": "Поезд Фэнхуан → Гуйлинь-Северный: предпочтительно D3967 (08:09), если подтвердится; D3969 (13:00) — справочный.",
+    "en": "Train Fenghuang → Guilin North: D3967 (08:09) preferred if confirmed; D3969 (13:00) is the reference."
+   },
+   "afternoon": {
+    "pt-BR": "Traslado de Guilin North a Yangshuo (~90 min, estimativa) até o Hidden Brook.",
+    "ru-RU": "Трансфер из Гуйлинь-Северного в Яншо (~90 мин, оценка) до Hidden Brook.",
+    "en": "Transfer from Guilin North to Yangshuo (~90 min, estimate) to the Hidden Brook."
+   },
+   "evening": {
+    "pt-BR": "Check-in com vista das montanhas cársticas; jantar no retiro.",
+    "ru-RU": "Заселение с видом на карстовые горы; ужин на месте.",
+    "en": "Check in facing the karst mountains; dinner at the retreat."
+   }
+  },
+  "context": {
+   "pt-BR": "As colinas cársticas de Guilin e Yangshuo inspiram a pintura chinesa há séculos.",
+   "ru-RU": "Карстовые холмы Гуйлиня и Яншо веками вдохновляют китайскую живопись.",
+   "en": "The karst hills of Guilin and Yangshuo have inspired Chinese painting for centuries."
+  },
+  "logistics": {
+   "pt-BR": "Venda do trem abre 14/fev; poucos serviços na linha. Horário do traslado depende do trem escolhido.",
+   "ru-RU": "Продажа билетов с 14 февраля; рейсов мало. Время трансфера зависит от поезда.",
+   "en": "Train sales open 14 Feb; few services on the line. Transfer timing depends on the train."
+  },
+  "weather_alternative": {
+   "pt-BR": "Chuva não afeta o trem; à chegada, dia de descanso no retiro.",
+   "ru-RU": "Дождь поезду не мешает; по приезде — отдых в отеле.",
+   "en": "Rain doesn't affect the train; on arrival, rest at the retreat."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-01",
+  "stay_id": "S07",
+  "status": "recommended",
+  "pt-BR": "Rio Yulong, paisagens cársticas e Xingping se houver tempo; jangada conforme condições.",
+  "ru-RU": "Река Юйлун, карстовые пейзажи и Синпин при наличии времени; сплав по условиям.",
+  "chapter": "mountains",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Rio Yulong de jangada de bambu, se o nível e o clima permitirem.",
+    "ru-RU": "Река Юйлун на бамбуковом плоту, если позволят уровень воды и погода.",
+    "en": "Yulong River by bamboo raft, if water level and weather allow."
+   },
+   "afternoon": {
+    "pt-BR": "Bicicleta entre arrozais e colinas; Xingping e o cenário da nota de 20 yuans se houver tempo.",
+    "ru-RU": "Велосипед среди рисовых полей и холмов; Синпин и вид с купюры в 20 юаней, если хватит времени.",
+    "en": "Cycling between paddies and hills; Xingping and the 20-yuan-note view if time allows."
+   },
+   "evening": {
+    "pt-BR": "Pôr do sol nas montanhas; noite tranquila no retiro.",
+    "ru-RU": "Закат в горах; спокойный вечер в отеле.",
+    "en": "Sunset over the hills; quiet night at the retreat."
+   }
+  },
+  "context": {
+   "pt-BR": "A paisagem do rio Li em Xingping aparece no verso da cédula de 20 yuans.",
+   "ru-RU": "Пейзаж реки Ли у Синпина изображён на обороте купюры в 20 юаней.",
+   "en": "The Li River scene at Xingping appears on the back of the 20-yuan note."
+  },
+  "logistics": {
+   "pt-BR": "Jangadas operam conforme o nível do rio e regras locais; reservar no dia anterior com o hotel.",
+   "ru-RU": "Плоты работают в зависимости от уровня реки и местных правил; бронировать накануне через отель.",
+   "en": "Rafts operate subject to river level and local rules; book the day before through the hotel."
+  },
+  "weather_alternative": {
+   "pt-BR": "Chuva forte: caverna Silver Cave ou aula de culinária.",
+   "ru-RU": "Сильный дождь: пещера Серебряная или кулинарный мастер-класс.",
+   "en": "Heavy rain: Silver Cave or a cooking class."
+  },
+  "bookings": [
+   {
+    "id": "B_YS_RAFT",
+    "optional": true,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Jangada no rio Yulong",
+     "ru-RU": "Плот по реке Юйлун",
+     "en": "Yulong River bamboo raft"
+    },
+    "rule": "operation depends on water level and rules; verify the day before"
+   }
+  ],
+  "optional": [
+   {
+    "pt-BR": "Aula de culinária de Yangshuo.",
+    "ru-RU": "Кулинарный мастер-класс в Яншо.",
+    "en": "Yangshuo cooking class."
+   }
+  ]
+ },
+ {
+  "date": "2027-03-02",
+  "stay_id": "S08",
+  "status": "recommended",
+  "pt-BR": "Traslado à estação Yangshuo em Xingping; trem a Guangzhou South; jantar cantonês.",
+  "ru-RU": "Трансфер на станцию Яншо в Синпине; поезд до Гуанчжоу-Южный; кантонский ужин.",
+  "chapter": "blossoms",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Traslado do Hidden Brook à estação de Yangshuo em Xingping (40–60 min).",
+    "ru-RU": "Трансфер из Hidden Brook на вокзал Яншо в Синпине (40–60 мин).",
+    "en": "Transfer from the Hidden Brook to Yangshuo station at Xingping (40–60 min)."
+   },
+   "afternoon": {
+    "pt-BR": "Trem Yangshuo → Guangzhou South (2–3 h; venda abre 16/fev); check-in no apartamento pré-selecionado.",
+    "ru-RU": "Поезд Яншо → Гуанчжоу-Южный (2–3 ч; продажа с 16 февраля); заселение в выбранные апартаменты.",
+    "en": "Train Yangshuo → Guangzhou South (2–3 h; on sale from 16 Feb); check in at the shortlisted apartment."
+   },
+   "evening": {
+    "pt-BR": "Jantar cantonês: dim sum ou ganso assado.",
+    "ru-RU": "Кантонский ужин: димсамы или жареный гусь.",
+    "en": "Cantonese dinner: dim sum or roast goose."
+   }
+  },
+  "context": {
+   "pt-BR": "Cantão (Guangzhou) foi por séculos o único porto aberto ao comércio exterior na dinastia Qing.",
+   "ru-RU": "Кантон (Гуанчжоу) веками был единственным портом Цин, открытым для внешней торговли.",
+   "en": "Canton (Guangzhou) was for a long time the Qing dynasty's only port open to foreign trade."
+  },
+  "logistics": {
+   "pt-BR": "Apartamento Elaine Savile pré-selecionado para as 3 noites; metrô perto de Zhujiang New Town.",
+   "ru-RU": "Апартаменты Elaine Savile выбраны на 3 ночи; метро рядом с Чжуцзян Нью-Таун.",
+   "en": "Elaine Savile apartment shortlisted for the 3 nights; metro near Zhujiang New Town."
+  },
+  "weather_alternative": {
+   "pt-BR": "Clima ameno e úmido; com chuva, jantar e shopping cobertos.",
+   "ru-RU": "Мягко и влажно; в дождь — ужин и крытые торговые центры.",
+   "en": "Mild and humid; in rain, dinner and covered malls."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-03",
+  "stay_id": "S08",
+  "status": "recommended",
+  "pt-BR": "Conghua: jardim de cerejeiras Tianshi se floração confirmada; alternativa parques urbanos.",
+  "ru-RU": "Цунхуа: сад сакуры Тяньши при подтверждённом цветении; альтернатива — городские парки.",
+  "chapter": "blossoms",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Conghua: jardim de cerejeiras Tianshi, se a floração for confirmada.",
+    "ru-RU": "Цунхуа: сакуровый сад Тяньши, если цветение подтвердится.",
+    "en": "Conghua: Tianshi cherry-blossom garden, if the bloom is confirmed."
+   },
+   "afternoon": {
+    "pt-BR": "Volta pela vila de Conghua ou termas locais.",
+    "ru-RU": "Возвращение через Цунхуа или местные горячие источники.",
+    "en": "Back through Conghua town or its hot springs."
+   },
+   "evening": {
+    "pt-BR": "Noite livre na cidade.",
+    "ru-RU": "Свободный вечер в городе.",
+    "en": "Free evening in the city."
+   }
+  },
+  "context": {
+   "pt-BR": "Florações variam ano a ano; o evento sazonal está no manifesto como não confirmado.",
+   "ru-RU": "Цветение каждый год разное; сезонное событие в манифесте отмечено как неподтверждённое.",
+   "en": "Bloom timing varies year to year; the seasonal event is unconfirmed in the manifest."
+  },
+  "logistics": {
+   "pt-BR": "Cerca de 1–1,5 h de carro do centro; acompanhar relatos de floração na semana.",
+   "ru-RU": "Около 1–1,5 ч на машине от центра; следить за сообщениями о цветении в эту неделю.",
+   "en": "About 1–1.5 h by car from the centre; follow bloom reports that week."
+  },
+  "weather_alternative": {
+   "pt-BR": "Sem floração ou com chuva: parques urbanos (Yuexiu) e o Museu de Guangdong.",
+   "ru-RU": "Без цветения или в дождь: городские парки (Юэсю) и Музей Гуандуна.",
+   "en": "No bloom or rain: city parks (Yuexiu) and the Guangdong Museum."
+  },
+  "bookings": [
+   {
+    "id": "B_GZ_TIANSHI",
+    "optional": true,
+    "advance_booking": false,
+    "label": {
+     "pt-BR": "Cerejeiras de Tianshi (Conghua)",
+     "ru-RU": "Сакура Тяньши (Цунхуа)",
+     "en": "Tianshi cherry blossoms (Conghua)"
+    },
+    "rule": "bloom and ticketing unverified; check the week before"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-03-04",
+  "stay_id": "S08",
+  "status": "recommended",
+  "pt-BR": "Canton Tower, Zhujiang New Town e arquitetura contemporânea; passeio no Rio das Pérolas.",
+  "ru-RU": "Кантонская башня, Чжуцзян-Нью-Таун и современная архитектура; прогулка у Жемчужной реки.",
+  "chapter": "blossoms",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Zhujiang New Town: Ópera de Guangzhou (Zaha Hadid) e museu provincial.",
+    "ru-RU": "Чжуцзян Нью-Таун: опера Гуанчжоу (Заха Хадид) и провинциальный музей.",
+    "en": "Zhujiang New Town: Guangzhou Opera House (Zaha Hadid) and the provincial museum."
+   },
+   "afternoon": {
+    "pt-BR": "Ilha Shamian e suas construções coloniais.",
+    "ru-RU": "Остров Шамянь и колониальная архитектура.",
+    "en": "Shamian Island and its colonial buildings."
+   },
+   "evening": {
+    "pt-BR": "Canton Tower ao anoitecer e passeio de barco no Rio das Pérolas.",
+    "ru-RU": "Телебашня Кантон в сумерках и прогулка на лодке по Жемчужной реке.",
+    "en": "Canton Tower at dusk and a Pearl River cruise."
+   }
+  },
+  "context": {
+   "pt-BR": "Shamian foi concessão britânica e francesa no século XIX.",
+   "ru-RU": "Шамянь в XIX веке был британской и французской концессией.",
+   "en": "Shamian was a British and French concession in the 19th century."
+  },
+  "logistics": {
+   "pt-BR": "Metrô cobre todos os pontos; ingressos da torre e do barco a verificar.",
+   "ru-RU": "Метро покрывает все точки; билеты на башню и лодку уточнить.",
+   "en": "The metro covers every stop; tower and cruise tickets to verify."
+  },
+  "weather_alternative": {
+   "pt-BR": "Neblina tira a vista da torre: trocar pelo barco ou por museus.",
+   "ru-RU": "Туман закрывает вид с башни: лучше лодка или музеи.",
+   "en": "Haze hides the tower view: swap for the cruise or museums."
+  },
+  "bookings": [
+   {
+    "id": "B_GZ_CANTON_TOWER",
+    "optional": true,
+    "advance_booking": false,
+    "label": {
+     "pt-BR": "Canton Tower",
+     "ru-RU": "Телебашня Кантон",
+     "en": "Canton Tower"
+    },
+    "rule": "verify tickets and visibility"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-03-05",
+  "stay_id": "S09",
+  "status": "recommended",
+  "pt-BR": "Trem Guangzhou South–Shenzhen North; check-in e Futian.",
+  "ru-RU": "Поезд Гуанчжоу-Южный — Шэньчжэнь-Северный; заселение и район Футянь.",
+  "chapter": "blossoms",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Trem Guangzhou South → Shenzhen North (30–60 min; venda abre 19/fev).",
+    "ru-RU": "Поезд Гуанчжоу-Южный → Шэньчжэнь-Северный (30–60 мин; продажа с 19 февраля).",
+    "en": "Train Guangzhou South → Shenzhen North (30–60 min; on sale from 19 Feb)."
+   },
+   "afternoon": {
+    "pt-BR": "Check-in no apartamento de Futian; Lianhuashan para a vista do skyline.",
+    "ru-RU": "Заселение в апартаменты в Футяне; холм Ляньхуашань с видом на небоскрёбы.",
+    "en": "Check in at the Futian apartment; Lianhuashan for the skyline view."
+   },
+   "evening": {
+    "pt-BR": "Jantar em Futian; descanso.",
+    "ru-RU": "Ужин в Футяне; отдых.",
+    "en": "Dinner in Futian; rest."
+   }
+  },
+  "context": {
+   "pt-BR": "Shenzhen passou de vila de pescadores a metrópole tecnológica desde a zona econômica especial de 1980.",
+   "ru-RU": "Шэньчжэнь превратился из рыбацкой деревни в технологический мегаполис после создания особой экономической зоны в 1980 году.",
+   "en": "Shenzhen grew from a fishing village into a tech metropolis after the 1980 special economic zone."
+  },
+  "logistics": {
+   "pt-BR": "Xipa Executive pré-selecionado para as 3 noites, em Futian.",
+   "ru-RU": "Xipa Executive выбран на 3 ночи, в Футяне.",
+   "en": "Xipa Executive shortlisted for the 3 nights, in Futian."
+  },
+  "weather_alternative": {
+   "pt-BR": "Dia curto e coberto, pouco afetado pelo clima.",
+   "ru-RU": "Короткий день под крышей, погода почти не влияет.",
+   "en": "Short indoor day, little weather impact."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-06",
+  "stay_id": "S09",
+  "status": "recommended",
+  "pt-BR": "Huaqiangbei: mercados de eletrônicos e tecnologia.",
+  "ru-RU": "Хуацянбэй: рынки электроники и технологий.",
+  "chapter": "blossoms",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Huaqiangbei: mercados de eletrônicos (SEG Plaza e vizinhos).",
+    "ru-RU": "Хуацянбэй: рынки электроники (SEG Plaza и соседние).",
+    "en": "Huaqiangbei: electronics markets (SEG Plaza and neighbours)."
+   },
+   "afternoon": {
+    "pt-BR": "Lojas de marcas de tecnologia chinesas e cafés de makers.",
+    "ru-RU": "Магазины китайских техбрендов и кафе мейкеров.",
+    "en": "Chinese tech-brand stores and maker cafés."
+   },
+   "evening": {
+    "pt-BR": "Neon de Huaqiangbei à noite; jantar de rua.",
+    "ru-RU": "Неон Хуацянбэя вечером; уличная еда.",
+    "en": "Huaqiangbei neon at night; street food dinner."
+   }
+  },
+  "context": {
+   "pt-BR": "Huaqiangbei é o maior mercado de componentes eletrônicos do mundo.",
+   "ru-RU": "Хуацянбэй — крупнейший в мире рынок электронных компонентов.",
+   "en": "Huaqiangbei is the world's largest electronic-components market."
+  },
+  "logistics": {
+   "pt-BR": "Carteiras no celular são o padrão; levar o passaporte para garantias e restituição de imposto.",
+   "ru-RU": "Телефонные кошельки — норма; взять паспорт для гарантии и возврата налога.",
+   "en": "Phone wallets are the norm; carry the passport for warranties and tax refunds."
+  },
+  "weather_alternative": {
+   "pt-BR": "Tudo coberto; ideal para dia de chuva.",
+   "ru-RU": "Всё под крышей; подходит для дождливого дня.",
+   "en": "All indoors; ideal for a rainy day."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-07",
+  "stay_id": "S09",
+  "status": "recommended",
+  "pt-BR": "Parques, museu ou spa; dia flexível para compras e descanso.",
+  "ru-RU": "Парки, музей или спа; гибкий день для покупок и отдыха.",
+  "chapter": "blossoms",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Parque Shenzhen Bay ou museu de Shenzhen.",
+    "ru-RU": "Парк Шэньчжэньского залива или музей Шэньчжэня.",
+    "en": "Shenzhen Bay Park or the Shenzhen Museum."
+   },
+   "afternoon": {
+    "pt-BR": "Spa ou tempo livre para compras.",
+    "ru-RU": "Спа или свободное время для покупок.",
+    "en": "Spa or free time for shopping."
+   },
+   "evening": {
+    "pt-BR": "Preparar a ida a Xangai (F05 avião ou T07 trem, decisão pendente).",
+    "ru-RU": "Подготовиться к переезду в Шанхай (F05 самолёт или T07 поезд, решение не принято).",
+    "en": "Prepare the move to Shanghai (F05 flight or T07 train, decision pending)."
+   }
+  },
+  "context": {
+   "pt-BR": "Dia flexível antes da última semana na China.",
+   "ru-RU": "Гибкий день перед последней неделей в Китае.",
+   "en": "Flexible day before the last week in China."
+  },
+  "logistics": {
+   "pt-BR": "Comparação porta a porta F05 × T07 na tela do itinerário; venda do trem abre 22/fev.",
+   "ru-RU": "Сравнение «от двери до двери» F05 × T07 на экране маршрута; продажа поезда с 22 февраля.",
+   "en": "Door-to-door F05 vs T07 comparison on the itinerary screen; train sales open 22 Feb."
+  },
+  "weather_alternative": {
+   "pt-BR": "Com chuva, museu e spa.",
+   "ru-RU": "В дождь — музей и спа.",
+   "en": "In rain, museum and spa."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-08",
+  "stay_id": "S10",
+  "status": "recommended_conditional",
+  "pt-BR": "Ida a Xangai (avião F05 ou trem T07, ainda não comprado); passeio curto pelo Bund.",
+  "ru-RU": "Переезд в Шанхай (самолёт F05 или поезд T07, ещё не куплено); короткая прогулка по Набережной.",
+  "en": "To Shanghai (F05 flight or T07 train, not bought yet); short walk on the Bund.",
+  "chapter": "pearl",
+  "effort": "high",
+  "plan": {
+   "morning": {
+    "pt-BR": "Check-out em Futian; transporte para Xangai conforme decisão.",
+    "ru-RU": "Выезд из Футяня; переезд в Шанхай по выбранному варианту.",
+    "en": "Check out in Futian; travel to Shanghai as decided."
+   },
+   "afternoon": {
+    "pt-BR": "Chegada e check-in (hotel de Xangai ainda não escolhido).",
+    "ru-RU": "Прибытие и заселение (отель в Шанхае ещё не выбран).",
+    "en": "Arrival and check-in (Shanghai hotel not chosen yet)."
+   },
+   "evening": {
+    "pt-BR": "Bund iluminado e vista de Pudong.",
+    "ru-RU": "Освещённая Набережная и вид на Пудун.",
+    "en": "The lit Bund and the Pudong view."
+   }
+  },
+  "context": {
+   "pt-BR": "Xangai cresceu como porto do Tratado em 1843; o Bund guarda bancos e hotéis art déco.",
+   "ru-RU": "Шанхай вырос как договорный порт в 1843 году; на Набережной — банки и отели ар-деко.",
+   "en": "Shanghai grew as a treaty port from 1843; the Bund keeps art-deco banks and hotels."
+  },
+  "logistics": {
+   "pt-BR": "Oito noites em Xangai (8–16/mar): hotel ainda a escolher.",
+   "ru-RU": "Восемь ночей в Шанхае (8–16 марта): отель ещё не выбран.",
+   "en": "Eight nights in Shanghai (8–16 Mar): hotel still to choose."
+  },
+  "weather_alternative": {
+   "pt-BR": "Primavera úmida e fresca: guarda-chuva.",
+   "ru-RU": "Влажная прохладная весна: зонт.",
+   "en": "Cool, damp spring: umbrella."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-09",
+  "stay_id": "S10",
+  "status": "recommended",
+  "pt-BR": "Bund, Pudong e mirante panorâmico.",
+  "ru-RU": "Вайтань, Пудун и панорамная смотровая площадка.",
+  "chapter": "pearl",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Bund a pé cedo; Museu de Xangai na Praça do Povo.",
+    "ru-RU": "Набережная рано утром; Шанхайский музей на Народной площади.",
+    "en": "The Bund early on foot; Shanghai Museum on People's Square."
+   },
+   "afternoon": {
+    "pt-BR": "Pudong: Shanghai Tower ou mirante panorâmico.",
+    "ru-RU": "Пудун: Шанхайская башня или панорамная площадка.",
+    "en": "Pudong: Shanghai Tower or a panoramic deck."
+   },
+   "evening": {
+    "pt-BR": "Barco no Huangpu ao anoitecer.",
+    "ru-RU": "Прогулка на лодке по Хуанпу в сумерках.",
+    "en": "Huangpu river cruise at dusk."
+   }
+  },
+  "context": {
+   "pt-BR": "A Shanghai Tower é o prédio mais alto da China.",
+   "ru-RU": "Шанхайская башня — самое высокое здание Китая.",
+   "en": "The Shanghai Tower is China's tallest building."
+  },
+  "logistics": {
+   "pt-BR": "Ingressos de mirante e barco a verificar; metrô linha 2 liga as margens.",
+   "ru-RU": "Билеты на площадку и лодку уточнить; метро линии 2 соединяет берега.",
+   "en": "Deck and cruise tickets to verify; metro line 2 links both banks."
+  },
+  "weather_alternative": {
+   "pt-BR": "Céu fechado: museus em vez do mirante.",
+   "ru-RU": "Пасмурно: музеи вместо смотровой.",
+   "en": "Overcast: museums instead of the deck."
+  },
+  "bookings": [
+   {
+    "id": "B_SH_TOWER",
+    "optional": true,
+    "advance_booking": false,
+    "label": {
+     "pt-BR": "Mirante da Shanghai Tower",
+     "ru-RU": "Смотровая Шанхайской башни",
+     "en": "Shanghai Tower observation deck"
+    },
+    "rule": "verify tickets and visibility"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-03-10",
+  "stay_id": "S10",
+  "status": "recommended",
+  "pt-BR": "Jardim Yu e cidade antiga; chá e gastronomia.",
+  "ru-RU": "Сад Юй и старый город; чай и местная кухня.",
+  "chapter": "pearl",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Jardim Yu cedo, antes das multidões.",
+    "ru-RU": "Сад Юйюань рано утром, до толп.",
+    "en": "Yu Garden early, before the crowds."
+   },
+   "afternoon": {
+    "pt-BR": "Cidade antiga e casa de chá Huxinting; rua Fangbang.",
+    "ru-RU": "Старый город и чайный дом Хусиньтин; улица Фанбан.",
+    "en": "Old town and the Huxinting tea house; Fangbang Road."
+   },
+   "evening": {
+    "pt-BR": "Jantar de xiaolongbao.",
+    "ru-RU": "Ужин — сяолунбао.",
+    "en": "Xiaolongbao dinner."
+   }
+  },
+  "context": {
+   "pt-BR": "O Jardim Yu é um jardim clássico da dinastia Ming, do século XVI.",
+   "ru-RU": "Сад Юйюань — классический сад эпохи Мин XVI века.",
+   "en": "Yu Garden is a classical 16th-century Ming garden."
+  },
+  "logistics": {
+   "pt-BR": "Ingresso e horário a verificar.",
+   "ru-RU": "Билет и часы работы уточнить.",
+   "en": "Ticket and hours to verify."
+  },
+  "weather_alternative": {
+   "pt-BR": "Chuva: casas de chá e museu do chá.",
+   "ru-RU": "Дождь: чайные и музей чая.",
+   "en": "Rain: tea houses and a tea museum."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-11",
+  "stay_id": "S10",
+  "status": "recommended",
+  "pt-BR": "Antiga concessão francesa, cafés e ruas arborizadas.",
+  "ru-RU": "Бывшая Французская концессия, кафе и зелёные улицы.",
+  "chapter": "pearl",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Antiga Concessão Francesa: Wukang Road e plátanos.",
+    "ru-RU": "Бывшая Французская концессия: улица Укан и платаны.",
+    "en": "Former French Concession: Wukang Road and plane trees."
+   },
+   "afternoon": {
+    "pt-BR": "Cafés, livrarias e as vilas de Tianzifang.",
+    "ru-RU": "Кафе, книжные и переулки Тяньцзыфан.",
+    "en": "Cafés, bookshops and the Tianzifang lanes."
+   },
+   "evening": {
+    "pt-BR": "Jantar em Xintiandi.",
+    "ru-RU": "Ужин в Синьтяньди.",
+    "en": "Dinner in Xintiandi."
+   }
+  },
+  "context": {
+   "pt-BR": "Os lilongs (shikumen) misturam casa de pátio chinesa e sobrado europeu.",
+   "ru-RU": "Лилуны (шикумэнь) сочетают китайский двор и европейский таунхаус.",
+   "en": "Lilong (shikumen) houses blend the Chinese courtyard with the European terrace."
+  },
+  "logistics": {
+   "pt-BR": "Melhor a pé ou de bicicleta compartilhada.",
+   "ru-RU": "Лучше пешком или на прокатном велосипеде.",
+   "en": "Best on foot or by shared bike."
+  },
+  "weather_alternative": {
+   "pt-BR": "Com chuva, museus de arte e cafés.",
+   "ru-RU": "В дождь — художественные музеи и кафе.",
+   "en": "In rain, art museums and cafés."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-12",
+  "stay_id": "S10",
+  "status": "recommended",
+  "pt-BR": "Museu ou distrito de arte; tempo livre.",
+  "ru-RU": "Музей или арт-квартал; свободное время.",
+  "chapter": "pearl",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "West Bund: museus de arte contemporânea.",
+    "ru-RU": "Уэст-Бунд: музеи современного искусства.",
+    "en": "West Bund: contemporary art museums."
+   },
+   "afternoon": {
+    "pt-BR": "Distrito M50 ou passeio ribeirinho.",
+    "ru-RU": "Арт-квартал M50 или прогулка по набережной.",
+    "en": "M50 art district or a riverside walk."
+   },
+   "evening": {
+    "pt-BR": "Noite livre.",
+    "ru-RU": "Свободный вечер.",
+    "en": "Free evening."
+   }
+  },
+  "context": {
+   "pt-BR": "A orla do West Bund virou corredor cultural com museus em antigos hangares.",
+   "ru-RU": "Набережная Уэст-Бунд стала культурным коридором с музеями в бывших ангарах.",
+   "en": "The West Bund waterfront became a cultural corridor of museums in former hangars."
+  },
+  "logistics": {
+   "pt-BR": "Horários e reservas dos museus a verificar.",
+   "ru-RU": "Часы и брони музеев уточнить.",
+   "en": "Museum hours and bookings to verify."
+  },
+  "weather_alternative": {
+   "pt-BR": "Dia coberto, pouco sensível ao clima.",
+   "ru-RU": "День под крышей, погода почти не влияет.",
+   "en": "Indoor day, little weather impact."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-13",
+  "stay_id": "S10",
+  "status": "recommended",
+  "pt-BR": "Spa e descanso, se desejado; preparar celebração.",
+  "ru-RU": "Спа и отдых по желанию; подготовка к празднику.",
+  "chapter": "pearl",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Spa e descanso.",
+    "ru-RU": "Спа и отдых.",
+    "en": "Spa and rest."
+   },
+   "afternoon": {
+    "pt-BR": "Preparar a celebração do aniversário: confirmar restaurante e roupa.",
+    "ru-RU": "Подготовка ко дню рождения: подтвердить ресторан и наряд.",
+    "en": "Prepare the birthday: confirm the restaurant and outfit."
+   },
+   "evening": {
+    "pt-BR": "Jantar tranquilo.",
+    "ru-RU": "Спокойный ужин.",
+    "en": "Quiet dinner."
+   }
+  },
+  "context": {
+   "pt-BR": "Dia de pausa antes do aniversário (14/mar é dia sem voo).",
+   "ru-RU": "День отдыха перед днём рождения (14 марта — без перелётов).",
+   "en": "Pause before the birthday (14 Mar is a no-flight day)."
+  },
+  "logistics": {
+   "pt-BR": "Reserva do jantar de 14/mar ainda pendente.",
+   "ru-RU": "Бронь ужина на 14 марта ещё не сделана.",
+   "en": "The 14 Mar dinner booking is still pending."
+  },
+  "weather_alternative": {
+   "pt-BR": "Sem impacto.",
+   "ru-RU": "Без влияния.",
+   "en": "No impact."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-14",
+  "stay_id": "S10",
+  "status": "recommended",
+  "pt-BR": "Aniversário de Helen: jantar especial e vista do skyline; reserva pendente.",
+  "ru-RU": "День рождения Хелен: особенный ужин и вид на небоскрёбы; бронирование ещё впереди.",
+  "chapter": "pearl",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Manhã livre e sem pressa.",
+    "ru-RU": "Свободное утро без спешки.",
+    "en": "Free, unhurried morning."
+   },
+   "afternoon": {
+    "pt-BR": "Passeio escolhido pela aniversariante.",
+    "ru-RU": "Прогулка по выбору именинницы.",
+    "en": "An outing of the birthday girl's choice."
+   },
+   "evening": {
+    "pt-BR": "Aniversário de Helen: jantar especial com vista do skyline (reserva pendente).",
+    "ru-RU": "День рождения Хелен: особый ужин с видом на небоскрёбы (бронь не сделана).",
+    "en": "Helen's birthday: special dinner with a skyline view (booking pending)."
+   }
+  },
+  "context": {
+   "pt-BR": "Domingo, 14 de março de 2027 — dia protegido no roteiro.",
+   "ru-RU": "Воскресенье, 14 марта 2027 — защищённый день маршрута.",
+   "en": "Sunday 14 March 2027 — a protected day in the itinerary."
+  },
+  "logistics": {
+   "pt-BR": "Reservar mesa com vista com antecedência.",
+   "ru-RU": "Забронировать столик с видом заранее.",
+   "en": "Book a table with a view in advance."
+  },
+  "weather_alternative": {
+   "pt-BR": "Com neblina, escolher restaurante sem depender da vista.",
+   "ru-RU": "В туман — ресторан, где вид не главное.",
+   "en": "In haze, pick a restaurant that does not rely on the view."
+  },
+  "bookings": [
+   {
+    "id": "B_SH_BIRTHDAY_DINNER",
+    "optional": false,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Jantar de aniversário em Xangai",
+     "ru-RU": "Ужин в честь дня рождения в Шанхае",
+     "en": "Birthday dinner in Shanghai"
+    },
+    "rule": "reservation needed; not booked"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-03-15",
+  "stay_id": "S10",
+  "status": "recommended",
+  "pt-BR": "Dia livre, compras finais e preparação para a Rússia.",
+  "ru-RU": "Свободный день, последние покупки и подготовка к России.",
+  "chapter": "pearl",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Compras finais (Nanjing Road ou Jing'an).",
+    "ru-RU": "Последние покупки (Нанкин-роуд или Цзинъань).",
+    "en": "Final shopping (Nanjing Road or Jing'an)."
+   },
+   "afternoon": {
+    "pt-BR": "Templo de Jing'an.",
+    "ru-RU": "Храм Цзинъань.",
+    "en": "Jing'an Temple."
+   },
+   "evening": {
+    "pt-BR": "Fazer as malas para a Rússia; roupas de inverno à mão.",
+    "ru-RU": "Собрать вещи в Россию; зимняя одежда под рукой.",
+    "en": "Pack for Russia; winter clothes at hand."
+   }
+  },
+  "context": {
+   "pt-BR": "Último dia na China.",
+   "ru-RU": "Последний день в Китае.",
+   "en": "Last day in China."
+  },
+  "logistics": {
+   "pt-BR": "Conferir peso das malas (20 kg) e documentos para a Rússia.",
+   "ru-RU": "Проверить вес багажа (20 кг) и документы для России.",
+   "en": "Check bag weights (20 kg) and the documents for Russia."
+  },
+  "weather_alternative": {
+   "pt-BR": "Sem impacto.",
+   "ru-RU": "Без влияния.",
+   "en": "No impact."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-16",
+  "stay_id": "S11",
+  "status": "recommended_conditional",
+  "pt-BR": "Voo para Moscou pendente; ajustar chegada, encontro e hospedagem.",
+  "ru-RU": "Перелёт в Москву ещё не куплен; уточнить прибытие, встречу и проживание.",
+  "chapter": "tsars",
+  "effort": "high",
+  "plan": {
+   "morning": {
+    "pt-BR": "Ida ao aeroporto de Pudong; voo Xangai → Moscou (F06, ainda não comprado).",
+    "ru-RU": "В аэропорт Пудун; рейс Шанхай → Москва (F06, ещё не куплен).",
+    "en": "To Pudong airport; flight Shanghai → Moscow (F06, not bought yet)."
+   },
+   "afternoon": {
+    "pt-BR": "Chegada a Moscou; encontro e hospedagem a definir.",
+    "ru-RU": "Прилёт в Москву; встреча и жильё уточняются.",
+    "en": "Arrive in Moscow; meeting and lodging to be set."
+   },
+   "evening": {
+    "pt-BR": "Noite tranquila; adaptar-se ao frio.",
+    "ru-RU": "Спокойный вечер; привыкнуть к холоду.",
+    "en": "Quiet evening; adapt to the cold."
+   }
+  },
+  "context": {
+   "pt-BR": "Moscou em março ainda é inverno, com neve frequente.",
+   "ru-RU": "Москва в марте — ещё зима, часто со снегом.",
+   "en": "Moscow in March is still winter, often with snow."
+  },
+  "logistics": {
+   "pt-BR": "Voo com prioridade alta; hospedagem de 16–19/mar ainda a decidir (privada ou reserva).",
+   "ru-RU": "Рейс высокого приоритета; жильё на 16–19 марта ещё не решено (у знакомых или бронь).",
+   "en": "High-priority flight; 16–19 Mar lodging still to decide (private or booked)."
+  },
+  "weather_alternative": {
+   "pt-BR": "Neve pode atrasar pousos; roupa de inverno na mala de mão.",
+   "ru-RU": "Снег может задержать посадку; зимняя одежда в ручной клади.",
+   "en": "Snow can delay landings; winter clothes in the cabin bag."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-17",
+  "stay_id": "S11",
+  "status": "recommended",
+  "pt-BR": "Praça Vermelha, GUM e região do Kremlin, conforme acesso.",
+  "ru-RU": "Красная площадь, ГУМ и окрестности Кремля при доступности.",
+  "chapter": "tsars",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Praça Vermelha, Catedral de São Basílio e GUM.",
+    "ru-RU": "Красная площадь, собор Василия Блаженного и ГУМ.",
+    "en": "Red Square, St Basil's Cathedral and GUM."
+   },
+   "afternoon": {
+    "pt-BR": "Região do Kremlin, conforme acesso e ingressos.",
+    "ru-RU": "Кремль — в зависимости от доступа и билетов.",
+    "en": "The Kremlin area, depending on access and tickets."
+   },
+   "evening": {
+    "pt-BR": "Jantar russo e caminhada pela Nikolskaya iluminada.",
+    "ru-RU": "Русский ужин и прогулка по освещённой Никольской.",
+    "en": "Russian dinner and a walk along lit Nikolskaya Street."
+   }
+  },
+  "context": {
+   "pt-BR": "O Kremlin é o centro do poder russo desde o século XIV.",
+   "ru-RU": "Кремль — центр российской власти с XIV века.",
+   "en": "The Kremlin has been the seat of Russian power since the 14th century."
+  },
+  "logistics": {
+   "pt-BR": "Ingressos e dias de abertura do Kremlin a verificar.",
+   "ru-RU": "Билеты и дни работы Кремля уточнить.",
+   "en": "Kremlin tickets and opening days to verify."
+  },
+  "weather_alternative": {
+   "pt-BR": "Muito frio: alternar com o GUM e museus.",
+   "ru-RU": "Очень холодно: чередовать с ГУМом и музеями.",
+   "en": "Very cold: alternate with GUM and museums."
+  },
+  "bookings": [
+   {
+    "id": "B_MOW_KREMLIN",
+    "optional": true,
+    "advance_booking": true,
+    "label": {
+     "pt-BR": "Kremlin e Arsenal",
+     "ru-RU": "Кремль и Оружейная палата",
+     "en": "Kremlin and Armoury"
+    },
+    "rule": "verify tickets, opening days and access rules"
+   }
+  ],
+  "optional": []
+ },
+ {
+  "date": "2027-03-18",
+  "stay_id": "S11",
+  "status": "recommended",
+  "pt-BR": "Metrô histórico e museu ou passeio urbano.",
+  "ru-RU": "Историческое метро и музей или прогулка по городу.",
+  "chapter": "tsars",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Estações históricas do metrô (Komsomolskaya, Mayakovskaya).",
+    "ru-RU": "Исторические станции метро (Комсомольская, Маяковская).",
+    "en": "Historic metro stations (Komsomolskaya, Mayakovskaya)."
+   },
+   "afternoon": {
+    "pt-BR": "Galeria Tretyakov ou Museu Pushkin.",
+    "ru-RU": "Третьяковская галерея или Пушкинский музей.",
+    "en": "Tretyakov Gallery or the Pushkin Museum."
+   },
+   "evening": {
+    "pt-BR": "Parque Zaryadye e vista do rio Moscou.",
+    "ru-RU": "Парк «Зарядье» и вид на Москву-реку.",
+    "en": "Zaryadye Park and the Moskva River view."
+   }
+  },
+  "context": {
+   "pt-BR": "O metrô de Moscou (1935) é conhecido como 'palácios do povo'.",
+   "ru-RU": "Московское метро (1935) называют «дворцами для народа».",
+   "en": "The Moscow Metro (1935) is known as the 'people's palaces'."
+  },
+  "logistics": {
+   "pt-BR": "Cartão de transporte (Troika) para metrô e ônibus.",
+   "ru-RU": "Карта «Тройка» для метро и автобусов.",
+   "en": "A Troika card for metro and buses."
+  },
+  "weather_alternative": {
+   "pt-BR": "Neve: dia praticamente coberto (metrô e museus).",
+   "ru-RU": "Снег: день почти полностью под крышей (метро и музеи).",
+   "en": "Snow: an almost entirely indoor day (metro and museums)."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-19",
+  "stay_id": "S11",
+  "status": "recommended_conditional",
+  "pt-BR": "National com vista do Kremlin: desejo especial, possível presente de Dmitriy, não reservado.",
+  "ru-RU": "National с видом на Кремль: особенное желание Хелен, возможный подарок Дмитрия, пока не забронирован.",
+  "chapter": "tsars",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Manhã livre.",
+    "ru-RU": "Свободное утро.",
+    "en": "Free morning."
+   },
+   "afternoon": {
+    "pt-BR": "Hotel National com vista do Kremlin: desejo especial, possível presente de Dmitriy, não reservado.",
+    "ru-RU": "«Националь» с видом на Кремль: особое желание, возможный подарок Дмитрия, не забронирован.",
+    "en": "Hotel National with a Kremlin view: a special wish, possibly Dmitriy's gift, not booked."
+   },
+   "evening": {
+    "pt-BR": "Jantar com vista, se houver a reserva.",
+    "ru-RU": "Ужин с видом, если будет бронь.",
+    "en": "Dinner with a view, if booked."
+   }
+  },
+  "context": {
+   "pt-BR": "O National (1903) fica em frente ao Kremlin e à Praça Manege.",
+   "ru-RU": "«Националь» (1903) стоит напротив Кремля и Манежной площади.",
+   "en": "The National (1903) faces the Kremlin and Manege Square."
+  },
+  "logistics": {
+   "pt-BR": "Desejo opcional, ainda não reservado.",
+   "ru-RU": "По желанию, пока не забронировано.",
+   "en": "An optional wish, not booked."
+  },
+  "weather_alternative": {
+   "pt-BR": "Sem impacto.",
+   "ru-RU": "Без влияния.",
+   "en": "No impact."
+  },
+  "bookings": [],
+  "optional": [
+   {
+    "pt-BR": "Noite no National (presente opcional).",
+    "ru-RU": "Ночь в «Национале» (подарок по желанию).",
+    "en": "A night at the National (optional gift)."
+   }
+  ]
+ },
+ {
+  "date": "2027-03-20",
+  "stay_id": "S11",
+  "status": "recommended_conditional",
+  "pt-BR": "Café da manhã especial se National confirmado; restante da estadia flexível.",
+  "ru-RU": "Особенный завтрак при подтверждении National; дальнейшее пребывание гибкое.",
+  "chapter": "tsars",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Café da manhã especial, se o National for confirmado.",
+    "ru-RU": "Особый завтрак, если «Националь» подтвердится.",
+    "en": "Special breakfast, if the National is confirmed."
+   },
+   "afternoon": {
+    "pt-BR": "Restante da estadia flexível; possível data do voo para Madri (20–24/mar).",
+    "ru-RU": "Остальное время гибкое; возможная дата рейса в Мадрид (20–24 марта).",
+    "en": "The rest of the stay is flexible; possible date of the Madrid flight (20–24 Mar)."
+   },
+   "evening": {
+    "pt-BR": "Conforme a data escolhida para F07.",
+    "ru-RU": "В зависимости от даты F07.",
+    "en": "Depends on the date chosen for F07."
+   }
+  },
+  "context": {
+   "pt-BR": "A partir daqui o roteiro depende da data do voo Moscou → Madri.",
+   "ru-RU": "Дальше маршрут зависит от даты рейса Москва → Мадрид.",
+   "en": "From here the plan depends on the Moscow → Madrid flight date."
+  },
+  "logistics": {
+   "pt-BR": "Escolher a data do F07 define noites em Moscou e Madri.",
+   "ru-RU": "Дата F07 определяет ночи в Москве и Мадриде.",
+   "en": "The F07 date sets the Moscow and Madrid nights."
+  },
+  "weather_alternative": {
+   "pt-BR": "Sem impacto.",
+   "ru-RU": "Без влияния.",
+   "en": "No impact."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-21",
+  "stay_id": "S11",
+  "status": "recommended_conditional",
+  "pt-BR": "Dia flexível em Moscou ou retorno conforme voo confirmado.",
+  "ru-RU": "Гибкий день в Москве или возвращение по подтверждённому рейсу.",
+  "chapter": "tsars",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Dia flexível em Moscou ou voo, conforme F07.",
+    "ru-RU": "Гибкий день в Москве или перелёт — по F07.",
+    "en": "Flexible day in Moscow or the flight, per F07."
+   },
+   "afternoon": {
+    "pt-BR": "Kolomenskoye ou VDNKh, se ainda em Moscou.",
+    "ru-RU": "Коломенское или ВДНХ, если ещё в Москве.",
+    "en": "Kolomenskoye or VDNKh, if still in Moscow."
+   },
+   "evening": {
+    "pt-BR": "Teatro Bolshoi, se houver ingresso.",
+    "ru-RU": "Большой театр, если будут билеты.",
+    "en": "The Bolshoi, if tickets exist."
+   }
+  },
+  "context": {
+   "pt-BR": "Kolomenskoye foi residência de verão dos czares.",
+   "ru-RU": "Коломенское было летней резиденцией царей.",
+   "en": "Kolomenskoye was a summer residence of the tsars."
+  },
+  "logistics": {
+   "pt-BR": "Depende da data do F07.",
+   "ru-RU": "Зависит от даты F07.",
+   "en": "Depends on the F07 date."
+  },
+  "weather_alternative": {
+   "pt-BR": "Frio: preferir VDNKh (pavilhões cobertos).",
+   "ru-RU": "Холод: лучше ВДНХ (крытые павильоны).",
+   "en": "Cold: prefer VDNKh (covered pavilions)."
+  },
+  "bookings": [],
+  "optional": [
+   {
+    "pt-BR": "Bolshoi (ingressos a verificar).",
+    "ru-RU": "Большой театр (билеты уточнить).",
+    "en": "Bolshoi (tickets to verify)."
+   }
+  ]
+ },
+ {
+  "date": "2027-03-22",
+  "stay_id": "S11",
+  "status": "recommended_conditional",
+  "pt-BR": "Reserva de tempo para Moscou ou trânsito para Madri.",
+  "ru-RU": "Резерв времени для Москвы или перелёта в Мадрид.",
+  "chapter": "tsars",
+  "effort": "low",
+  "plan": {
+   "morning": {
+    "pt-BR": "Reserva de tempo em Moscou ou trânsito para Madri.",
+    "ru-RU": "Запас времени в Москве или перелёт в Мадрид.",
+    "en": "Buffer in Moscow or transit to Madrid."
+   },
+   "afternoon": {
+    "pt-BR": "Conforme F07.",
+    "ru-RU": "По F07.",
+    "en": "Per F07."
+   },
+   "evening": {
+    "pt-BR": "Conforme F07.",
+    "ru-RU": "По F07.",
+    "en": "Per F07."
+   }
+  },
+  "context": {
+   "pt-BR": "Dia de folga do roteiro.",
+   "ru-RU": "Резервный день маршрута.",
+   "en": "Buffer day in the plan."
+  },
+  "logistics": {
+   "pt-BR": "Hospedagem depende da data do voo.",
+   "ru-RU": "Жильё зависит от даты рейса.",
+   "en": "Lodging depends on the flight date."
+  },
+  "weather_alternative": {
+   "pt-BR": "Sem impacto.",
+   "ru-RU": "Без влияния.",
+   "en": "No impact."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-23",
+  "stay_id": "S12",
+  "status": "recommended_conditional",
+  "pt-BR": "Retorno provável via Madri; ajustar ao voo efetivo.",
+  "ru-RU": "Предполагаемое возвращение через Мадрид; уточнить по билету.",
+  "chapter": "tsars",
+  "effort": "low",
+  "plan": {
+   "morning": {
     "pt-BR": "Retorno provável via Madri; ajustar ao voo efetivo.",
-    "ru-RU": "Предполагаемое возвращение через Мадрид; уточнить по билету."
+    "ru-RU": "Вероятное возвращение через Мадрид; по фактическому рейсу.",
+    "en": "Probable return via Madrid; adjust to the actual flight."
+   },
+   "afternoon": {
+    "pt-BR": "Madri: Retiro ou Prado, se já chegou.",
+    "ru-RU": "Мадрид: Ретиро или Прадо, если уже прилетели.",
+    "en": "Madrid: the Retiro or the Prado, if already there."
+   },
+   "evening": {
+    "pt-BR": "Jantar de tapas.",
+    "ru-RU": "Ужин с тапас.",
+    "en": "Tapas dinner."
+   }
   },
-  {
-    "date": "2027-03-24",
-    "stay_id": "S12",
-    "status": "recommended_conditional",
+  "context": {
+   "pt-BR": "Madri é o ponto de partida do CA897 em 25/mar.",
+   "ru-RU": "Мадрид — точка вылета CA897 25 марта.",
+   "en": "Madrid is where CA897 departs on 25 Mar."
+  },
+  "logistics": {
+   "pt-BR": "Hospedagem em Madri depende do F07.",
+   "ru-RU": "Жильё в Мадриде зависит от F07.",
+   "en": "Madrid lodging depends on F07."
+  },
+  "weather_alternative": {
+   "pt-BR": "Primavera amena.",
+   "ru-RU": "Мягкая весна.",
+   "en": "Mild spring."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-24",
+  "stay_id": "S12",
+  "status": "recommended_conditional",
+  "pt-BR": "Dia de contingência para conexão e descanso.",
+  "ru-RU": "Резервный день для пересадки и отдыха.",
+  "chapter": "tsars",
+  "effort": "low",
+  "plan": {
+   "morning": {
     "pt-BR": "Dia de contingência para conexão e descanso.",
-    "ru-RU": "Резервный день для пересадки и отдыха."
+    "ru-RU": "Резервный день на стыковку и отдых.",
+    "en": "Contingency day for connections and rest."
+   },
+   "afternoon": {
+    "pt-BR": "Museu do Prado ou Palácio Real.",
+    "ru-RU": "Музей Прадо или Королевский дворец.",
+    "en": "Prado Museum or the Royal Palace."
+   },
+   "evening": {
+    "pt-BR": "Fazer as malas para o voo de volta.",
+    "ru-RU": "Собрать вещи к обратному рейсу.",
+    "en": "Pack for the flight home."
+   }
   },
-  {
-    "date": "2027-03-25",
-    "stay_id": "S12",
-    "status": "recommended_conditional",
-    "pt-BR": "Retorno internacional conforme bilhete; conferir rota completa.",
-    "ru-RU": "Международный вылет согласно билету; проверить полный маршрут."
-  }
+  "context": {
+   "pt-BR": "Último dia na Europa.",
+   "ru-RU": "Последний день в Европе.",
+   "en": "Last day in Europe."
+  },
+  "logistics": {
+   "pt-BR": "Conferir bagagem (2 peças no bilhete GRU-MAD-GRU).",
+   "ru-RU": "Проверить багаж (2 места по билету GRU-MAD-GRU).",
+   "en": "Check baggage (2 pieces on the GRU-MAD-GRU ticket)."
+  },
+  "weather_alternative": {
+   "pt-BR": "Sem impacto.",
+   "ru-RU": "Без влияния.",
+   "en": "No impact."
+  },
+  "bookings": [],
+  "optional": []
+ },
+ {
+  "date": "2027-03-25",
+  "stay_id": "S12",
+  "status": "recommended_conditional",
+  "pt-BR": "Retorno internacional conforme bilhete; conferir rota completa.",
+  "ru-RU": "Международный вылет согласно билету; проверить полный маршрут.",
+  "chapter": "tsars",
+  "effort": "moderate",
+  "plan": {
+   "morning": {
+    "pt-BR": "Manhã livre em Madri.",
+    "ru-RU": "Свободное утро в Мадриде.",
+    "en": "Free morning in Madrid."
+   },
+   "afternoon": {
+    "pt-BR": "Ida ao aeroporto de Barajas com folga.",
+    "ru-RU": "В аэропорт Барахас с запасом.",
+    "en": "To Barajas airport with time to spare."
+   },
+   "evening": {
+    "pt-BR": "CA897 sai às 22:30 para São Paulo; conferir a rota completa do bilhete.",
+    "ru-RU": "CA897 вылетает в 22:30 в Сан-Паулу; проверить полный маршрут билета.",
+    "en": "CA897 leaves at 22:30 for São Paulo; check the full ticket routing."
+   }
+  },
+  "context": {
+   "pt-BR": "Fim da viagem de 42 dias.",
+   "ru-RU": "Конец 42-дневного путешествия.",
+   "en": "End of the 42-day journey."
+  },
+  "logistics": {
+   "pt-BR": "CA897 não é endossável: chegar cedo.",
+   "ru-RU": "CA897 не подлежит переоформлению: приехать заранее.",
+   "en": "CA897 is non-endorsable: arrive early."
+  },
+  "weather_alternative": {
+   "pt-BR": "Sem impacto.",
+   "ru-RU": "Без влияния.",
+   "en": "No impact."
+  },
+  "bookings": [],
+  "optional": []
+ }
 ]

@@ -34,7 +34,7 @@ describe('canonical route geometry', () => {
 
   it('marks monitored legs pending and the probable return probable', () => {
     const g = buildRouteGeometry(base);
-    for (const id of ['F03', 'F04', 'F05', 'F06', 'T01', 'T06']) expect(line(g, id)?.properties.status).toBe('pending');
+    for (const id of ['F04', 'F05', 'F06', 'T01', 'T06']) expect(line(g, id)?.properties.status).toBe('pending');
     expect(line(g, 'F07')?.properties.status).toBe('probable');
   });
 
@@ -109,7 +109,22 @@ describe('canonical route geometry', () => {
     expect(focusBounds(g, ['NOPE'])).toBeNull();
   });
 
+  it('draws the Turkish order BUD→IST→PEK as authorized (not ticketed) through an Istanbul transit point', () => {
+    const g = buildRouteGeometry(base);
+    const f03 = line(g, 'F03')!;
+    expect(f03.properties).toMatchObject({ status: 'authorized', from: 'S01', to: 'S02', via: ['Istanbul'] });
+    const ist = g.stops.features.find((f) => f.properties.id === 'Istanbul')!;
+    expect(ist.properties).toMatchObject({ kind: 'transit', order: null, code: 'IST', anchors: ['F03'] });
+    const c = f03.geometry.coordinates as LonLat[];
+    expect(c.some((p) => Math.abs(p[0] - 28.75) < 0.01 && Math.abs(p[1] - 41.28) < 0.01)).toBe(true);   // passes through IST
+    // a transit point is not an overnight stay: S01→S02 stays consecutive in the numbered stops
+    expect(g.stops.features.filter((f) => f.properties.kind === 'stay').map((f) => f.properties.id).slice(0, 2)).toEqual(['S01', 'S02']);
+    expect(g.unresolved.some((u) => u.id === 'F03')).toBe(false);
+  });
+
   it('maps booking states without promoting plans', () => {
+    expect(lineStatus({ booking_status: 'payment_approved_ticketing_pending' })).toBe('authorized');
+    expect(lineStatus({ booking_status: 'ticketed' })).toBe('booked');
     expect(lineStatus({ booking_status: 'planned' })).toBe('pending');
     expect(lineStatus({ booking_status: 'unbooked' })).toBe('pending');
     expect(lineStatus({ booking_status: 'confirmed' })).toBe('booked');

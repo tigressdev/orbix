@@ -5,8 +5,10 @@ import type { Topology } from 'topojson-specification';
 // Same-origin file (public/geo): no third-party CDN between the user and the country shapes.
 export const COUNTRIES_URL = '/geo/countries-110m.json';
 
-export async function loadCountries(): Promise<FeatureCollection> {
-  const res = await fetch(COUNTRIES_URL);
+export type Detail = '110m' | '50m';
+/** 110m for the world view; 50m (same Natural Earth release, bundled in public/geo) when focused on China or a corridor. */
+export async function loadCountries(detail: Detail = '110m'): Promise<FeatureCollection> {
+  const res = await fetch(detail === '110m' ? COUNTRIES_URL : '/geo/countries-50m.json');
   if (!res.ok) throw new Error(`countries file: ${res.status}`);
   const topo = (await res.json()) as Topology;
   return fixAntimeridian(feature(topo, topo.objects.countries as never) as unknown as FeatureCollection);

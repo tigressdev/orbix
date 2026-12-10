@@ -78,12 +78,15 @@ class RouteContinuity(unittest.TestCase):
         m["itinerary"][3]["nights"] = 4
         self.assertIn("STAY_OVERLAP", codes(errors(m)))
 
-    def test_budapest_beijing_gap_is_a_contingency_not_an_error(self):
+    def test_budapest_beijing_night_is_spent_on_board(self):
+        # since 2026-12-10 F03 (Turkish BUD-IST-PEK) is bought and lands 15 Feb 05:10: the 14->15 night is on board, not a gap
         issues = validate.validate(MAN)["issues"]
-        self.assertIn("ARRIVAL_CONTINGENCY", {i["code"] for i in issues if i["severity"] == "warning"})
+        self.assertFalse([i for i in issues if i["code"] in ("ARRIVAL_CONTINGENCY", "UNCOVERED_NIGHT", "STAY_GAP", "NO_CONNECTING_LEG")])
         m = copy.deepcopy(MAN)
-        m["itinerary"][1].pop("arrival_depends_on")                       # without the F03 dependency the 2-day gap is an error
-        self.assertIn("STAY_GAP", codes(errors(m)))
+        f03 = next(a for a in m["anchors"] if a["id"] == "F03")
+        f03.pop("scheduled_local"); f03["arrive_local"] = "2027-02-14T23:00"   # a same-day arrival would leave the night uncovered
+        m["itinerary"][1].pop("arrival_depends_on")
+        self.assertIn("UNCOVERED_NIGHT", codes(errors(m)))
 
     def test_madrid_arrival_unknown_until_f07(self):
         i = next(i for i in validate.validate(MAN)["issues"] if i["code"] == "ARRIVAL_UNKNOWN")
@@ -96,30 +99,32 @@ class RouteContinuity(unittest.TestCase):
 
     def test_hotel_continuity_double_booking_and_outside_stay(self):
         m = copy.deepcopy(MAN)
-        m["hotels"][3]["checkin"] = "2027-02-19"                        # Bolanting overlaps Shiguang on the 19th
+        bol = lambda m: next(h for h in m["hotels"] if h["id"] == "H_NANJING_02")  # noqa: E731
+        bol(m)["checkin"] = "2027-02-19"                                 # Bolanting overlaps Shiguang on the 19th
         self.assertIn("HOTEL_DOUBLE_BOOKED", codes(errors(m)))
         m = copy.deepcopy(MAN)
-        m["hotels"][3]["checkout"] = "2027-02-23"
+        bol(m)["checkout"] = "2027-02-23"
         self.assertIn("HOTEL_OUTSIDE_STAY", codes(errors(m)))
 
     def test_nanjing_hotels_hand_over_without_gap(self):
         issues = validate.validate(MAN)["issues"]
         self.assertFalse([i for i in issues if i["code"] == "NIGHTS_WITHOUT_HOTEL" and "S03" in i["ids"]])
 
-    def test_beijing_arrival_depends_on_budapest_flight(self):
-        sc = {s["flight_date"]: s for s in validate.beijing_scenarios(MAN)}
-        self.assertEqual(sc["2027-02-14"]["beijing_arrival"], "2027-02-15")
-        self.assertEqual(sc["2027-02-14"]["uncovered_nights"], ["2027-02-15"])      # Anjia starts on the 16th
-        self.assertEqual(sc["2027-02-15"]["beijing_arrival"], "2027-02-16")
-        self.assertEqual(sc["2027-02-15"]["uncovered_nights"], [])
-        self.assertEqual(sc["2027-02-15"]["budapest_nights"], 3)
-        self.assertEqual(sc["2027-02-15"]["budapest_uncovered_nights"], ["2027-02-14"])    # Budapest hotel ends on the 14th
-        self.assertEqual(sc["2027-02-14"]["budapest_uncovered_nights"], [])
+    def test_beijing_arrival_fixed_by_turkish(self):
+        sc = validate.beijing_scenarios(MAN)
+        self.assertEqual(len(sc), 1)                                                  # one flight date: F03 is bought
+        self.assertEqual((sc[0]["flight_date"], sc[0]["beijing_arrival"], sc[0]["nights"]), ("2027-02-14", "2027-02-15", 4))
+        self.assertEqual(sc[0]["uncovered_nights"], [])                               # 15-16 Feb has its own obligation record
+        self.assertEqual(sc[0]["budapest_uncovered_nights"], [])
+        s02 = next(s for s in M.stays(MAN) if s["id"] == "S02")
+        self.assertEqual((s02["arrival"], s02["departure"], s02["nights"]), ("2027-02-15", "2027-02-19", 4))
 
     def test_contingencies_are_derived_not_applied(self):
         c = {x["id"]: x for x in validate.contingencies(MAN)}
-        self.assertEqual(c["C01"]["derived"], [{"flight_date": "2027-02-14", "beijing_arrival": "2027-02-15", "uncovered_nights": ["2027-02-15"]}])
-        self.assertEqual(c["C02"]["derived"], [{"flight_date": "2027-02-15", "budapest_extension_nights": ["2027-02-14"]}])
+        self.assertEqual(c["C01"]["state"], "triggered")
+        self.assertEqual(c["C01"]["derived"], [{"beijing_arrival": "2027-02-15", "obligations": [
+            {"id": "H_BEIJING_02", "checkin": "2027-02-15", "checkout": "2027-02-16", "booking_status": "undecided"}]}])
+        self.assertEqual(c["C02"]["state"], "not_triggered")
         self.assertEqual(c["C03"]["state"], "open")
         self.assertEqual(c["C04"]["state"], "pending_f07")
         by = {x["flight_date"]: x for x in c["C04"]["derived"]}
@@ -322,7 +327,7 @@ class PaymentBalance(unittest.TestCase):
         self.assertEqual(paid["scheduled"], [{"id": "H_BEIJING_01", "date": "2027-02-13"}])               # scheduled is not paid
         self.assertFalse(paid["complete"])
         self.assertEqual(L["views"]["projected_shared_costs"]["total"], {"BRL": "2410.58", "EUR": "391.30", "RUB": "35275.29"})
-        self.assertEqual({x["id"] for x in L["excluded"]}, {"H_BUDAPEST_01", "H_MOSCOW_01", "H_MOSCOW_NATIONAL"})
+        self.assertEqual({x["id"] for x in L["excluded"]}, {"H_BEIJING_02", "H_BUDAPEST_01", "H_MOSCOW_01", "H_MOSCOW_NATIONAL"})
 
     def test_confirmed_booking_is_not_paid_and_unknown_is_not_zero(self):
         m = copy.deepcopy(MAN)
@@ -337,7 +342,7 @@ class PaymentBalance(unittest.TestCase):
         r = ledger.balance(MAN, RATES)
         self.assertEqual([g["id"] for g in r["gifts"]], ["H_MOSCOW_NATIONAL"])
         self.assertEqual((r["gifts"][0]["gift_from"], r["gifts"][0]["gift_to"], r["gifts"][0]["optional"]), ("Dmitriy", "Helen", True))
-        self.assertEqual(sorted(x["id"] for x in r["solo_costs"]), ["H_BUDAPEST_01", "H_MOSCOW_01"])
+        self.assertEqual(sorted(x["id"] for x in r["solo_costs"]), ["H_BEIJING_02", "H_BUDAPEST_01", "H_MOSCOW_01"])
         for v in ledger.VIEWS:
             self.assertNotIn("H_MOSCOW_NATIONAL", r[v]["hotels"] + r[v]["unknown_amount"] + r[v]["unassigned_payer"])
         m = copy.deepcopy(MAN)                                              # even with a price and a payer the gift never counts
@@ -405,9 +410,9 @@ class ExcludedRoutes(unittest.TestCase):
 
     def test_active_jobs_come_from_manifest(self):
         jobs = planner.active_jobs(CFG)
-        self.assertEqual({j.stage for j in jobs}, {"F03", "F04", "F05", "F06", "F07"})
+        self.assertEqual({j.stage for j in jobs}, {"F04", "F05", "F06", "F07"})     # F03 bought 2026-12-10: never searched again
         self.assertEqual(len([j for j in jobs if j.stage == "F07"]), 5)           # 20..24 March
-        self.assertIn(("BUD", "PEK,PKX", "2027-02-15"), {(j.origin, j.destination, j.date) for j in jobs})
+        self.assertFalse([j for j in jobs if j.origin.startswith("BUD")])
 
     def test_no_excluded_destination_in_any_active_search(self):
         r = tracking.audit_active(CFG, MAN, empty_db())
@@ -476,7 +481,8 @@ class SchemaMapping(unittest.TestCase):
         self.assertEqual(M.leg_travelers(MAN, legs["F07"]), ["Helen"])
         v = view.build(today=TODAY, m=MAN)
         f03 = next(lg for lg in v["legs"] if lg["id"] == "F03")
-        self.assertEqual(f03["prices"]["target"]["travelers"], 1)          # USD 550 target is per person; party of one
+        self.assertNotIn("prices", f03)                                    # a booked obligation carries no market price or target
+        self.assertEqual(f03["travelers"], ["Helen"])
 
     def test_legacy_v1_manifest_still_loads(self):
         old = ROOT / "config" / "itinerary" / "archive" / "china_russia_2027.v1-2026-12-05.json"
@@ -574,19 +580,18 @@ class DailyJourney(unittest.TestCase):
 
 
 class CA720Evidence(unittest.TestCase):
-    def test_rejected_class_t_offer_is_not_ticketed(self):
-        f03 = next(f for f in MAN["flight_tracking"] if f["id"] == "F03")
-        ev = f03["latest_evidence"]
+    def test_ca720_is_superseded_history_not_an_acquisition(self):
+        self.assertFalse([f for f in MAN["flight_tracking"] if f["id"] == "F03" or f.get("preferred_flight") == "CA720"])
+        old = next(s for s in MAN["superseded_acquisitions"] if s["product"] == "CA720")
+        ev = old["latest_evidence"]                                                                       # evidence kept as history
         self.assertEqual((ev["observed_low"]["amount"], ev["observed_low"]["currency"], ev["observed_low"]["booking_class"]), (162000, "HUF", "T"))
         self.assertFalse(ev["ticketed"])
-        self.assertEqual(f03["booking_status"], "unbooked")
+        self.assertEqual((old["status"], old["enabled"], old["alerts"], old["collection"]), ("historical_superseded", False, "disabled", "disabled"))
         v = view.build(today=TODAY, m=MAN)
-        leg = next(lg for lg in v["legs"] if lg["id"] == "F03")
-        self.assertNotEqual(leg["booking_status"], "confirmed")
-        self.assertTrue(any("rejected at checkout" in d["text"] and "not an executable fare" in d["text"] for d in v["decisions"]))
-        fin = costs.build(v, MAN, CFG.get("fixed") or {}, RATES, TODAY)
-        row = next(r for r in fin["expense_rows"] if r["expense_id"] == "EXP_F03")
-        self.assertNotEqual(row["tier"], "confirmed")                                                     # never a purchase
+        self.assertFalse([d for d in v["decisions"] if "CA720" in d["text"] and d["priority"] in ("P0", "P1")])
+        it = {x["id"]: x for x in v["acquisitions"]["items"]}
+        self.assertEqual((it["F03~CA720"]["state"], it["F03~CA720"]["priority"], it["F03~CA720"]["active_collection"]), ("historical_superseded", None, False))
+        self.assertNotIn("F03~CA720", v["acquisitions"]["queue"])
 
     def test_rail_sale_dates_are_travel_minus_14(self):
         for t in MAN["rail_tracking"]:
@@ -602,9 +607,11 @@ class HistoricalData(unittest.TestCase):
         ca720 = [o for o in rows if o["product"].startswith("CA720 BUD-PEK")]
         self.assertGreaterEqual(len(ca720), 106)
         h = tracking.history(MAN, rates=RATES)
-        self.assertEqual(h["F03"]["count"], len([o for o in ca720 if o["product"].startswith(("CA720 BUD-PEK 2027-02-14", "CA720 BUD-PEK 2027-02-15"))
-                                                 and _num(o["price"])]))
-        self.assertTrue(all(p["kind"] in ("observed", "historical_reference") for p in h["F03"]["points"]))
+        self.assertNotIn("F03", h)                                                       # Turkish has no CA720 price history
+        self.assertTrue(h["F03~CA720"]["superseded"])
+        self.assertEqual(h["F03~CA720"]["count"], len([o for o in ca720 if o["product"].startswith(("CA720 BUD-PEK 2027-02-14", "CA720 BUD-PEK 2027-02-15"))
+                                                       and _num(o["price"])]))
+        self.assertTrue(all(p["kind"] in ("observed", "historical_reference") for p in h["F03~CA720"]["points"]))
 
     def test_view_never_claims_live_availability_for_observations(self):
         v = view.build(today=TODAY, m=MAN)

@@ -12,6 +12,17 @@ from pathlib import Path
 from . import observations_log as L
 from .money import D, q2
 
+# Superseded on 2026-12-10: Helen bought Turkish Airlines (F03) instead of CA720. Snapshots and alerts are disabled; the history in
+# data/observations/price_observations.jsonl stays untouched and readable. `alerts()` remains a pure function for the tests.
+STATUS = "historical_superseded"
+SUPERSEDED_ON = "2026-12-10"
+
+
+def ensure_active():
+    """Raise SystemExit: CA720 is no longer an acquisition, so no billed search or alert may run for it."""
+    raise SystemExit(f"CA720 watch retired on {SUPERSEDED_ON} (F03 bought on Turkish Airlines): history only, no snapshot or alert.")
+
+
 PRIMARY = "2027-02-14"
 CONTROLS = ("2027-02-13", "2027-02-19", "2027-02-21")
 BUY_DATES = (PRIMARY, "2027-02-13")          # dates that would actually be bought (13 Feb shortens Budapest by a night)

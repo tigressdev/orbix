@@ -1,21 +1,27 @@
 # China 2027 — otimizador de rotas e tarifas
 
-## ORBIX 2.1 — integração em desenvolvimento
+## ORBIX 4.0 — Journey Execution Studio (branch `feature/orbix-4.0-execution-studio`, não publicada)
 
-O frontend React/Vite fica em `frontend/`: `npm run dev`, `npm run typecheck`, `npm test`, `npm run build`.
-ORBIX Quali-T: itinerário definido no Journey, Flight Concierge (política pessoal de qualidade) e o seletor compartilhado de datas flexíveis.
-A comparação de retornos usa os endpoints Python `/api/flex/coverage` e `/api/flex/corridors`; preços ausentes continuam desconhecidos.
-Estado da recuperação, fontes, validações executadas e pendências de ambiente: [docs/HANDOFF.md](docs/HANDOFF.md).
-Esta branch não foi publicada em produção; a validação integrada ainda precisa ser concluída.
+Fonte de verdade: `config/itinerary/china_russia_2027.json` (manifesto 2026-12-10) + overlay `china_russia_2027.repo.json`;
+motor em `src/flightintel/itinerary/`. Detalhes: [docs/ITINERARY_MANIFEST.md](docs/ITINERARY_MANIFEST.md); passagem de bastão: [docs/HANDOFF.md](docs/HANDOFF.md).
 
-Monitora voos só-ida e monta itinerários completos **MAD → (parada opcional) → Pequim → Moscou → hub → MAD**,
-ranqueados por custo total (voos + hotel + bagagem + penalidade de risco).
+- **Home `/`**: Flat Atlas (mapa plano SVG, Natural Earth empacotado, sem tiles nem WebGL), rota cronológica, fila de prioridade, finanças.
+- **Itinerary `/itinerary`** e **share `/itinerary/share`**: mesmo mapa; guia editorial de 42 dias em 7 capítulos (PT/RU, EN parcial);
+  o share não leva preço, pagamento, bilhete nem reserva.
+- **Acquisitions `/acquisitions`**: uma fila só (P0–P3) calculada no servidor (`itinerary/acquisitions.py`), calendário de venda de trens
+  (T−14, fuso local), histórico do que foi substituído (CA720).
+- **Finances `/finances`**: motor único `itinerary/costs.py`; observado ≠ meta ≠ compromisso ≠ autorizado ≠ liquidado; desconhecido = `null`.
 
-## Fatos confirmados (bilhete CA, emitido 10/out/2026)
-- GRU → MAD: CA898, 11/fev/2027, chega em Madri **22:35**. 2 peças de bagagem.
-- MAD → GRU: CA897, **25/mar/2027 22:30** (chega 26/mar 05:30). Não endossável, com multa.
-- Nada mais foi comprado. Paradas candidatas (Budapeste, Viena, Zurique, Genebra, Varsóvia, Istambul, Belgrado) **não estão reservadas**.
-- Plano: Pequim primeiro; **volta pela Rússia (decidido, prioridade)**; 14/mar sem voo (aniversário). Dias em Moscou em aberto — ajuste `stay_rules_hours.MOSCOW`. Contexto: `docs/CONTEXT.md`.
+Frontend React/Vite em `frontend/`: `npm run dev`, `npm run typecheck`, `npm test`, `npm run build`, `npm run e2e`
+(precisa da API de testes: `FI_USERS='{}' python trip.py serve --port 8766` e `API_URL=http://localhost:8766 npx vite preview`;
+autenticação: `bash frontend/e2e/run-auth.sh`, contas descartáveis com senha aleatória).
+
+## Fatos confirmados
+- GRU → MAD: CA898, 11/fev/2027, chega em Madri **22:35**. MAD → GRU: CA897, **25/mar/2027 22:30** (não endossável).
+- MAD → BUD: FR6713, 12/fev 06:00 (comprado em 02/12/2026).
+- BUD → IST → PEK: Turkish Airlines via Trip.com (F03), 14/fev 09:10 → 15/fev 05:10. **Pagamento aprovado, emissão do bilhete pendente**
+  (prazo 11/12/2026 17:14 CET). Número do bilhete, localizador e assento ainda desconhecidos.
+- Hotéis confirmados e o que falta comprar: `trip.py itinerary summary` ou `/acquisitions`. Contexto: `docs/CONTEXT.md`.
 
 ## Uso
 Python 3.11+, sem pacotes.
@@ -31,23 +37,13 @@ python trip.py report                       # site/index.html
 python trip.py alert --dry-run              # queda >= alert_drop_percent vs. menor valor já visto
 ```
 
-## ORBIX — The Journey Intelligence Studio (localhost)
-*The Economics of Exploration. Explore the world. Optimize the journey.*
+## Servidor local
 ```bash
-python trip.py serve          # http://localhost:8765  (somente 127.0.0.1)
+python trip.py serve          # http://localhost:8765  (somente 127.0.0.1), login obrigatório
+python trip.py itinerary validate|audit|assets|summary|rail
 ```
-Interface em inglês (conforme o brief), sobre o mesmo motor de cotações reais, regras e orçamento.
-- **Mapa** (MapLibre, atlas sem tiles): rotas *confirmed* (sólidas), *selected* (teal), *suggested* (tracejadas) e *exploring* (âmbar, ao passar o mouse num destino).
-- **Journey**: o ramo em foco como capítulos (datas, noites, voo, custos, hotel editável, notas, aniversário).
-- **+ Explore next destination**: gaveta com cartões de destino (5 rankings, filtro estrito) e depois os voos reais, com fonte e data da última observação.
-- **Decision tree**: grafo SVG com ramos, recolher/expandir, duplicar, remover (com desfazer), fixar para comparar.
-- **Compare**: 2–4 ramos lado a lado; ramos incompletos nunca competem com completos.
-- **Insights**: lowest-cost, balanced, cultural, time-efficient e opportunity, com motivos calculados; economia da parada europeia; lacunas de dados.
-- Cada ramo recalcula o próprio custo no servidor (`/api/evaluate`): prefixos compartilhados nunca são somados duas vezes.
-- Estado (cenários, ramos, notas, edições) persiste em `data/quotes.sqlite` (tabela `app_state`) e em `localStorage`. *Preferences → Reset exploration* recomeça.
-- Custos: voos = **observados**; hotel, bagagem (1/bilhete) e transfer (R$ 60/chegada) = **estimativas** (`config/trip.json`). A passagem comprada (R$ 3.209,80) fica fora do orçamento, salvo opção.
-- Metadados editoriais das cidades (país, rótulo, nota de interesse 1–10, notas de aniversário): `config/cities.json`.
-- Precisa de internet para MapLibre, contornos de países e fontes (CDNs com versão fixa); sem isso o resto funciona e o mapa mostra um aviso.
+O estudo de rotas anterior (Journey, árvore de decisão, Compare, Insights, mapa MapLibre) saiu do app; o motor de descoberta e os
+endpoints antigos continuam no backend para a coleta histórica (ver `docs/ITINERARY_MANIFEST.md → Fora do escopo`).
 
 Cotações lidas à mão do Google Flights entram com `python trip.py import data/quotes/browser_quotes_YYYY-MM-DD_*.txt` (provider `browser`, vencem em 7 dias).
 `python trip.py outbound` imprime o comparativo Madri→Pequim no terminal.
@@ -56,8 +52,8 @@ Cotações lidas à mão do Google Flights entram com `python trip.py import dat
 ```text
 config/trip.json       regras, estágios de busca, custos estimados  ← o que você edita
 config/airports.json   cidade e fuso de cada aeroporto
-src/flightintel/       core · planner · providers/ · itineraries · explore · insights · importer · webapp · report · alerts · cli
-public/                index.html + assets/css + assets/js (módulos ES: store, map, journey, explore, tree, compare, insights, pulse, login...)
+src/flightintel/       itinerary/ (manifest, validate, acquisitions, costs, view…) · intel/ · core · planner · providers/ · webapp · cli
+frontend/              React + Vite + TypeScript (features/atlas = Flat Atlas; home, itinerary, acquisitions, finance, price-pulse)
 api/index.py           entrada da função Python do Vercel (WSGI)
 scripts/               build_data.py (gera banco e análise do deploy) · make_user.py (usuários)
 tools/                 gflights_extract.js (extrator da rotina diária)

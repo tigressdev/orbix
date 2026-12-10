@@ -38,7 +38,13 @@ export interface Leg {
   preferred_train?: string | null; priority?: string | null; payer?: string | null; flight?: string | null; booking_status: string; tracked?: boolean;
   alternative_group?: string | null; mode?: string | null; estimated_minutes?: number | null; history_count?: number; travelers?: string[];
   comparison_only?: boolean | null; prices?: { latest?: Norm; target?: Norm; reference?: Norm }; booking_window?: RailWindow;
+  /** connection airports (Turkish order: ['IST']); transit points, never stays */ via?: string[];
+  carrier?: string | null; segments?: LegSegment[]; connection?: { airport: string; minutes: number; overnight?: boolean } | null; elapsed_minutes?: number | null;
+  baggage?: Record<string, string | number | null> | null; ticketing?: Ticketing | null; supersedes?: string | null;
 }
+export interface LegSegment { seq: number; flight: string | null; flight_number_status?: string; origin: string; destination: string; depart_local: string; arrive_local: string; depart_timezone?: string; arrive_timezone?: string }
+/** Ticket issuance is separate from payment: ticket_number / booking_reference / seat stay null until verified, never invented. */
+export interface Ticketing { status: string; issue_deadline?: string | null; ticket_number: string | null; booking_reference: string | null; seat: string | null }
 export interface Hotel {
   id: string; name?: string | null; city: string; stay: string; checkin: string; checkout: string; nights?: number; guests?: number;
   payer: string | null; booking_status: string; payment_status?: string; payment_date?: string; room?: string | null; requires_requote?: boolean;
@@ -49,7 +55,15 @@ export interface Hotel {
   nearby?: string | Record<string, number>; free_cancellation_local?: string; rating?: { value: number; count: number; source: string };
 }
 /** One recommended day (kit 2026-12-07): PT/RU text only; English falls back to Portuguese with a visible label. Never a booking. */
-export interface JourneyDay { date: string; stay_id: string; status: 'recommended' | 'recommended_conditional'; conditional: boolean; text: { pt: string; ru: string } }
+export type Txt = { pt: string; ru: string; en?: string };
+/** A booking the guide RECOMMENDS for a day; recommendation_only is always true and confirmed always false (never a reservation). */
+export interface JourneyBooking { id: string; optional: boolean; advance_booking: boolean; label: Txt; rule?: string | null; recommendation_only: true; confirmed: false }
+/** One day of the 42-day editorial guide: PT/RU (EN where written; otherwise PT with a visible label). Never a booking, never scheduled. */
+export interface JourneyDay {
+  date: string; stay_id: string; status: 'recommended' | 'recommended_conditional'; conditional: boolean; text: Txt;
+  chapter?: string | null; effort?: 'low' | 'moderate' | 'high' | string | null; plan?: Partial<Record<'morning' | 'afternoon' | 'evening', Txt>>;
+  context?: Txt | null; logistics?: Txt | null; weather_alternative?: Txt | null; bookings?: JourneyBooking[]; optional?: Txt[];
+}
 export type Ccy3 = Record<'BRL' | 'EUR' | 'RUB', Money>;
 /** Shared accommodation ledger (costs.accommodation_ledger): original currencies + BRL/EUR/RUB at the manifest planning FX. */
 export interface AccommodationLedger {
@@ -87,9 +101,13 @@ export interface Comparison {
   options: { id: string; mode: string; door_to_door_min: number | null; in_vehicle_min: number | null; luggage: string; luggage_rule?: string | null; connection_risk: string | null; risk_notes: string[]; price_pp_eur: Money; estimate_basis: string | null }[];
 }
 export interface Contingency { id: string; condition: string; action: string; state: string; derived: Record<string, unknown>[]; f08_ticket_routing?: string }
+type L3 = Partial<Record<'pt-BR' | 'ru-RU' | 'en', string>>;
+/** Editorial chapter (overlay editorial_chapters): seven acts of the 42-day guide. */
+export interface Chapter { id: string; n?: number; stays: string[]; emphasis?: string; from?: string; to?: string; title?: L3; lede?: L3 }
 export interface Editorial {
   title?: Partial<Record<'pt-BR' | 'ru-RU' | 'en', string>>;
-  chapters?: { id: string; stays: string[]; emphasis?: string }[];
+  chapters?: Chapter[];
+  kit_chapters?: { id: string; stays: string[]; emphasis?: string }[];
   national_note?: Partial<Record<'pt-BR' | 'ru-RU' | 'en', string>>;
 }
 export interface EventItem { id: string; date?: string; date_range?: string[]; city: string; event?: string; name?: string; program_status?: string; seasonal?: boolean }
@@ -111,7 +129,27 @@ export interface Itinerary extends ItineraryBase {
   rail_policy?: { user_reported_visible_through?: string; opening_rule?: string; booking_window_days_inclusive?: number };
   decisions: { priority: 'P0' | 'P1' | 'P2' | 'P3'; ids: string[]; text: string }[];
   tracking: { source: string | null; active_jobs: number }; note: string;
+  acquisitions: Acquisitions; superseded: Superseded[]; manifest_revision?: Record<string, unknown> | null;
 }
+/** Deterministic acquisition engine (itinerary/acquisitions.py): one ranked queue for flights, rail, lodging and experiences. */
+export type AcqState = 'payment_approved_ticketing_pending' | 'ticketed' | 'reservation_confirmed_payment_scheduled' | 'reservation_confirmed' | 'unbooked_purchasable'
+  | 'shortlisted' | 'waiting_for_sales_window' | 'availability_unknown' | 'requires_user_decision' | 'historical_superseded';
+export interface AcqItem {
+  id: string; kind: 'flight' | 'rail' | 'accommodation' | 'transfer' | 'experience' | string; title: string; date: string | null; travelers?: string[]; owner?: string | null;
+  state: AcqState | string; priority: 'P0' | 'P1' | 'P2' | 'P3' | null; impact?: string; availability?: string; act_by?: string | null; deadline?: string | null;
+  reasons: string[]; next_action: { code: string; text: Record<Lang, string> }; evidence?: Record<string, unknown>; dependents?: string[];
+  days_to_act?: number | null; score?: number; rank?: number; via?: string[];
+}
+export interface RailSale {
+  id: string; travel_date: string; origin: string; destination: string; opens_on: string | null; timezone: string; sale_time_local: string | null; sale_time_verified: boolean;
+  days_until_open: number | null; state: string; mode?: string; comparison_only?: boolean; samples?: number; suggested_sample_date?: string | null;
+  samples_represent_target_date: false; rule: string;
+}
+export interface Acquisitions { today: string; items: AcqItem[]; /** P0 then P1 ids, in rank order */ queue: string[]; counts: Record<string, number>;
+  states: string[]; rail_calendar: RailSale[]; policy: Record<string, unknown> }
+export interface Superseded { id: string; product: string; origin: string[]; destination: string[]; preferred_date?: string; superseded_on: string; superseded_by: string; status: string;
+  latest_evidence?: Record<string, unknown> }
+
 export interface ItineraryShare extends ItineraryBase { share: true; events: EventItem[] }
 
 export const useItinerary = () => useQuery({ queryKey: ['intel', 'itinerary'], queryFn: () => api.get<Itinerary>('/api/intel/itinerary'), staleTime: 5 * 60_000 });

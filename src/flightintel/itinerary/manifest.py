@@ -57,7 +57,7 @@ def load_journey(m, path=None):
         return []
     days = json.loads(p.read_text(encoding="utf-8"))
     sids = {s["id"] for s in m["itinerary"]}
-    seen, out = set(), []
+    seen, out, seen_bookings = set(), [], set()
     for x in days:
         if x["stay_id"] not in sids:
             raise ValueError(f"journey {x['date']}: unknown stay {x['stay_id']}")
@@ -68,8 +68,21 @@ def load_journey(m, path=None):
         if not (x.get("pt-BR") and x.get("ru-RU")):
             raise ValueError(f"journey {x['date']}: missing pt-BR or ru-RU text")
         seen.add(x["date"])
+        for part in ("morning", "afternoon", "evening"):                  # editorial guide (2026-12-10): substantive PT and RU required
+            if "plan" in x and not all((x["plan"].get(part) or {}).get(k) for k in ("pt-BR", "ru-RU")):
+                raise ValueError(f"journey {x['date']}: {part} needs pt-BR and ru-RU")
+        for b in x.get("bookings") or []:
+            if not re.match(r"^B_[A-Z0-9_]+$", b.get("id") or "") or b["id"] in seen_bookings:
+                raise ValueError(f"journey {x['date']}: bad or duplicate booking id {b.get('id')!r}")
+            seen_bookings.add(b["id"])
+        if x.get("effort") not in (None, "low", "moderate", "high"):
+            raise ValueError(f"journey {x['date']}: effort {x.get('effort')!r}")
         out.append({"date": x["date"], "stay_id": x["stay_id"], "status": x["status"], "conditional": x["status"] == "recommended_conditional",
-                    "text": {LOCALES[k]: x[k] for k in ("pt-BR", "ru-RU")}})
+                    "text": {LOCALES[k]: x[k] for k in ("pt-BR", "ru-RU", "en") if x.get(k)}, "chapter": x.get("chapter"), "effort": x.get("effort"),
+                    "plan": {k: _names(v) for k, v in (x.get("plan") or {}).items()},
+                    **{k: _names(x[k]) for k in ("context", "logistics", "weather_alternative") if x.get(k)},
+                    "bookings": [dict(b, label=_names(b["label"]), recommendation_only=True, confirmed=False) for b in x.get("bookings") or []],
+                    "optional": [_names(o) for o in x.get("optional") or []]})
     out.sort(key=lambda x: x["date"])
     for a, b in zip(out, out[1:]):
         if (d(b["date"]) - d(a["date"])).days != 1:
@@ -106,7 +119,7 @@ def normalize(raw, ov):
                      {"lat": c.get("lat"), "lon": c.get("lon"), "coord_precision": c.get("precision"), "names": _names(s.get("labels"))})
     anchors = []
     for a in raw.get("booked_flights", []):
-        o = (ov.get("anchors") or {}).get(a["id"], {})
+        o = legs_ov.get(a["id"], {}) | (ov.get("anchors") or {}).get(a["id"], {})     # a booked leg (F03 since 2026-12-10) keeps its overlay mapping
         anchors.append(a | o | {"kind": "flight", "anchor": True, "track": False, "booking_status": a.get("status"),
                                 "flight": o.get("flight") or a.get("flight") or a.get("flight_reference")})
     flights = []
@@ -136,7 +149,7 @@ def normalize(raw, ov):
         p = h.get("price") or {}
         hotels.append({k: v for k, v in h.items() if k != "price"} | {
             "stay": _stay_for(stays, h["city"], h["checkin"]), "amount": p.get("amount"), "currency": p.get("currency"),
-            "price_kind": p.get("kind"), "_source": "hotels"})
+            "price_kind": p.get("kind"), "_source": "hotels"} | ({"observed_at": p["observed_at"]} if p.get("observed_at") else {}))
     fl = raw.get("financial_ledger") or {}
     rp = raw.get("rail_policy") or {}
     mon = dict(raw.get("monitoring") or {})
@@ -162,9 +175,22 @@ def normalize(raw, ov):
         "critical_constraints": ov.get("critical_constraints") or {}, "buffers": ov.get("buffers") or {},
         "mode_profiles": ov.get("mode_profiles") or {}, "waypoints": ov.get("waypoints") or {}, "assets": ov.get("assets") or {},
         "monitoring": mon, "rail_policy": rp, "financial_ledger": fl, "contingencies": raw.get("contingencies") or [],
-        "map": raw.get("map") or {}, "editorial": raw.get("editorial") or {}, "integration": raw.get("integration") or {},
+        "map": raw.get("map") or {}, "editorial": _editorial(raw, ov), "integration": raw.get("integration") or {},
         "finance": ov.get("finance") or {},
+        "superseded_acquisitions": [s | {"history_products": ((ov.get("superseded") or {}).get(s.get("product")) or {}).get("history_products") or []}
+                                    for s in raw.get("superseded_acquisitions", [])],
+        "revision": raw.get("revision"),
+        "acquisition_policy": ov.get("acquisition_policy") or {}, "rail_stations": {k: v for k, v in (ov.get("rail_stations") or {}).items() if not k.startswith("_")},
     }
+
+
+def _editorial(raw, ov):
+    """Manifest editorial block; the seven ORBIX 4.0 chapters (overlay `editorial_chapters`) replace the four kit chapters."""
+    ed = dict(raw.get("editorial") or {})
+    if ov.get("editorial_chapters"):
+        ed["kit_chapters"] = ed.get("chapters")
+        ed["chapters"] = [c | {"title": _names(c.get("title")), "lede": _names(c.get("lede"))} for c in ov["editorial_chapters"]]
+    return ed
 
 
 def stays(m):

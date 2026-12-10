@@ -1,0 +1,26 @@
+> tsc -b --noEmit
+
+
+ Test Files  8 passed (8)
+      Tests  47 passed (47)
+   Start at  16:26:35
+   Duration  5.29s (environment 59%, tests 20%, setup 14%, import 5%, transform 1%, worker 1%)
+
+dist/assets/routeGeometry-CIianCg6.js       6.25 kB │ gzip:   2.24 kB
+dist/assets/model-4WK2bAtw.js               6.70 kB │ gzip:   3.12 kB
+dist/assets/HomePage-CJ9ZAksO.js            9.77 kB │ gzip:   3.37 kB
+dist/assets/ConciergePage-CRzHr-zU.js      10.78 kB │ gzip:   3.64 kB
+dist/assets/i18n-j8vmhtab.js               11.71 kB │ gzip:   5.00 kB
+dist/assets/AcquisitionsPage-BmgEbUOo.js   16.98 kB │ gzip:   5.79 kB
+dist/assets/ItineraryPage-DJB28edv.js      18.75 kB │ gzip:   6.25 kB
+dist/assets/IntelPage-ChLCILt6.js          20.28 kB │ gzip:   6.71 kB
+dist/assets/primitives-B5vf3EsJ.js         25.81 kB │ gzip:   8.89 kB
+dist/assets/RouteAtlas-cQs9xcop.js         26.63 kB │ gzip:   9.47 kB
+dist/assets/ExplorePage-DoP49gpC.js        28.45 kB │ gzip:   8.14 kB
+dist/assets/FinancePage-CnYVNHsO.js        35.28 kB │ gzip:   9.27 kB
+dist/assets/PulsePage-CUtn5omf.js          40.53 kB │ gzip:  10.89 kB
+dist/assets/PreferencesPage-DEcR62tp.js   108.27 kB │ gzip:  33.92 kB
+dist/assets/charts-COcls8iA.js            393.38 kB │ gzip: 112.67 kB
+dist/assets/index-BXpri3nT.js             508.29 kB │ gzip: 166.97 kB
+
+[32m✓ built in 797ms[39m

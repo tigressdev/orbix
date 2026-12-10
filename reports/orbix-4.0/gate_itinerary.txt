@@ -1,0 +1,27 @@
+[unverified] ARRIVAL_UNKNOWN          S12,F07          Madrid: arrival depends on F07; nights not yet known
+[   warning] HOTEL_UNDECIDED          H_BUDAPEST_01,S01 Budapest 2027-02-12..2027-02-14: lodging not chosen yet
+[   warning] GUESTS_MISMATCH          H_BEIJING_02,S02 H_BEIJING_02: 1 guest(s) but Beijing lists Helen, Dmitriy
+[   warning] HOTEL_UNDECIDED          H_BEIJING_02,S02 Beijing 2027-02-15..2027-02-16: lodging not chosen yet
+[   warning] HOTEL_UNDECIDED          H_FURONG_01,S05  Furong 2027-02-25..2027-02-26: lodging not chosen yet
+[   warning] HOTEL_UNDECIDED          H_SHANGHAI_01,S10 Shanghai 2027-03-08..2027-03-16: lodging not chosen yet
+[   warning] HOTEL_UNDECIDED          H_MOSCOW_01,S11  Moscow 2027-03-16..2027-03-19: lodging not chosen yet (private_hosting_possible)
+[unverified] CONNECTION_TIME_UNKNOWN  T04,X01          T04 -> X01: times unknown; check before booking
+[unverified] TIMES_UNKNOWN            F04              F04: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            F05              F05: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            F06              F06: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            F07              F07: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            T01              T01: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            T02              T02: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            T03              T03: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            T04              T04: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            T05              T05: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            T06              T06: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] TIMES_UNKNOWN            T07              T07: no scheduled times yet; buffers checked once a schedule is chosen
+[unverified] FLIGHT_NUMBER_UNKNOWN    F03              F03 segment 1 BUD-IST: flight number unknown until verified
+[unverified] SETTLEMENT_UNVERIFIED    F03              F03: card authorization recorded; final settlement not verified
+[   warning] TICKETING_PENDING        F03              F03: payment approved, ticket NOT issued yet (deadline 2026-12-11T17:14:00+01:00); authorization is not ticket issuance
+{"unverified": 15, "warning": 7} OK
+{
+  "ok": true,
+  "violations": [],
+assets OK

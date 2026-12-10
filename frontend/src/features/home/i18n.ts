@@ -60,4 +60,13 @@ export const H = {
   focus_china: { en: 'China', pt: 'China', ru: 'Китай' },
   focus_mountains: { en: 'Mountain corridor', pt: 'Corredor das montanhas', ru: 'Горный коридор' },
   also_start: { en: 'also the start of the journey', pt: 'também o início da viagem', ru: 'также начало поездки' },
+  s_authorized: { en: 'Paid · ticket not issued yet', pt: 'Pago · bilhete ainda não emitido', ru: 'Оплачено · билет ещё не выписан' },
+  l_transit: { en: 'Connection (no overnight)', pt: 'Conexão (sem pernoite)', ru: 'Пересадка (без ночёвки)' },
+  map_error: { en: 'The map base could not be loaded.', pt: 'Não foi possível carregar a base do mapa.', ru: 'Не удалось загрузить основу карты.' },
+  retry: { en: 'Try again', pt: 'Tentar de novo', ru: 'Повторить' },
+  chapters: { en: 'Chapters on the map', pt: 'Capítulos no mapa', ru: 'Главы на карте' },
+  prev_ch: { en: 'Previous chapter', pt: 'Capítulo anterior', ru: 'Предыдущая глава' },
+  next_ch: { en: 'Next chapter', pt: 'Próximo capítulo', ru: 'Следующая глава' },
+  atlas_keys: { en: 'Arrow keys move between stops; Enter opens one.', pt: 'Setas passam de uma parada a outra; Enter abre.', ru: 'Стрелки — между остановками; Enter — открыть.' },
+  flat_note: { en: 'Flat map (Mercator, Natural Earth outlines). Lines are schematic connections, not flight paths or rail tracks.', pt: 'Mapa plano (Mercator, contornos Natural Earth). As linhas são ligações esquemáticas, não rotas de voo nem traçado de trilhos.', ru: 'Плоская карта (Меркатор, границы Natural Earth). Линии схематичны: не трассы полётов и не ж/д пути.' },
 } satisfies Record<string, Record<Lang, string>>;

@@ -76,7 +76,7 @@ test('42-day agenda renders in PT and RU; EN shows a labelled Portuguese fallbac
   await page.screenshot({ path: `e2e/shots/itinerary-ru-${info.project.name}.png` });
   await page.getByRole('button', { name: 'en', exact: true }).first().click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Between Empires and Mountains');
-  await expect(page.getByTestId('en-fallback').first()).toContainText('English fallback');
+  await expect(page.getByTestId('en-fallback').first()).toContainText('English is partial');
   await expect(page.locator('[data-day]')).toHaveCount(42);
   await page.getByRole('button', { name: 'pt', exact: true }).first().click();
 });
@@ -108,12 +108,14 @@ test('hotel cards and the BRL/EUR/RUB ledger match the API, unknown never zero',
 test('share payload and page carry no prices, payments, payers or booking data', async ({ page, request }) => {
   const sv = await (await request.get('/api/intel/itinerary/share')).json();
   const blob = JSON.stringify(sv);
-  for (const s of ['payment_status', 'payment_date', '"payer"', 'accommodation_ledger', '"ledger"', '6960.69', '3762.33', '85.01', '143.81', 'voucher', 'cancellation_fee']) expect(blob).not.toContain(s);
+  for (const s of ['payment_status', 'payment_date', '"payer"', 'accommodation_ledger', '"ledger"', '6960.69', '3762.33', '85.01', '143.81', 'voucher', 'cancellation_fee', '2768.63', '2675', 'card_authorization', 'ticket_number', 'booking_reference', 'issue_deadline']) expect(blob).not.toContain(s);
   expect(sv.journey).toHaveLength(42);
   await page.addInitScript(() => localStorage.setItem('orbix.lang', 'pt'));
   await page.goto('/itinerary/share');
   await expect(page.getByTestId('route-map')).toBeVisible({ timeout: 30_000 });
   const text = await page.locator('main').innerText();
-  for (const s of ['BRL', 'RUB', 'Pagamento', 'pagamento:', 'Pago verificado', 'Helen × Dmitriy', '6.960', 'Desconhecido']) expect(text).not.toContain(s);
+  for (const s of ['BRL', 'RUB', 'Pagamento', 'pagamento:', 'Pago verificado', 'Helen × Dmitriy', '6.960', 'Desconhecido', '2.768', 'IOF']) expect(text).not.toContain(s);
   await expect(page.locator('[data-day]')).toHaveCount(42);
+  await expect(page.getByTestId('route-map').locator('.pin[data-stop="Istanbul"]')).toHaveAttribute('data-kind', 'transit');
+  await expect(page.locator('[data-booking]').first()).toHaveAttribute('data-recommendation-only', 'true');
 });
