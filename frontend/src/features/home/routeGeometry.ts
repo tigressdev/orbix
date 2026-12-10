@@ -8,21 +8,22 @@ import type { Leg, Stay } from '@/services/api/itinerary';
  * a leg whose end cannot be placed is listed in `unresolved` instead of being drawn.
  */
 export type LonLat = [number, number];
-export type LineStatus = 'booked' | 'reported' | 'pending' | 'probable' | 'comparison';
+/** booked = ticketed / confirmed; authorized = payment approved, ticket NOT issued yet (never drawn as booked). */
+export type LineStatus = 'booked' | 'authorized' | 'reported' | 'pending' | 'probable' | 'comparison';
 export type Mode = 'flight' | 'rail' | 'road';
 
 export interface StopProps {
-  id: string; order: number | null; kind: 'stay' | 'anchor'; label: string; arrival: string | null; departure: string | null;
+  id: string; order: number | null; kind: 'stay' | 'anchor' | 'transit'; code?: string | null; label: string; arrival: string | null; departure: string | null;
   travelers: string[]; status: string | null; anchors: string[]; dimmed: boolean;
 }
-export interface LineProps { id: string; mode: Mode; status: LineStatus; from: string; to: string; date: string | null; travelers: string[]; dimmed: boolean }
+export interface LineProps { id: string; mode: Mode; status: LineStatus; from: string; to: string; via: string[]; date: string | null; travelers: string[]; dimmed: boolean }
 export interface Unresolved { id: string; reason: 'end_not_placeable' | 'no_inbound_leg' | 'unknown_arrival'; detail: string }
 export interface RouteGeometry {
   stops: FeatureCollection<Point, StopProps>; lines: FeatureCollection<LineString, LineProps>;
   unresolved: Unresolved[]; bounds: [LonLat, LonLat] | null;
 }
 export interface GeometryInput {
-  stays: Stay[]; legs: Leg[]; waypoints?: Record<string, { lat: number; lon: number }>;
+  stays: Stay[]; legs: Leg[]; waypoints?: Record<string, Waypoint>;
   orderedStayIds?: string[]; transferWaypoints?: string[];
   /** airport code -> [lon, lat] from the airport config, null when unknown */
   airport: (code: string) => LonLat | null;
@@ -31,11 +32,15 @@ export interface GeometryInput {
   who?: string | null; showComparison?: boolean;
 }
 
-const BOOKED = new Set(['confirmed', 'booked', 'paid', 'confirmed_booking']);
+export interface Waypoint { lat: number; lon: number; code?: string; kind?: string; overnight?: boolean; leg?: string }
+
+const BOOKED = new Set(['confirmed', 'booked', 'paid', 'confirmed_booking', 'ticketed']);
+const AUTHORIZED = new Set(['payment_approved_ticketing_pending', 'authorized']);
 export function lineStatus(leg: Pick<Leg, 'booking_status' | 'comparison_only'>): LineStatus {
   if (leg.comparison_only) return 'comparison';
   const s = leg.booking_status ?? '';
   if (BOOKED.has(s)) return 'booked';
+  if (AUTHORIZED.has(s)) return 'authorized';
   if (s.startsWith('reported')) return 'reported';
   if (s.startsWith('probable')) return 'probable';
   return 'pending';
@@ -119,9 +124,29 @@ export function buildRouteGeometry(inp: GeometryInput): RouteGeometry {
       continue;
     }
     const mode: Mode = leg.kind === 'flight' ? 'flight' : leg.kind === 'rail' ? 'rail' : 'road';
+    // connections (e.g. Istanbul on the Turkish BUD→IST→PEK order) are transit points, never stays and never numbered
+    const via = (leg.via ?? []).map((code) => {
+      const w = Object.entries(inp.waypoints ?? {}).find(([n, v]) => v.code === code || n === code);
+      if (!w) { unresolved.push({ id: leg.id, reason: 'end_not_placeable', detail: `via ${code}` }); return null; }
+      const [n, v] = w;
+      let t = stops.find((f) => f.properties.kind === 'transit' && f.properties.id === n);
+      if (!t) {
+        t = { type: 'Feature', geometry: { type: 'Point', coordinates: [v.lon, v.lat] }, properties: { id: n, order: null, kind: 'transit', code: v.code ?? code, label: n,
+          arrival: null, departure: null, travelers: [], status: null, anchors: [], dimmed: false } };
+        stops.push(t);
+      }
+      if (!t.properties.anchors.includes(leg.id)) t.properties.anchors.push(leg.id);
+      t.properties.travelers = [...new Set([...t.properties.travelers, ...(leg.travelers ?? [])])];
+      t.properties.dimmed = !on(t.properties.travelers);
+      return { p: [v.lon, v.lat] as LonLat, key: n };
+    }).filter((x): x is { p: LonLat; key: string } => !!x);
+    const pts = [a.p, ...via.map((v) => v.p), b.p];
+    const coords = mode === 'flight' ? pts.slice(1).flatMap((p, i) => { const seg = arc(pts[i]!, p); return i ? seg.slice(1) : seg; }) : pts;
+    // keep the line continuous across segments (arc unwraps each segment on its own)
+    for (let i = 1; i < coords.length; i++) { while (coords[i]![0] - coords[i - 1]![0] > 180) coords[i] = [coords[i]![0] - 360, coords[i]![1]]; while (coords[i]![0] - coords[i - 1]![0] < -180) coords[i] = [coords[i]![0] + 360, coords[i]![1]]; }
     lines.push({
-      type: 'Feature', geometry: { type: 'LineString', coordinates: mode === 'flight' ? arc(a.p, b.p) : [a.p, b.p] },
-      properties: { id: leg.id, mode, status: lineStatus(leg), from: a.key, to: b.key, date: leg.date ?? leg.date_range?.start ?? null, travelers: leg.travelers ?? [], dimmed: !on(leg.travelers) },
+      type: 'Feature', geometry: { type: 'LineString', coordinates: coords },
+      properties: { id: leg.id, mode, status: lineStatus(leg), from: a.key, to: b.key, via: via.map((v) => v.key), date: leg.date ?? leg.date_range?.start ?? null, travelers: leg.travelers ?? [], dimmed: !on(leg.travelers) },
     });
   }
 
@@ -145,7 +170,7 @@ export function buildRouteGeometry(inp: GeometryInput): RouteGeometry {
 }
 
 /** One movement of the journey in chronological order (what actually happens, day after day). */
-export interface Step { n: number; id: string; date: string | null; mode: Mode; status: LineStatus; from: string; to: string; fromLabel: string; toLabel: string; dimmed: boolean }
+export interface Step { n: number; id: string; date: string | null; mode: Mode; status: LineStatus; from: string; to: string; via: string[]; fromLabel: string; toLabel: string; dimmed: boolean }
 
 /**
  * The drawn legs as the actual chronological itinerary: sorted by local travel date, ties kept in manifest leg order
@@ -157,7 +182,7 @@ export function chronology(g: RouteGeometry): Step[] {
     .map((f, i) => ({ f, i }))
     .sort((a, b) => (a.f.properties.date ?? '9999').localeCompare(b.f.properties.date ?? '9999') || a.i - b.i)
     .map(({ f }, k) => ({ n: k + 1, id: f.properties.id, date: f.properties.date, mode: f.properties.mode, status: f.properties.status, from: f.properties.from,
-      to: f.properties.to, fromLabel: label.get(f.properties.from) ?? f.properties.from, toLabel: label.get(f.properties.to) ?? f.properties.to, dimmed: f.properties.dimmed }));
+      to: f.properties.to, via: f.properties.via ?? [], fromLabel: label.get(f.properties.from) ?? f.properties.from, toLabel: label.get(f.properties.to) ?? f.properties.to, dimmed: f.properties.dimmed }));
 }
 
 /** Bounds of a subset of stops (and waypoints drawn as line ends), for the map's focus buttons. null when nothing matches. */

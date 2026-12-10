@@ -1,6 +1,6 @@
 {
   "_doc": "ORBIX repository mapping for the canonical manifest china_russia_2027.json (schema 2.0). The canonical file is kept byte-for-byte as the user delivered it; everything ORBIX needs that the manifest does not carry (airport codes of excluded destinations, which stays a leg connects, links to price history, known schedules, buffers, door-to-door profiles, image mapping) lives here. Never put prices, bookings or itinerary dates here: those belong to the manifest.",
-  "for_manifest": {"trip_id": "china_russia_2027", "schema_version": "2.0", "version": "2026-12-07"},
+  "for_manifest": {"trip_id": "china_russia_2027", "schema_version": "2.0", "version": "2026-12-10"},
   "excluded_codes": {
     "Chengdu": ["CHENGDU", "CTU", "TFU"],
     "Hong Kong": ["HONG_KONG", "HKG"],
@@ -13,7 +13,7 @@
     "F08": {"depart_local": "2027-03-25T22:30", "arrive_local": "2027-03-26T05:30", "connects": ["S12", null], "source": "CLAUDE.md fixed facts"}
   },
   "legs": {
-    "F03": {"connects": ["S01", "S02"], "history_products": ["CA720 BUD-PEK 2027-02-14", "CA720 BUD-PEK 2027-02-15"], "scheduled_local": {"depart": "19:35", "arrive_next_day": "11:40"}, "schedule_source": "Air China CA720 timetable as read in the observation log"},
+    "F03": {"connects": ["S01", "S02"], "via": ["IST"], "scheduled_local": {"depart": "09:10", "arrive_next_day": "05:10"}, "schedule_source": "Trip.com order (Turkish Airlines), 2026-12-10"},
     "F04": {"connects": ["S03", "S04"]},
     "F05": {"connects": ["S09", "S10"], "alternative_group": "G_SZ_SH"},
     "F06": {"connects": ["S10", "S11"], "history_products": ["MU PVG-SVO 2027-03-16"], "payer": "Dmitriy", "payer_source": "earlier plan (config/trip.json master_plan); not in the 2026-12-06 manifest"},
@@ -27,6 +27,33 @@
     "T07": {"connects": ["S09", "S10"], "alternative_group": "G_SZ_SH"},
     "X01": {"connects": ["S06", "S07"], "estimated_minutes": 90, "estimate_basis": "typical road time Guilin North to Yangshuo countryside, unverified"},
     "X02": {"connects": ["S07", "S08"], "required_by": "T05"}
+  },
+  "superseded": {
+    "_doc": "Acquisitions replaced by a purchase. History stays linked (append-only observation log) but is never collected, alerted or shown as the leg's current price.",
+    "CA720": {"leg": "F03", "superseded_on": "2026-12-10", "history_products": ["CA720 BUD-PEK 2027-02-14", "CA720 BUD-PEK 2027-02-15"],
+              "scheduled_local": {"depart": "19:35", "arrive_next_day": "11:40"}, "schedule_source": "Air China CA720 timetable as read in the observation log"}
+  },
+  "editorial_chapters": [{"id": "danube", "n": 1, "stays": ["S01"], "from": "2027-02-12", "to": "2027-02-14", "title": {"pt-BR": "Prelúdio no Danúbio", "ru-RU": "Прелюдия на Дунае", "en": "Prelude on the Danube"}, "lede": {"pt-BR": "Dois dias de Budapeste antes da Ásia: termas, o Castelo e a ponte iluminada; Istambul é só a conexão.", "ru-RU": "Два дня в Будапеште перед Азией: купальни, крепость и освещённый мост; Стамбул — только пересадка.", "en": "Two Budapest days before Asia: baths, the castle and the lit bridge; Istanbul is only the connection."}}, {"id": "celestial", "n": 2, "stays": ["S02"], "from": "2027-02-15", "to": "2027-02-19", "title": {"pt-BR": "O Império Celestial", "ru-RU": "Поднебесная империя", "en": "The Celestial Empire"}, "lede": {"pt-BR": "Pequim no inverno do Ano-Novo: hutongs, a Cidade Proibida e a Muralha sob o céu seco.", "ru-RU": "Пекин зимой, в новогодний сезон: хутуны, Запретный город и Стена под сухим небом.", "en": "Beijing in New Year winter: hutongs, the Forbidden City and the Wall under a dry sky."}}, {"id": "lanterns", "n": 3, "stays": ["S03"], "from": "2027-02-19", "to": "2027-02-22", "title": {"pt-BR": "Mil lanternas", "ru-RU": "Тысяча фонарей", "en": "A Thousand Lanterns"}, "lede": {"pt-BR": "Nanquim, antiga capital, na noite do Festival das Lanternas à beira do Qinhuai.", "ru-RU": "Нанкин, древняя столица, в ночь Праздника фонарей на реке Циньхуай.", "en": "Nanjing, the old capital, on Lantern Festival night by the Qinhuai."}}, {"id": "mountains", "n": 4, "stays": ["S04", "S05", "S06", "S07"], "from": "2027-02-22", "to": "2027-03-02", "title": {"pt-BR": "Além das montanhas", "ru-RU": "За горами", "en": "Beyond the Mountains"}, "lede": {"pt-BR": "Pináculos de Zhangjiajie, a cachoeira de Furong, as palafitas de Fenghuang e o rio cárstico de Yangshuo.", "ru-RU": "Столбы Чжанцзяцзе, водопад Фужуна, дома на сваях Фэнхуана и карстовая река Яншо.", "en": "Zhangjiajie's pillars, Furong's waterfall, Fenghuang's stilt houses and Yangshuo's karst river."}, "emphasis": "primary"}, {"id": "blossoms", "n": 5, "stays": ["S08", "S09"], "from": "2027-03-02", "to": "2027-03-08", "title": {"pt-BR": "Flores e silício", "ru-RU": "Цветы и кремний", "en": "Blossoms and Silicon"}, "lede": {"pt-BR": "Cerejeiras e dim sum em Cantão; neon e eletrônica em Shenzhen.", "ru-RU": "Сакура и димсамы в Кантоне; неон и электроника в Шэньчжэне.", "en": "Cherry blossoms and dim sum in Canton; neon and electronics in Shenzhen."}}, {"id": "pearl", "n": 6, "stays": ["S10"], "from": "2027-03-08", "to": "2027-03-16", "title": {"pt-BR": "A Pérola do Oriente", "ru-RU": "Жемчужина Востока", "en": "The Pearl of the Orient"}, "lede": {"pt-BR": "Oito noites em Xangai, do Bund à Concessão Francesa, com o aniversário de 14 de março.", "ru-RU": "Восемь ночей в Шанхае, от Набережной до Французской концессии, с днём рождения 14 марта.", "en": "Eight nights in Shanghai, from the Bund to the French Concession, with the 14 March birthday."}}, {"id": "tsars", "n": 7, "stays": ["S11", "S12"], "from": "2027-03-16", "to": "2027-03-25", "title": {"pt-BR": "Do Oriente aos czares", "ru-RU": "С Востока к царям", "en": "From the Orient to the Tsars"}, "lede": {"pt-BR": "Moscou ainda no inverno, o National como desejo e a volta por Madri.", "ru-RU": "Москва ещё зимняя, «Националь» как мечта и возвращение через Мадрид.", "en": "Moscow still in winter, the National as a wish, and the way home through Madrid."}}],
+  "acquisition_policy": {
+    "_doc": "Inputs of the deterministic acquisition priority engine (itinerary/acquisitions.py). Dates marked approximate are planning context, not verified facts.",
+    "demand_calendar": [
+      {"name": "Chunyun (Spring Festival travel period)", "country": "CN", "start": "2027-01-23", "end": "2027-03-03", "status": "approximate_unverified",
+       "basis": "Spring Festival 2027-02-06 and Lantern Festival 2027-02-20 (manifest event); the official 40-day window is published by the Chinese authorities later"}
+    ],
+    "limited_supply": {"F04": "few daily nonstop NKG-DYG services; verify the schedule", "T04": "few D-train services Fenghuang-Guilin; preferred D3967 unverified"},
+    "must_buy_despite_decision": ["F07"],
+    "hotel_act_by_days_before_checkin": 45, "flight_act_by_days_before_departure": 60, "rail_alert_days_before_opening": 7,
+    "fresh_days": 7
+  },
+  "rail_stations": {
+    "_doc": "Station-specific ticket release time on 12306 (local time, Asia/Shanghai). null = not verified: never assume a time.",
+    "Beijing South": {"timezone": "Asia/Shanghai", "sale_time_local": null, "verified": false},
+    "Zhangjiajie West": {"timezone": "Asia/Shanghai", "sale_time_local": null, "verified": false},
+    "Furongzhen": {"timezone": "Asia/Shanghai", "sale_time_local": null, "verified": false},
+    "Fenghuang Gucheng": {"timezone": "Asia/Shanghai", "sale_time_local": null, "verified": false},
+    "Yangshuo": {"timezone": "Asia/Shanghai", "sale_time_local": null, "verified": false},
+    "Guangzhou South": {"timezone": "Asia/Shanghai", "sale_time_local": null, "verified": false},
+    "Shenzhen North": {"timezone": "Asia/Shanghai", "sale_time_local": null, "verified": false}
   },
   "extra_transfers": [
     {"id": "X03", "connects": ["S01", "S02"], "date": "2027-02-15", "origin": "PEK/PKX", "destination": "Beijing hotel", "mode": "taxi / airport express", "required_by": "F03", "estimated_minutes": 60, "estimate_basis": "typical, unverified", "status": "unbooked", "renumbered_from": "X02 of the 2026-12-05 draft"},
@@ -55,7 +82,8 @@
       "T07": {"mode": "rail", "access_min": 35, "pre_departure_min": 45, "in_vehicle_min": 450, "post_arrival_min": 5, "egress_min": 40, "checked_bag_included": true, "luggage_rule": "China Railway free allowance 20 kg per adult (D/G trains)", "connection_risk": "low", "risk_notes": ["station security queues"], "estimate_basis": "manifest reference 450-690 min, lower bound"}
     }
   },
-  "waypoints": {"Guilin North": {"lat": 25.33, "lon": 110.30, "precision": "approximate_station"}},
+  "waypoints": {"Guilin North": {"lat": 25.33, "lon": 110.30, "precision": "approximate_station"},
+                "Istanbul": {"lat": 41.2753, "lon": 28.7519, "precision": "approximate_airport", "code": "IST", "kind": "transit", "leg": "F03", "overnight": false}},
   "assets": {
     "registry": "frontend/public/images/orbix/assets.json",
     "public_dir": "frontend/public",
@@ -108,7 +136,8 @@
     "_doc": "Travel Cost Intelligence (costs.py): explicit reconciliation of purchased anchors to the price evidence kept in config/trip.json `fixed`. Only these mappings are used; nothing else from the previous plan is imported. Passenger, payment-card and reservation identifiers are never copied here.",
     "evidence": [
       {"expense_id": "EXP_F01_F08_BUNDLE", "legs": ["F01", "F08"], "source": "fixed.purchased_ticket", "payer": "Helen", "paid_on": "2026-10-10", "baggage": "2 checked pieces (2PC) on the GRU-MAD-GRU ticket"},
-      {"expense_id": "EXP_F02", "legs": ["F02"], "source": "fixed.purchased_segments:FR6713", "payer": "Helen", "baggage": "Plus fare: 20 kg checked bag included"}
+      {"expense_id": "EXP_F02", "legs": ["F02"], "source": "fixed.purchased_segments:FR6713", "payer": "Helen", "baggage": "Plus fare: 20 kg checked bag included"},
+      {"expense_id": "EXP_F03_TK", "legs": ["F03"], "source": "manifest.booked_flights:F03.payment", "payer": "Helen", "baggage": "20 kg checked, 8 kg cabin, 4 kg personal item (Trip.com order)"}
     ]
   }
 }

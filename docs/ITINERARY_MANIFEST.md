@@ -1,4 +1,4 @@
-# Manifesto de itinerário (ORBIX 3 · schema 2.0)
+# Manifesto de itinerário (ORBIX 4.0 · schema 2.0)
 
 `config/itinerary/china_russia_2027.json` é a **fonte de verdade** do rastreamento ativo (desde 2026-12-05; schema 2.0 desde 2026-12-06,
 `itinerary_locked`). `config/trip.json → tracking_source` aponta para ele. O motor fica em `src/flightintel/itinerary/`.
@@ -10,7 +10,8 @@
 | `china_russia_2027.repo.json` | repo | overlay: o que o manifesto não traz e o repo precisa (horários das âncoras, `connects`, `history_products`, traslados extras, restrições críticas, buffers, perfis de modo, waypoints, mapa de imagens e textos alternativos) |
 | `archive/china_russia_2027.v1-2026-12-05.json` | — | manifesto v1, histórico |
 | `archive/china_russia_2027.v2-2026-12-06.json` | — | manifesto v2 de 2026-12-06, substituído pelo do kit de 2026-12-07 (histórico) |
-| `journey_daily.pt_ru.json` | Helen (kit 2026-12-07) | agenda diária recomendada, 42 dias (12/fev–25/mar), PT/RU; recomendação, nunca reserva nem entrada do agendador (`manifest.load_journey`) |
+| `archive/china_russia_2027.v3-2026-12-07.json` | — | manifesto do kit 2026-12-07, substituído em 2026-12-10 pelo pedido Turkish (byte a byte) |
+| `journey_daily.pt_ru.json` | repo (ORBIX 4.0, a partir do kit 2026-12-07) | guia editorial de 42 dias (12/fev–25/mar): capítulo, esforço, manhã/tarde/noite, contexto, logística, alternativa de clima, reservas **recomendadas** (`B_…`, `recommendation_only`) e opcionais; PT/RU sempre, EN onde escrito (senão PT com aviso); nunca reserva nem entrada do agendador (`manifest.load_journey` valida) |
 | `financial_snapshot.json` | Helen (kit 2026-12-07) | cópia do `financial_ledger.snapshot` do manifesto; referência, o motor recalcula e confere |
 
 `manifest.load()` junta v2 + overlay no modelo interno (o v1 em dict ainda é aceito). IDs estáveis:
@@ -19,7 +20,8 @@ traslados `X01`/`X02` (do manifesto) e `X03`/`X04` (overlay; eram X02/X03 no ras
 (ex.: `H_MOSCOW_NATIONAL`; `H_MOSCOW_01` agora é a hospedagem privada 16–19/mar). IDs nunca são reaproveitados.
 
 Histórico de preços **não** vive no manifesto: `history_products` (overlay) liga o trecho a prefixos de produto do log
-`data/observations/price_observations.jsonl` (append-only). Ex.: F03 → `CA720 BUD-PEK 2027-02-14|15`.
+`data/observations/price_observations.jsonl` (append-only). Ex.: o histórico CA720 (`CA720 BUD-PEK 2027-02-14|15`) fica em
+`superseded.CA720` no overlay e aparece como `F03~CA720` (substituído, só evidência).
 
 ## Módulos
 | Módulo | Responsabilidade |
@@ -32,6 +34,7 @@ Histórico de preços **não** vive no manifesto: `history_products` (overlay) l
 | `assets.py` | resolve o registro de imagens para estadias e hotéis; `check()` acusa caminho quebrado |
 | `compare.py` | voo × trem porta-a-porta |
 | `tracking.py` | buscas ativas a partir do manifesto, filtro de excluídos, auditoria |
+| `acquisitions.py` | motor determinístico de prioridade (P0–P3) e estado de aquisição para voos, trens, hospedagem, traslados e experiências; calendário de venda de trens (T−14, fuso local, horário da estação não verificado); fila única usada por Home, Itinerary e Acquisitions |
 | `view.py` | payload de `/api/intel/itinerary` e da versão para compartilhar `/api/intel/itinerary/share` (lista branca de campos) |
 | `migrate.py` | migração idempotente da configuração |
 
@@ -70,11 +73,26 @@ Registro determinístico: `frontend/public/images/orbix/assets.json` (kit `ORBIX
 Variantes `.720.webp` alimentam `srcset`. O overlay mapeia hotel → imagem e guarda o texto alternativo em pt-BR/ru-RU/en.
 A interface marca a origem de cada imagem (ilustração / foto de anúncio / conceito). Sem imagem verificada = placeholder (hoje: Madri).
 
+## ORBIX 4.0 (2026-12-10): pedido Turkish e Execution Studio
+- **F03** = pedido Trip.com / Turkish Airlines BUD→IST→PEK (14/fev 09:10 → 15/fev 05:10, conexão de 110 min em IST, 13 h de viagem).
+  `booked_flights` com `status: payment_approved_ticketing_pending`: pagamento aprovado **não é** bilhete emitido. Número do bilhete,
+  localizador e assento ficam `null` até verificação; número do 1º segmento = `unknown_until_verified`. `validate` acusa
+  `TICKETED_WITHOUT_NUMBER`, `AUTHORIZATION_DIFFERENCE`, `CONNECTION_*`, `ELAPSED_MISMATCH` e `SUPERSEDED_ACTIVE`.
+- Checkout BRL 2.675,00; autorização no cartão BRL 2.768,63; diferença BRL 93,63 **compatível** com IOF 3,5% (inferido); liquidação
+  não verificada (`settlement: null`). Uma obrigação só, sem contar segmento nem IOF duas vezes.
+- **CA720** virou histórico (`superseded_acquisitions`): sem coleta, sem alerta (`ca720_watch.ensure_active()` aborta; workflow `if: false`).
+- Pequim: chegada 15/fev, 4 noites. Anjia 16–19 continua confirmada; **H_BEIJING_02** (15–16) é obrigação descoberta, não reservada
+  (BRL 219 é oferta observada, `is_reservation: false`). C01 = `triggered`, C02 = `not_triggered`.
+- **Estados de pagamento** (`costs.payment_states`): observado · meta · compromisso confirmado · pagamento autorizado · pagamento liquidado;
+  desconhecido = `null`.
+- **Mapa**: Flat Atlas SVG (`frontend/src/features/atlas/`), Mercator próprio sobre Natural Earth empacotado (110m / 50m), sem tiles,
+  globo, WebGL ou captura de rolagem. Istambul = ponto de conexão (`via`), não estadia. Home, Itinerary e share usam o mesmo modelo.
+
 ## Telas
-`/` Home (mapa-múndi gerado do manifesto: S01–S12, âncoras, waypoints; linha do tempo; próximas aquisições; resumo financeiro),
+`/` Home (Flat Atlas gerado do manifesto: S01–S12, âncoras, conexão IST, waypoints; linha do tempo; fila de prioridade; resumo financeiro),
 `/itinerary` (completa: preços, decisões, validação), `/itinerary/share` (apresentação para o Dmitriy: sem códigos de reserva,
-pagamentos, preços, finanças ou rastreamento), `/acquisitions` (voos/trens/hotéis/experiências por ID) e `/finances`. PT/RU/EN
-(preferência única `orbix.lang`). Geometria do mapa: `frontend/src/features/home/routeGeometry.ts` (pura, testada).
+pagamentos, preços, finanças ou rastreamento), `/acquisitions` (fila única P0–P3 do motor, calendário de venda de trens, voos/trens/hotéis/experiências por ID, histórico substituído) e `/finances`. PT/RU/EN
+(preferência única `orbix.lang`). Geometria do mapa: `frontend/src/features/home/routeGeometry.ts` (pura, testada); desenho: `features/atlas/FlatAtlas.tsx` + `RouteAtlas.tsx`.
 
 ## Finanças (Travel Cost Intelligence, `itinerary/costs.py`)
 Motor único em Decimal sobre o payload do manifesto: uma linha de despesa por obrigação (`tier` confirmed/projected/unknown,

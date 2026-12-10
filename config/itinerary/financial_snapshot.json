@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-10",
   "fx": {
     "EUR_BRL": {
       "rate": 6.1604,
@@ -186,7 +186,8 @@
       "Shenzhen current quote",
       "Shanghai",
       "transport",
-      "other unpriced stays"
+      "other unpriced stays",
+      "Beijing 15-16 Feb (H_BEIJING_02: BRL 219 observed, not booked)"
     ],
     "payer_targets": {
       "Helen": [
@@ -200,7 +201,33 @@
       "unassigned": [
         "H_FURONG_01",
         "H_SHANGHAI_01"
+      ],
+      "solo": [
+        "H_BEIJING_02"
       ]
     }
-  }
+  },
+  "accommodation_unchanged_since": "2026-12-07",
+  "flight_obligations": [
+    {
+      "id": "F03",
+      "payer": "Helen",
+      "solo": true,
+      "carrier": "Turkish Airlines",
+      "provider": "Trip.com",
+      "confirmed_commitment": {
+        "BRL": 2675.0
+      },
+      "authorized_payment": {
+        "BRL": 2768.63
+      },
+      "inferred_iof": {
+        "BRL": 93.63,
+        "rate_pct": 3.5
+      },
+      "settled_payment": null,
+      "ticketing_status": "pending",
+      "counted_once": "the authorization includes the inferred IOF; neither the IOF nor the segments are added again"
+    }
+  ]
 }

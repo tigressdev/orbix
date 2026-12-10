@@ -9,6 +9,10 @@ Rules (FINANCE_CONTRACT.md):
   * Consumption (who benefits), payment responsibility (who is assigned to pay), actual cash (payments made) and the settlement
     (hotel equalization, owned by ledger.py) are separate measures. A settlement is internal to the pair: it never adds to spend.
   * Observed fares are not purchases; targets are not market evidence (target totals live in a separate scenario only).
+  * Five payment states stay apart on every expense (`payment_states`): observed price, target, confirmed commitment, authorized
+    payment (card authorization, e.g. Turkish F03 BRL 2768.63 incl. the inferred 3.5% IOF) and settled payment (null until
+    verified). An authorization is never a settlement and never a ticket. A multi-segment ticket is ONE expense; the IOF inside an
+    authorization is shown as a component and never added again.
 """
 from copy import deepcopy
 from datetime import date as Date
@@ -306,6 +310,33 @@ def _anchor_rows(v, fixed, evidence_map):
             if amt is not None:
                 pays = [{"payer": ev["payer"], "amount": amt, "currency": ccy, "date": ev.get("paid_on"), "kind": "payment",
                          "source": "ticket total at issue (card charge not recorded separately)"}]
+        elif src.startswith("manifest.booked_flights:"):
+            leg = legs.get(ev["legs"][0]) or {}
+            pay = leg.get("payment") or {}
+            co, au = pay.get("checkout_total") or {}, pay.get("card_authorization") or {}
+            amt, ccy = (au.get("amount"), au.get("currency")) if au.get("amount") is not None else (co.get("amount"), co.get("currency"))
+            ls = [legs[i] for i in ev["legs"] if i in legs]
+            travelers = sorted({t for lg in ls for t in (lg.get("travelers") or [])})
+            settled = pay.get("settlement")
+            rows.append(expense(
+                ev["expense_id"], "flight", native=amt, currency=ccy, kind="authorized_payment" if au.get("amount") is not None else "confirmed_booking",
+                tier="confirmed" if amt is not None else "unknown", beneficiaries=travelers, payer=ev["payer"], leg_ids=ev["legs"],
+                date_from=leg.get("date"), date_to=str(leg.get("arrive_local") or leg.get("date") or "")[:10] or None, basis="ticket",
+                quantity={"tickets": len(travelers), "segments": len(leg.get("segments") or [])},
+                payments=[dict(settled, kind="payment", payer=ev["payer"], source="verified settlement")] if isinstance(settled, dict) and settled.get("amount") is not None else [],
+                shared=False, source_ref=f"manifest booked_flights[{ev['legs'][0]}].payment",
+                evidence={"kind": "authorized_payment", "baggage": ev.get("baggage"), "payment_status": pay.get("status"),
+                          "ticketing_status": (leg.get("ticketing") or {}).get("status"), "settlement_status": pay.get("settlement_status"),
+                          "provider": leg.get("provider"), "carrier": leg.get("carrier")},
+                notes=["one solo obligation for both segments (BUD-IST + IST-PEK); no per-segment price is invented",
+                       "amount = card authorization; it already contains the inferred IOF, which is never added again",
+                       "payment approved is not ticket issuance; settlement unverified"],
+                extra={"segment_prices": {f"{ev['legs'][0]}.{s['seq']}": None for s in leg.get("segments") or []},
+                       "authorizations": [{"payer": ev["payer"], "amount": D(au["amount"]), "currency": au.get("currency"), "status": "authorized",
+                                           "settled": settled is not None}] if au.get("amount") is not None else [],
+                       "components": {"checkout_total": co.get("amount"), "inferred_iof": (pay.get("authorization_difference") or {}).get("amount"), "currency": ccy},
+                       "states_override": {"confirmed_commitment": co or None, "authorized_payment": au or None, "settled_payment": settled}}))
+            continue
         elif src.startswith("fixed.purchased_segments:"):
             fl = src.split(":", 1)[1]
             seg = next((s for s in fixed.get("purchased_segments", []) if s.get("flight") == fl), {})
@@ -483,6 +514,13 @@ def summarize(rows, people, snap, ledger=None, today=None):
     def zero():
         return {p: Decimal(0) for p in people}
 
+    authorized = zero()
+    for r in rows:
+        for a in r.get("authorizations") or []:
+            e = to_eur(a["amount"], a.get("currency"), snap)
+            if a["payer"] in people and e is not None and not a.get("settled"):
+                authorized[a["payer"]] += e
+
     cons = {"confirmed": zero(), "projected": zero()}
     resp = {"confirmed": zero(), "projected": zero()}
     paid, unpaid, remaining = zero(), zero(), zero()
@@ -536,6 +574,7 @@ def summarize(rows, people, snap, ledger=None, today=None):
             "consumption": {t: money(cons[t][p], snap) for t in cons},
             "payment_responsibility": {t: money(resp[t][p], snap) for t in resp},
             "actual_paid": money(paid[p], snap), "confirmed_unpaid": money(unpaid[p], snap), "estimated_remaining": money(remaining[p], snap),
+            "authorized_unsettled": money(authorized[p], snap),
             "projected_out_of_pocket_before_settlement": money(oop, snap),
             "proposed_settlement": None if adj is None else money(adj, snap),
             "projected_net_after_settlement": None if adj is None else money(oop + adj, snap),
@@ -615,7 +654,8 @@ def transport(rows, people, snap):
                     "basis": r["basis"], "kind": r["kind"], "tier": r["tier"], "native": {"amount": s2(r["native"]["amount"]), "currency": r["native"]["currency"]},
                     "party": money(e, snap), "per_person": {p: money(e * r["allocation"].get(p, 0), snap) if e is not None and p in r["allocation"] else None for p in people},
                     "evidence": {k: v for k, v in r["evidence"].items() if v is not None}, "alternative_group": r["alternative_group"], "selected": r["selected"],
-                    "segment_prices": r.get("segment_prices"), "estimated_minutes": r.get("estimated_minutes"), "notes": r["notes"], "in_baseline": in_baseline(r)})
+                    "segment_prices": r.get("segment_prices"), "estimated_minutes": r.get("estimated_minutes"), "notes": r["notes"], "in_baseline": in_baseline(r),
+                    "payment_states": payment_states(r)})
         if e is not None and in_baseline(r):
             for p, w in r["allocation"].items():
                 if p in sub:
@@ -629,6 +669,11 @@ def cashflows(rows, snap):
         for p in r["payments"]:
             out.append({"date": p.get("date"), "expense_id": r["expense_id"], "payer": p["payer"], "kind": p.get("kind", "payment"), "status": "paid",
                         "native": {"amount": s2(p["amount"]), "currency": p.get("currency")}, "amount": money(p.get("_eur"), snap), "source": p.get("source")})
+        for a in r.get("authorizations") or []:
+            if not a.get("settled"):
+                out.append({"date": None, "expense_id": r["expense_id"], "payer": a["payer"], "kind": "card_authorization", "status": "authorized_unsettled",
+                            "native": {"amount": s2(a["amount"]), "currency": a.get("currency")}, "amount": money(to_eur(a["amount"], a.get("currency"), snap), snap),
+                            "source": "card authorization (not a settlement)"})
         ev = r["evidence"]
         if r["tier"] == "confirmed" and ev.get("payment_status") in ("scheduled", "pending", "unknown") and r["payer"]:
             out.append({"date": ev.get("payment_date"), "expense_id": r["expense_id"], "payer": r["payer"], "kind": "payment",
@@ -643,7 +688,34 @@ def public_row(r, snap):
     return {k: r.get(k) for k in keep} | {
         "allocation": {p: str(w) for p, w in r["allocation"].items()}, "native": {"amount": s2(r["native"]["amount"]), "currency": r["native"]["currency"]},
         "amount": money(r.get("_eur"), snap), "paid": money(r.get("_paid"), snap) if r["payments"] else None,
-        "evidence": {k: v for k, v in r["evidence"].items() if v is not None}, "in_baseline": in_baseline(r)}
+        "evidence": {k: v for k, v in r["evidence"].items() if v is not None}, "in_baseline": in_baseline(r),
+        "payment_states": payment_states(r), "components": {k: (s2(v) if k != "currency" and v is not None else v) for k, v in (r.get("components") or {}).items()} or None}
+
+
+def _nat(amount, ccy):
+    return None if amount is None else {"amount": s2(amount), "currency": ccy}
+
+
+def payment_states(r):
+    """The five states of one obligation in its ORIGINAL currency; each is None when it does not exist or is unknown (never 0)."""
+    ov = r.get("states_override") or {}
+    ev, nat, kind = r["evidence"], r["native"], r["kind"]
+    observed = _nat(nat["amount"], nat["currency"]) if kind in ("observed", "historical_reference") else None
+    tgt = ev.get("target_per_person")
+    target = _nat(D(tgt) * len(r["beneficiaries"]), ev.get("target_currency")) if tgt is not None and r["beneficiaries"] else None
+    if "confirmed_commitment" in ov:
+        conf = _nat(ov["confirmed_commitment"].get("amount"), ov["confirmed_commitment"].get("currency")) if ov["confirmed_commitment"] else None
+    else:
+        conf = _nat(nat["amount"], nat["currency"]) if r["tier"] == "confirmed" else None
+    auth = None
+    if ov.get("authorized_payment"):
+        auth = _nat(ov["authorized_payment"].get("amount"), ov["authorized_payment"].get("currency"))
+    settled_rows = [p for p in r["payments"] if p.get("kind", "payment") == "payment"]
+    settled = None
+    if settled_rows:
+        cc = {p.get("currency") or nat["currency"] for p in settled_rows}
+        settled = _nat(sum((p["amount"] for p in settled_rows), Decimal(0)), cc.pop()) if len(cc) == 1 else None
+    return {"observed": observed, "target": target, "confirmed_commitment": conf, "authorized_payment": auth, "settled_payment": settled}
 
 
 def build(v, m, fixed, rates, today, assumptions=None, overrides=None):

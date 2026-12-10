@@ -1,4 +1,4 @@
-import type { Hotel, Itinerary, Lang, Leg, Norm, RailWindow, Stay } from '@/services/api/itinerary';
+import type { Hotel, Lang, Leg, Norm, RailWindow, Stay } from '@/services/api/itinerary';
 import { arr, cityName, fmtDate, fmtMoney } from '@/features/itinerary/i18n';
 import { lineStatus } from '@/features/home/routeGeometry';
 
@@ -11,7 +11,6 @@ export const legRoute = (l: Leg, stays: Stay[], lang: Lang) => {
   return `${name(l.connects?.[0], l.origin)} → ${name(l.connects?.[1], l.destination)}`;
 };
 export const legDate = (l: Leg) => l.date ?? l.date_range?.start ?? null;
-export const isOpen = (l: Leg) => ['pending', 'probable'].includes(lineStatus(l)) && l.kind !== 'transfer';
 
 export const priceText = (n: Norm | undefined, lang: Lang, unknown: string) => {
   if (!n || n.native.amount == null) return unknown;
@@ -20,9 +19,10 @@ export const priceText = (n: Norm | undefined, lang: Lang, unknown: string) => {
 };
 export const observedText = (n: Norm | undefined, lang: Lang) => (n?.observed_at ? `${fmtDate(n.observed_at.slice(0, 10), lang)}${n.provider ? ` · ${n.provider}` : ''}` : null);
 
-export type Action = { key: 'none' | 'wait_window' | 'watch' | 'below_target' | 'choose_hotel' | 'set_payer' | 'requote' | 'confirm_payment' | 'verify'; detail?: string };
+export type Action = { key: 'none' | 'issue_ticket' | 'wait_window' | 'watch' | 'below_target' | 'choose_hotel' | 'set_payer' | 'requote' | 'confirm_payment' | 'verify'; detail?: string };
 export const NEXT_ACTION: Record<Action['key'], Record<Lang, string>> = {
   none: { en: 'Nothing to buy', pt: 'Nada a comprar', ru: 'Покупать нечего' },
+  issue_ticket: { en: 'Paid — check that the ticket is issued', pt: 'Pago — conferir a emissão do bilhete', ru: 'Оплачено — проверить выписку билета' },
   wait_window: { en: 'Wait for sales to open', pt: 'Esperar abrir a venda', ru: 'Ждать начала продаж' },
   watch: { en: 'Keep watching the price', pt: 'Seguir acompanhando o preço', ru: 'Следить за ценой' },
   below_target: { en: 'Observed at or below target — check and decide', pt: 'Observado no alvo ou abaixo — conferir e decidir', ru: 'Цена на уровне цели или ниже — проверить и решить' },
@@ -36,6 +36,7 @@ export const NEXT_ACTION: Record<Action['key'], Record<Lang, string>> = {
 export function flightAction(l: Leg): Action {
   const st = lineStatus(l);
   if (st === 'booked' || st === 'reported') return { key: 'none' };
+  if (st === 'authorized') return { key: 'issue_ticket' };            // payment approved is not a ticket: never 'watch the price'
   const latest = l.prices?.latest?.native.amount;
   const target = l.prices?.target?.native.amount;
   const sameCcy = l.prices?.latest?.native.currency && l.prices.latest.native.currency === l.prices?.target?.native.currency;
@@ -56,7 +57,37 @@ export function hotelAction(h: Hotel): Action {
   return { key: 'none' };
 }
 
-/** Open acquisitions in date order (flights and trains of the itinerary scope only). */
-export function upcoming(it: Itinerary) {
-  return it.legs.filter(isOpen).sort((a, b) => String(legDate(a)).localeCompare(String(legDate(b))));
-}
+
+/** Labels of the acquisition engine states (itinerary/acquisitions.py STATES). Authorized payment is never labelled as a ticket. */
+export const STATE_LABEL: Record<string, Record<Lang, string>> = {
+  payment_approved_ticketing_pending: { en: 'Payment approved · ticket pending', pt: 'Pagamento aprovado · emissão pendente', ru: 'Оплата одобрена · билет не выписан' },
+  ticketed: { en: 'Ticketed', pt: 'Bilhete emitido', ru: 'Билет выписан' },
+  reservation_confirmed_payment_scheduled: { en: 'Confirmed · payment scheduled', pt: 'Confirmada · pagamento agendado', ru: 'Подтверждено · оплата запланирована' },
+  reservation_confirmed: { en: 'Reservation confirmed', pt: 'Reserva confirmada', ru: 'Бронь подтверждена' },
+  unbooked_purchasable: { en: 'Not booked · can buy now', pt: 'Não comprado · dá para comprar', ru: 'Не куплено · можно купить' },
+  shortlisted: { en: 'Shortlisted', pt: 'Pré-selecionado', ru: 'В шорт-листе' },
+  waiting_for_sales_window: { en: 'Waiting for sales to open', pt: 'Aguardando abrir a venda', ru: 'Ждём начала продаж' },
+  availability_unknown: { en: 'Availability unknown', pt: 'Disponibilidade desconhecida', ru: 'Наличие неизвестно' },
+  requires_user_decision: { en: 'Needs a decision', pt: 'Requer decisão', ru: 'Нужно решение' },
+  historical_superseded: { en: 'History · superseded', pt: 'Histórico · substituído', ru: 'История · заменено' },
+};
+export const REASON_LABEL: Record<string, Record<Lang, string>> = {
+  ticket_issuance_deadline: { en: 'ticket issuance deadline', pt: 'prazo de emissão do bilhete', ru: 'срок выписки билета' },
+  authorization_is_not_ticket: { en: 'card authorization is not a ticket', pt: 'autorização no cartão não é bilhete', ru: 'авторизация карты — не билет' },
+  confirmed_chain_gap: { en: 'gap between confirmed bookings', pt: 'lacuna entre reservas confirmadas', ru: 'разрыв между подтверждёнными бронями' },
+  peak_demand_period: { en: 'peak demand (Spring Festival travel)', pt: 'pico de demanda (Chunyun)', ru: 'пик спроса (Чуньюнь)' },
+  limited_supply: { en: 'limited supply', pt: 'oferta limitada', ru: 'мало мест' },
+  owner_unassigned: { en: 'payer not agreed', pt: 'pagador não combinado', ru: 'плательщик не определён' },
+  requires_requote: { en: 'needs a re-quote', pt: 'precisa recotar', ru: 'нужна новая цена' },
+  advance_booking: { en: 'book ahead', pt: 'reservar antes', ru: 'бронировать заранее' },
+  payment_scheduled: { en: 'payment scheduled', pt: 'pagamento agendado', ru: 'оплата запланирована' },
+  payment_status_unknown: { en: 'payment status unknown', pt: 'status do pagamento desconhecido', ru: 'статус оплаты неизвестен' },
+  routing_unverified: { en: 'ticket routing unverified', pt: 'roteamento do bilhete não verificado', ru: 'маршрут билета не проверен' },
+  local_transfer: { en: 'arranged locally', pt: 'resolvido no local', ru: 'на месте' },
+  optional_gift: { en: 'optional gift', pt: 'presente opcional', ru: 'подарок по желанию' },
+  private_hosting_possible: { en: 'private hosting possible', pt: 'hospedagem privada possível', ru: 'возможно частное жильё' },
+};
+export const KIND_LABEL: Record<string, Record<Lang, string>> = {
+  flight: { en: 'Flight', pt: 'Voo', ru: 'Перелёт' }, rail: { en: 'Train', pt: 'Trem', ru: 'Поезд' }, accommodation: { en: 'Lodging', pt: 'Hospedagem', ru: 'Жильё' },
+  transfer: { en: 'Transfer', pt: 'Traslado', ru: 'Трансфер' }, experience: { en: 'Experience', pt: 'Experiência', ru: 'Впечатление' },
+};

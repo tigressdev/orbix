@@ -1,0 +1,8 @@
+  ok 58 [desktop] › e2e\itinerary.spec.ts:43:1 › alt text and labels follow the language toggle (1.6s)
+  ok 59 [desktop] › e2e\itinerary.spec.ts:53:1 › share view: presentation without payment details or tracking (3.7s)
+  ok 60 [desktop] › e2e\itinerary.spec.ts:64:1 › 42-day agenda renders in PT and RU; EN shows a labelled Portuguese fallback (2.0s)
+  ok 61 [desktop] › e2e\itinerary.spec.ts:84:1 › hotel cards and the BRL/EUR/RUB ledger match the API, unknown never zero (1.5s)
+  ok 62 [desktop] › e2e\itinerary.spec.ts:108:1 › share payload and page carry no prices, payments, payers or booking data (1.3s)
+
+  4 skipped
+  58 passed (2.1m)

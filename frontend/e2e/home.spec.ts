@@ -46,7 +46,7 @@ test('clicking a stop opens its detail; Escape closes it', async ({ page }) => {
   await expect(page.getByTestId('stop-sheet')).toBeHidden();
 });
 
-test('without WebGL the map falls back to a note and the timeline still has the route', async ({ page }) => {
+test('the flat map needs no WebGL: Istanbul is a transit point, the Turkish leg is authorized (not ticketed)', async ({ page }) => {
   await page.addInitScript(() => {
     const orig = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, id: string, ...a: unknown[]) {
@@ -54,8 +54,12 @@ test('without WebGL the map falls back to a note and the timeline still has the 
     } as typeof orig;
   });
   await page.goto('/');
-  await expect(page.getByTestId('home-map-fallback')).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByTestId('home-timeline').locator('[data-stay]')).toHaveCount(12);
+  const map = page.getByTestId('home-map');
+  await expect(map).toHaveAttribute('data-status', 'ready', { timeout: 30_000 });
+  await expect(map.locator('.pin[data-stop="Istanbul"]')).toHaveAttribute('data-kind', 'transit');
+  await expect(map.locator('path[data-leg="F03"]')).toHaveAttribute('data-status', 'authorized');
+  await expect(page.getByTestId('home-timeline').locator('[data-stay]')).toHaveCount(12);   // Istanbul is not a stay
+  await expect(page.getByTestId('home-acquisitions').locator('[data-acq]').first()).toHaveAttribute('data-acq', 'F03');
 });
 
 test('if country outlines fail to load, routes and stops are still drawn', async ({ page }) => {
@@ -107,15 +111,16 @@ for (const width of [320, 375, 768, 1024, 1440]) {
 }
 
 test('main map: chronological route from GRU→Madrid to Madrid→GRU and the mountain-corridor focus', async ({ page }, info) => {
-  await page.goto('/?debug=1');
+  await page.goto('/');
   await expect(page.getByTestId('home-map')).toHaveAttribute('data-status', 'ready', { timeout: 30_000 });
   const steps = await page.getByTestId('home-chronology').locator('[data-step]').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.step));
   expect(steps).toEqual(['F01', 'F02', 'F03', 'T01', 'F04', 'T02', 'T03', 'T04', 'X01', 'T05', 'T06', 'F05', 'F06', 'F07', 'F08']);
   await expect(page.locator('.pin[data-stop="S12"]')).toHaveAttribute('aria-label', /início da viagem/);
-  const zoom = () => page.evaluate(() => (window as unknown as { __homeMap?: { getZoom(): number } }).__homeMap?.getZoom() ?? 0);
-  const z0 = await zoom();
+  const span = async () => Number(await page.getByTestId('home-map').getAttribute('data-span'));
+  const s0 = await span();
   await page.getByTestId('map-focus').getByRole('button', { name: 'Corredor das montanhas' }).click();
-  await expect.poll(zoom).toBeGreaterThan(z0 + 2);
+  await expect.poll(span).toBeLessThan(s0 / 8);
+  await expect(page.getByTestId('home-map')).toHaveAttribute('data-detail', '50m');
   await page.screenshot({ path: `e2e/shots/home-mountains-${info.project.name}.png` });
   await page.getByTestId('map-focus').getByRole('button', { name: 'Viagem inteira' }).click();
 });

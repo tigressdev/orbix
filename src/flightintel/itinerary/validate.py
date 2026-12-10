@@ -21,7 +21,10 @@ def _connecting(m, a_id, b_id):
 
 
 def _overnight(leg):
-    return bool((leg.get("scheduled_local") or {}).get("arrive_next_day"))
+    if (leg.get("scheduled_local") or {}).get("arrive_next_day"):
+        return True
+    dep, arr = str(leg.get("depart_local") or ""), str(leg.get("arrive_local") or "")
+    return len(dep) >= 10 and len(arr) >= 10 and arr[:10] > dep[:10]
 
 
 def _depends(s):
@@ -55,6 +58,8 @@ def check_stays(m):
         gap = _nights(a["departure"], b["arrival"])
         if gap < 0:
             out.append(_issue("error", "STAY_OVERLAP", [a["id"], b["id"]], f"{b['destination']} starts before {a['destination']} ends"))
+        elif gap == 1 and any(_overnight(lg) for lg in conn):
+            continue                                                  # the night is spent on board (F03 BUD-IST-PEK lands next morning)
         elif gap >= 1 and _depends(b):
             out.append(_issue("warning", "ARRIVAL_CONTINGENCY", [a["id"], b["id"], b["arrival_depends_on"]],
                               f"{b['destination']} hotel anchor {b['arrival']} is {gap} day(s) after leaving {a['destination']}; "
@@ -242,10 +247,25 @@ def contingencies(m):
     f07 = _leg(m, "F07")
     for c in m.get("contingencies", []):
         r = {"id": c["id"], "condition": c["condition"], "action": c["action"], "state": "open", "derived": []}
-        if c["id"] == "C01":
+        f03 = _leg(m, "F03")
+        booked = bool(f03 and f03.get("anchor"))
+        if c.get("resolution"):
+            r["resolution"] = c["resolution"]
+        if c["id"] == "C01" and booked:
+            # F03 is bought (2026-12-10): the arrival is fixed, so C01 is decided; its extra nights are obligations, not scenarios
+            anjia = next((h for h in M.hotels(m) if h["id"] == "H_BEIJING_01"), {})
+            early = [h for h in M.hotels(m) if h.get("stay") == "S02" and h["checkout"] <= (anjia.get("checkin") or "")]
+            arrive = sc[0]["beijing_arrival"] if sc else None
+            r["state"] = "triggered" if early or (arrive and anjia and arrive < anjia["checkin"]) else "not_triggered"
+            r["derived"] = [{"beijing_arrival": arrive, "obligations": [{"id": h["id"], "checkin": h["checkin"], "checkout": h["checkout"],
+                                                                         "booking_status": h.get("booking_status")} for h in early]}]
+        elif c["id"] == "C01":
             r["derived"] = [{"flight_date": x["flight_date"], "beijing_arrival": x["beijing_arrival"], "uncovered_nights": x["uncovered_nights"]}
                             for x in sc if x["uncovered_nights"]]
             r["state"] = "triggered_if_" + "_or_".join(x["flight_date"] for x in r["derived"]) if r["derived"] else "not_triggered"
+        elif c["id"] == "C02" and booked:
+            r["state"] = "not_triggered" if not any(x["budapest_uncovered_nights"] for x in sc) else "triggered"
+            r["derived"] = [{"flight_date": x["flight_date"], "budapest_extension_nights": x["budapest_uncovered_nights"]} for x in sc]
         elif c["id"] == "C02":
             r["derived"] = [{"flight_date": x["flight_date"], "budapest_extension_nights": x["budapest_uncovered_nights"]}
                             for x in sc if x["budapest_uncovered_nights"]]
@@ -288,9 +308,80 @@ def check_ledger(m, led):
     return out
 
 
+FIXED_OFFSETS = {"Europe/Budapest": 1, "Europe/Istanbul": 3, "Asia/Shanghai": 8, "Europe/Moscow": 3, "Europe/Madrid": 1}   # Feb-Mar 2027, no DST
+
+
+def _utc(local, tz):
+    """Local ISO time + IANA zone -> naive UTC datetime. zoneinfo when available; a fixed winter offset table otherwise."""
+    dt = datetime.fromisoformat(local)
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.replace(tzinfo=ZoneInfo(tz)).astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
+    except Exception:                                                   # noqa: BLE001 - no tz database on this host
+        return dt - timedelta(hours=FIXED_OFFSETS[tz])
+
+
+def check_booked_segments(m):
+    """Booked multi-segment obligations (F03 Turkish): segment chain, connection, elapsed time, authorization vs checkout and
+    ticketing. Payment approval is NOT ticket issuance: a pending ticket is always reported until a ticket number is recorded."""
+    out = []
+    for a in m.get("anchors", []):
+        segs = a.get("segments") or []
+        if segs:
+            for s1, s2 in zip(segs, segs[1:]):
+                if s1["destination"] != s2["origin"]:
+                    out.append(_issue("error", "SEGMENT_CHAIN", [a["id"]], f"{a['id']}: segment {s1['seq']} ends at {s1['destination']} but {s2['seq']} starts at {s2['origin']}"))
+                    continue
+                conn = (_utc(s2["depart_local"], s2["depart_timezone"]) - _utc(s1["arrive_local"], s1["arrive_timezone"])).total_seconds() / 60
+                want = (a.get("connection") or {}).get("minutes")
+                if conn <= 0:
+                    out.append(_issue("error", "CONNECTION_IMPOSSIBLE", [a["id"]], f"{a['id']}: segment {s2['seq']} leaves before {s1['seq']} lands"))
+                elif want is not None and int(conn) != int(want):
+                    out.append(_issue("error", "CONNECTION_MISMATCH", [a["id"]], f"{a['id']}: connection {int(conn)} min vs declared {want}"))
+            el = (_utc(segs[-1]["arrive_local"], segs[-1]["arrive_timezone"]) - _utc(segs[0]["depart_local"], segs[0]["depart_timezone"])).total_seconds() / 60
+            if a.get("elapsed_minutes") is not None and int(el) != int(a["elapsed_minutes"]):
+                out.append(_issue("error", "ELAPSED_MISMATCH", [a["id"]], f"{a['id']}: elapsed {int(el)} min vs declared {a['elapsed_minutes']}"))
+            for s in segs:
+                if not s.get("flight"):
+                    out.append(_issue("unverified", "FLIGHT_NUMBER_UNKNOWN", [a["id"]], f"{a['id']} segment {s['seq']} {s['origin']}-{s['destination']}: flight number unknown until verified"))
+        pay = a.get("payment") or {}
+        if pay:
+            co, au, df = pay.get("checkout_total") or {}, pay.get("card_authorization") or {}, pay.get("authorization_difference") or {}
+            if co.get("amount") is not None and au.get("amount") is not None:
+                diff = round(float(au["amount"]) - float(co["amount"]), 2)
+                if df.get("amount") is not None and abs(diff - float(df["amount"])) > 0.005:
+                    out.append(_issue("error", "AUTHORIZATION_DIFFERENCE", [a["id"]], f"{a['id']}: authorization - checkout = {diff}, declared {df['amount']}"))
+            if pay.get("settlement") is None:
+                out.append(_issue("unverified", "SETTLEMENT_UNVERIFIED", [a["id"]], f"{a['id']}: card authorization recorded; final settlement not verified"))
+        tk = a.get("ticketing") or {}
+        if tk and tk.get("status") != "issued":
+            out.append(_issue("warning", "TICKETING_PENDING", [a["id"]],
+                              f"{a['id']}: payment {pay.get('status') or 'unknown'}, ticket NOT issued yet (deadline {tk.get('issue_deadline') or 'unknown'}); "
+                              "authorization is not ticket issuance"))
+        if tk.get("status") == "issued" and not tk.get("ticket_number"):
+            out.append(_issue("error", "TICKETED_WITHOUT_NUMBER", [a["id"]], f"{a['id']}: marked issued without a recorded ticket number"))
+    snap = {x["id"]: x for x in (((m.get("financial_ledger") or {}).get("snapshot") or {}).get("flight_obligations") or [])}
+    for a in m.get("anchors", []):
+        s, pay = snap.get(a["id"]), a.get("payment") or {}
+        if not s or not pay:
+            continue
+        want = {"confirmed_commitment": pay.get("checkout_total"), "authorized_payment": pay.get("card_authorization")}
+        for k, w in want.items():
+            got = (s.get(k) or {}).get((w or {}).get("currency"))
+            if w and (got is None or abs(float(got) - float(w["amount"])) > 0.005):
+                out.append(_issue("error", "LEDGER_SNAPSHOT_MISMATCH", [a["id"]], f"{a['id']} {k}: snapshot {got} vs order {w['amount']}"))
+        if s.get("settled_payment") is not None and pay.get("settlement") is None:
+            out.append(_issue("error", "LEDGER_SNAPSHOT_MISMATCH", [a["id"]], f"{a['id']}: snapshot claims a settlement the order does not record"))
+    active = {f.get("preferred_flight") for f in m.get("flight_tracking", [])} | {f["id"] for f in m.get("flight_tracking", [])}
+    for s in m.get("superseded_acquisitions", []):
+        if s.get("enabled") or s.get("product") in active:
+            out.append(_issue("error", "SUPERSEDED_ACTIVE", [s.get("id")], f"superseded {s.get('product')} is still an active acquisition"))
+    return out
+
+
 def validate(m, led=None):
     M.ids(m)                                     # raises on malformed/duplicate ids
-    issues = check_stays(m) + check_hotels(m) + check_connections(m) + check_constraints(m) + check_excluded(m)
+    issues = check_stays(m) + check_hotels(m) + check_connections(m) + check_constraints(m) + check_excluded(m) + check_booked_segments(m)
     if led is None and m.get("financial_ledger"):
         from . import ledger
         from .pricing import load_rates

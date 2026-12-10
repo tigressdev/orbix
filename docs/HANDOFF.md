@@ -1,52 +1,45 @@
-# ORBIX 2.1 recovery handoff
+# ORBIX 4.0 — Journey Execution Studio (passagem de bastão, 2026-12-10)
 
-## Checkpoint and scope
+Branch `feature/orbix-4.0-execution-studio`, criada de `feature/orbix-itinerary-first-cleanup` (d00e811). **Nada commitado, nada publicado.**
+O handoff anterior (ORBIX 2.1) está no histórico do git. Relatório completo: `reports/orbix-4.0/ORBIX_4.0_REPORT.md`.
 
-Recovered `faafed9` on the existing `feature/orbix-2.1` branch. The working tree was clean at takeover. Both local and cached origin branch references existed. `git fetch origin` failed because the environment could not connect to github.com:443, so remote freshness was not verified. No reset, clean, history rewrite, main-branch change or production deployment was performed.
+## Arquitetura (o que manda em quê)
+```
+config/itinerary/china_russia_2027.json        manifesto 2026-12-10 (anterior byte a byte em archive/…v3-2026-12-07.json)
+config/itinerary/china_russia_2027.repo.json   overlay: horários/conexões das âncoras, waypoints (IST), capítulos editoriais,
+                                               política de aquisição, estações de trem, CA720 substituído
+config/itinerary/journey_daily.pt_ru.json      guia de 42 dias (recomendação, nunca reserva)
+src/flightintel/itinerary/
+  manifest.py      carga manifesto + overlay → modelo interno; valida o guia
+  validate.py      consistência (segmentos com fuso, conexão, autorização × checkout, bilhete sem número, substituído ativo, ledger)
+  acquisitions.py  motor de prioridade P0–P3 + estados + calendário de venda de trens (fila única)
+  costs.py         motor financeiro único (observado · meta · compromisso · autorizado · liquidado)
+  view.py          payload /api/intel/itinerary e /share (lista branca; status do bilhete vira "pending" no share)
+frontend/src/features/atlas/   Flat Atlas (projection.ts, FlatAtlas.tsx, RouteAtlas.tsx) — Home, Itinerary e share
+frontend/src/features/home/routeGeometry.ts   geometria pura (via/IST, estado authorized), testada
+```
 
-## Implemented
+## Regras que o código impõe
+- Pagamento aprovado ≠ bilhete emitido. F03 fica `payment_approved_ticketing_pending` até alguém gravar o número do bilhete;
+  marcar `ticketed` sem número = erro `TICKETED_WITHOUT_NUMBER`.
+- Desconhecido é `null`, nunca zero (bilhete, localizador, assento, voo do 1º segmento, liquidação do cartão).
+- Reserva confirmada nunca é sobrescrita por oferta (`pricing.apply_offer`; o motor marca `evidence.repriced: false`).
+- Amostra de trem de referência nunca representa a data-alvo (`samples_represent_target_date: false`).
+- CA720: histórico. `trip.py ca720` aborta (`ensure_active`), workflow com `if: false` e sem `schedule:`.
+- Share: sem preço, pagamento, pagador, bilhete, localizador ou prazo de emissão (teste recursivo de chaves + E2E).
 
-- Sacred Atlas: existing licensed media integrated into the hero, discovery cards, destination sheets and thematic journeys. Source and licence links, crop disclosure, responsive image selection, eager hero/lazy secondary images and loading/error placeholders. Historical content remains in progressive disclosure.
-- Existing `experiences.ts` supplies visitor experiences and living traditions; `opportunities.ts` supplies date/location-aware card indicators and calendar recommendations.
-- Cultural Windows: 13 February what-if, passed-event explanation, separated travel markers, theme contrast, explicit error handling and independent alternatives. Missing flights create a research scenario with no invented flight nodes. Changing the hypothetical date resets the save confirmation.
-- One `FlexibleDateSelector`, using the real `/api/flex/coverage` contract, reused in Journey, Explore, Sacred Atlas, Price Pulse and return comparison. Exact / ±1 / ±2 (default) / ±3 / custom up to the server's seven-day limit. Quotes, freshness, missing/stale coverage, protected dates, loading/error/empty states and existing currency formatting.
-- `/api/flex/corridors` comparison for Moscow via Istanbul, Belgrade, Tel Aviv, and direct Madrid. Observed airfares, estimated accommodation/baggage/transfers, unpriced items, intermediate nights, elapsed duration, connection flags, hard-deadline margin and preferred return buffer. Israel remains **Safety restricted — research only**, with Jerusalem reached by local transfer.
-- Thematic route photography, schematic geographic exploration, first-leg flexible search, comparison context and independent research saves. Whole-template costs stay **unknown** until transport and constraints are validated; saving an editorial template does not manufacture a feasible itinerary.
-- Financial distinctions retained. Incomplete branches are labelled as priced portions; research routes with no flights do not claim a zero total. Desktop budget truncation fixed. Bottom sheets now have a keyboard-accessible expansion button and full desktop height.
-- Small backend changes only: elapsed duration computed from UTC timestamps; corridor-specific stay overrides now govern actual combinations as well as propagated windows. Regression tests cover both.
+## Próximos passos (para a Helen)
+1. **Até 11/12/2026 17:14 CET**: conferir no pedido Trip.com se o bilhete Turkish foi emitido; gravar o número no manifesto
+   (`ticketing.ticket_number`) e mudar o status para `ticketed`; conferir a fatura do cartão (`settlement`).
+2. Comprar NKG→DYG 22/fev (P0) e a noite extra em Pequim 15–16/fev (P0).
+3. Horário de abertura de venda das estações (12306) continua não verificado: preencher `rail_stations.*.sale_time_local` ao ler.
+4. Revisar `CLAUDE.md` (a sessão não conseguiu editá-lo; ver relatório).
 
-## Source verification (retrieved 2026-11-11)
-
-- [State Council, Public holidays for 2027](https://english.www.gov.cn/policies/latestreleases/202611/06/content_WS6aed74dcc6d00ca5f9a0e22e.html), published 6 November: national Spring Festival holiday is 5–13 February. Lunar New Year, the national break, Lantern Festival, Losar and Chötrul Düchen remain separate records. Tibetan dates remain tentative; local programmes are unconfirmed.
-- [UK FCDO Israel advice](https://www.gov.uk/foreign-travel-advice/israel), updated 27 October: regional restrictions and disruption/escalation risk. Do not misrepresent it as a blanket restriction on Jerusalem/Tel Aviv. ORBIX conservatively keeps the corridor research-only. Traveller-specific entry verification is still required.
-- Existing Commons source pages verified for hero, Emei, Jerusalem, Kathmandu, Qingcheng, Xi'an and Chengdu. Corrected Jerusalem attribution to **Andrew Shiva / Wikipedia**. Source-page and licence URLs are in `data/media.ts`; each crop retains its source licence. Lhasa's source could not be retrieved, so its existing metadata is preserved but the photograph is withheld behind a verification placeholder. No replacement photography was sourced.
-
-## Validation and actual limitations
-
-- `npm run typecheck`: passed.
-- `npm test`: **51 passed** (48 inherited plus coverage/error and independent research-scenario tests).
-- `npm run build`: passed. Existing MapLibre bundle-size warning remains.
-- `py -m pytest -q` and the established `py -m unittest discover -s tests`: **blocked before execution**. The registered Python 3.14 executable returns `Access is denied`. Claude's 58 passing backend tests are a prior report, not a result reproduced in this recovery. Two new backend tests have been authored but not executed.
-- `npx playwright test --max-failures=1`: attempted against preview. **1 failed, 2 skipped, 43 not run** at that point: the Python API on port 8766 was unavailable, so the first journey could not load. Authentication tests require the separate test server and `E2E_PASS`; neither was available. This is not a passing live API/authentication run.
-- `npx playwright test e2e/orbix21-ui.spec.ts`: **4 passed**, Chrome, 390×900 and 1440×900, light and dark. This suite explicitly intercepts API requests with deterministic empty-quote fixtures; it validates UI behavior, not Python integration or authentication. No personal workspace is accessed.
-- Screenshots in `frontend/e2e/shots/orbix21-*`: hero, cards, SiteSheet, calendar controls/timeline, flexible dates, corridors, thematic actions, Journey/Explore/Pulse and budget sheet. Representative screenshots were opened and inspected; no page-level horizontal overflow in the tested flows. Fixed observed placeholder/contrast/sidebar-budget defects and reran UI checks.
-- Remote photographs did not load during browser QA; captures exercise the graceful placeholders. Actual photographic crops and remote delivery still require inspection with external image access. The source pages were readable through web research, which does not prove image loading in the application.
-
-## Release status
-
-**Not production-ready / definition of done not yet certified.** Remaining gates are Python regression execution, the live API and authenticated Playwright suites, and loaded-photograph visual QA. Do not deploy on the basis of the fixture suite. No deployment was attempted.
-
-Once Python execution is available, follow `frontend/README.md` for isolated API/preview/auth test setup. Run backend tests, frontend checks, the full Playwright suite and photographic QA again. Do not run test workspace resets against personal/production data.
-
-The generated tracked `frontend/tsconfig.tsbuildinfo` is intentionally excluded from the implementation commit and left in the working tree. Screenshots, build output and test results are ignored local artifacts.
-
-## Main changed files
-
-- `frontend/src/components/shared/{FlexibleDateSelector,RouteDateSearch}.tsx`
-- `frontend/src/services/api/flexible.ts`
-- `frontend/src/features/compare/{ReturnCorridors,ScenariosPage}.tsx`
-- `frontend/src/features/sacred-atlas/{SacredAtlasPage,SiteSheet,Photo,CalendarMode,JourneysMode,TemplateTools}.tsx`
-- `frontend/src/features/sacred-atlas/data/{media,events,sites}.ts`
-- Journey, Explore, Pulse, budget widgets, shared Sheet/primitives, styles, scenario types/tree metadata.
-- `src/flightintel/flexible.py`, `tests/test_flexible.py`, `config/trip.json`
-- `frontend/tests/{flexible.test.tsx,studio.test.ts}`, `frontend/e2e/{orbix21-ui,sacred}.spec.ts`
+## Como validar
+```
+python -m unittest discover -s tests
+python trip.py itinerary validate && python trip.py itinerary audit && python trip.py itinerary assets
+cd frontend && npm run typecheck && npm test && npm run build
+FI_USERS='{}' python trip.py serve --port 8766   +   API_URL=http://localhost:8766 npx vite preview   →   npx playwright test
+bash frontend/e2e/run-auth.sh                     # contas descartáveis, senha aleatória
+```

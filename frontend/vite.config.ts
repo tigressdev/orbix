@@ -14,7 +14,7 @@ export default defineConfig({
   preview: { port: 4173, proxy },
   build: {
     chunkSizeWarningLimit: 900,
-    rollupOptions: { output: { manualChunks(id: string) { if (id.includes('maplibre-gl')) return 'maplibre'; if (id.includes('recharts') || id.includes('d3-')) return 'charts'; return undefined; } } },
+    rollupOptions: { output: { manualChunks(id: string) { if (id.includes('recharts') || id.includes('d3-')) return 'charts'; return undefined; } } },
   },
   test: { environment: 'jsdom', globals: true, setupFiles: ['tests/setup.ts'], include: ['tests/**/*.test.{ts,tsx}'] },
 });

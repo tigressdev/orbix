@@ -4,7 +4,7 @@ import { Chip } from '@/components/ui/primitives';
 import type { EventItem, Hotel, ItineraryBase, Lang, Stay } from '@/services/api/itinerary';
 import { Figure } from './Figure';
 import { DayList } from './Journey';
-import { T, TONE, cityName, fmtDate, type Key } from './i18n';
+import { T, TONE, cityName, fmtDate, loc, type Key } from './i18n';
 
 const OTHER: Record<Lang, Lang> = { pt: 'ru', ru: 'pt', en: 'pt' };
 const EVENT_KEY: Record<string, Key> = { 'Lantern Festival': 'lantern', 'Helen birthday': 'birthday', 'Conghua Tianshi cherry blossoms': 'blossoms', 'National Hotel optional gift': 'national_event' };
@@ -28,12 +28,12 @@ export function Chapters({ it, events, lang }: { it: ItineraryBase; events: Even
       {(it.editorial.chapters ?? []).map((c, ci) => {
         const stays = c.stays.map((id) => by[id]).filter(Boolean);
         const primary = c.emphasis === 'primary';
-        const title = T[`ch_${c.id}` as Key]?.[lang] ?? c.id;
-        const lede = T[`ch_${c.id}_lede` as Key]?.[lang];
+        const title = loc(c.title, lang) ?? T[`ch_${c.id}` as Key]?.[lang] ?? c.id;
+        const lede = loc(c.lede, lang) ?? T[`ch_${c.id}_lede` as Key]?.[lang];
         return (
-          <section key={c.id} aria-labelledby={`ch-${c.id}`} className={clsx(primary && 'relative -mx-4 rounded-none bg-[#172e36] px-4 py-10 text-[#fff7e8] sm:mx-0 sm:rounded-3xl sm:px-8')}>
+          <section key={c.id} id={`act-${c.id}`} data-chapter={c.id} aria-labelledby={`ch-${c.id}`} className={clsx(primary && 'relative -mx-4 rounded-none bg-[#172e36] px-4 py-10 text-[#fff7e8] sm:mx-0 sm:rounded-3xl sm:px-8')}>
             <p className={clsx('eyebrow', primary && 'text-[#d6b77c]')}>
-              {primary && <Mountain size={13} className="mr-1 inline" aria-hidden />}{String(ci + 1).padStart(2, '0')} · {stays.map((s) => cityName(s, lang)).join(' · ')}
+              {primary && <Mountain size={13} className="mr-1 inline" aria-hidden />}{String(c.n ?? ci + 1).padStart(2, '0')} · {stays.map((s) => cityName(s, lang)).join(' · ')}
             </p>
             <h3 id={`ch-${c.id}`} className={clsx('display mt-1 font-semibold leading-tight', primary ? 'text-4xl sm:text-5xl' : 'text-3xl')}>{title}</h3>
             {lede && <p className={clsx('mt-2 max-w-3xl', primary ? 'text-[#d7e0dd]' : 'text-ink-2')}>{lede}</p>}

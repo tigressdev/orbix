@@ -53,7 +53,9 @@ def history(m, path=None, rates=None, fresh_days=None):
     rows = L.read(path or L.LOG)
     fresh_days = fresh_days or (m.get("monitoring") or {}).get("observation_fresh_days", 7)
     out = {}
-    for lg in M.legs(m):
+    sources = [(lg["id"], lg) for lg in M.legs(m)]
+    sources += [(f"{s['id']}~{s['product']}", s) for s in m.get("superseded_acquisitions", [])]   # history only (CA720 since 2026-12-10)
+    for key, lg in sources:
         prefixes = lg.get("history_products") or []
         if not prefixes:
             continue
@@ -71,7 +73,7 @@ def history(m, path=None, rates=None, fresh_days=None):
                         "fare_family": o.get("fare_family"), "checkout_stage": o.get("checkout_stage"),
                         "kind": classify({"kind": "observed", "observed_at": o["observed_at"]}, fresh_days=fresh_days)})
         pts.sort(key=lambda p: p["observed_at"])
-        out[lg["id"]] = {"products": prefixes, "points": pts, "count": len(pts)}
+        out[key] = {"products": prefixes, "points": pts, "count": len(pts), "superseded": "~" in key}
     return out
 
 

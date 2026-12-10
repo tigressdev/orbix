@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "project": "ORBIX",
   "trip_id": "china_russia_2027",
-  "version": "2026-12-07",
+  "version": "2026-12-10",
   "mode": "deterministic",
   "itinerary_locked": true,
   "base_currency": "EUR",
@@ -64,9 +64,9 @@
         "en": "Beijing"
       },
       "country": "CN",
-      "arrival": "2027-02-16",
+      "arrival": "2027-02-15",
       "departure": "2027-02-19",
-      "nights": 3,
+      "nights": 4,
       "coordinates": {
         "lat": 39.9042,
         "lon": 116.4074,
@@ -79,8 +79,9 @@
       ],
       "status": "planned",
       "arrival_depends_on": "F03",
-      "arrival_is_hotel_anchor": true,
-      "meeting_date_confirmed": false
+      "arrival_is_hotel_anchor": false,
+      "meeting_date_confirmed": false,
+      "arrival_note": "TK196 lands PEK 05:10 on 15 Feb; Anjia (confirmed) keeps 16-19 Feb; 15-16 Feb is H_BEIJING_02"
     },
     {
       "id": "S03",
@@ -326,52 +327,6 @@
     }
   ],
   "flight_tracking": [
-    {
-      "id": "F03",
-      "origin": [
-        "BUD"
-      ],
-      "destination": [
-        "PEK",
-        "PKX"
-      ],
-      "dates": [
-        "2027-02-14",
-        "2027-02-15"
-      ],
-      "travelers": [
-        "Helen"
-      ],
-      "enabled": true,
-      "direct_preferred": true,
-      "price_basis": "per_person",
-      "status": "unbooked",
-      "checked_baggage_preference_kg": 20,
-      "preferred_flight": "CA720",
-      "preferred_date": "2027-02-14",
-      "target_price": {
-        "amount": 550,
-        "currency": "USD"
-      },
-      "preserve_history": true,
-      "priority": "critical",
-      "latest_evidence": {
-        "date": "2026-12-07",
-        "observed_low": {
-          "amount": 162000,
-          "currency": "HUF",
-          "booking_class": "T"
-        },
-        "checkout_result": "unavailable_15012-420",
-        "ticketed": false,
-        "previous_high": {
-          "amount": 226500,
-          "currency": "HUF",
-          "booking_class": "W",
-          "kind": "historical_reference"
-        }
-      }
-    },
     {
       "id": "F04",
       "origin": [
@@ -708,6 +663,31 @@
       "price": null
     },
     {
+      "id": "H_BEIJING_02",
+      "city": "Beijing",
+      "name": null,
+      "checkin": "2027-02-15",
+      "checkout": "2027-02-16",
+      "nights": 1,
+      "guests": 1,
+      "guests_basis": "minimum: Helen lands on TK196 at 05:10; add Dmitriy only if C03 confirms his arrival by 15 Feb",
+      "booking_status": "undecided",
+      "obligation": "uncovered_arrival_night",
+      "created_by": "F03",
+      "payer": "Helen",
+      "payer_is_proposal": true,
+      "shared_cost": false,
+      "price": {
+        "amount": 219,
+        "currency": "BRL",
+        "kind": "observed",
+        "observed_at": "2026-12-10",
+        "is_reservation": false,
+        "note": "observed offer, not a reservation; property not chosen"
+      },
+      "early_arrival_note": "TK196 lands 05:10; standard check-in is later in the day (verify early check-in or day-use with the property)"
+    },
+    {
       "id": "H_BEIJING_01",
       "city": "Beijing",
       "name": "Anjia Hotel",
@@ -983,10 +963,21 @@
     ],
     "geometry": "schematic_not_navigation",
     "include_transfer_waypoints": [
-      "Guilin North"
+      "Guilin North",
+      "Istanbul"
     ],
     "traveler_filter": true,
-    "probable_legs_dashed": true
+    "probable_legs_dashed": true,
+    "transit_waypoints": [
+      {
+        "name": "Istanbul",
+        "code": "IST",
+        "leg": "F03",
+        "kind": "transit_connection",
+        "overnight": false,
+        "connection_minutes": 110
+      }
+    ]
   },
   "booked_flights": [
     {
@@ -1010,6 +1001,88 @@
         "Helen"
       ],
       "status": "confirmed"
+    },
+    {
+      "id": "F03",
+      "origin": "BUD",
+      "destination": "PEK",
+      "date": "2027-02-14",
+      "travelers": [
+        "Helen"
+      ],
+      "status": "payment_approved_ticketing_pending",
+      "carrier": "Turkish Airlines",
+      "carrier_code": "TK",
+      "provider": "Trip.com",
+      "traveler": "Helen",
+      "payer": "Helen",
+      "depart_local": "2027-02-14T09:10",
+      "arrive_local": "2027-02-15T05:10",
+      "segments": [
+        {
+          "seq": 1,
+          "origin": "BUD",
+          "destination": "IST",
+          "flight": null,
+          "flight_number_status": "unknown_until_verified",
+          "depart_local": "2027-02-14T09:10",
+          "arrive_local": "2027-02-14T13:25",
+          "depart_timezone": "Europe/Budapest",
+          "arrive_timezone": "Europe/Istanbul"
+        },
+        {
+          "seq": 2,
+          "origin": "IST",
+          "destination": "PEK",
+          "flight": "TK196",
+          "flight_number_status": "reported",
+          "depart_local": "2027-02-14T15:15",
+          "arrive_local": "2027-02-15T05:10",
+          "depart_timezone": "Europe/Istanbul",
+          "arrive_timezone": "Asia/Shanghai"
+        }
+      ],
+      "connection": {
+        "airport": "IST",
+        "minutes": 110,
+        "overnight": false,
+        "kind": "transit"
+      },
+      "elapsed_minutes": 780,
+      "baggage": {
+        "checked_kg": 20,
+        "cabin_kg": 8,
+        "personal_item_kg": 4
+      },
+      "payment": {
+        "status": "approved",
+        "checkout_total": {
+          "amount": 2675.0,
+          "currency": "BRL",
+          "kind": "confirmed_commitment"
+        },
+        "card_authorization": {
+          "amount": 2768.63,
+          "currency": "BRL",
+          "kind": "authorized_payment"
+        },
+        "authorization_difference": {
+          "amount": 93.63,
+          "currency": "BRL",
+          "interpretation": "consistent with 3.5% IOF on the checkout total (2675.00 x 0.035 = 93.625); inferred, not stated by the card issuer"
+        },
+        "settlement": null,
+        "settlement_status": "unverified"
+      },
+      "ticketing": {
+        "status": "pending",
+        "issue_deadline": "2026-12-11T17:14:00+01:00",
+        "ticket_number": null,
+        "booking_reference": null,
+        "seat": null
+      },
+      "acquired_on": "2026-12-10",
+      "supersedes": "CA720"
     },
     {
       "id": "F08",
@@ -1079,7 +1152,7 @@
     "balance_formula": "(Helen_shared_total - Dmitriy_shared_total) / 2",
     "recalculate_after_requote": true,
     "snapshot": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-10",
       "fx": {
         "EUR_BRL": {
           "rate": 6.1604,
@@ -1266,7 +1339,8 @@
           "Shenzhen current quote",
           "Shanghai",
           "transport",
-          "other unpriced stays"
+          "other unpriced stays",
+          "Beijing 15-16 Feb (H_BEIJING_02: BRL 219 observed, not booked)"
         ],
         "payer_targets": {
           "Helen": [
@@ -1280,21 +1354,51 @@
           "unassigned": [
             "H_FURONG_01",
             "H_SHANGHAI_01"
+          ],
+          "solo": [
+            "H_BEIJING_02"
           ]
         }
-      }
+      },
+      "accommodation_unchanged_since": "2026-12-07",
+      "flight_obligations": [
+        {
+          "id": "F03",
+          "payer": "Helen",
+          "solo": true,
+          "carrier": "Turkish Airlines",
+          "provider": "Trip.com",
+          "confirmed_commitment": {
+            "BRL": 2675.0
+          },
+          "authorized_payment": {
+            "BRL": 2768.63
+          },
+          "inferred_iof": {
+            "BRL": 93.63,
+            "rate_pct": 3.5
+          },
+          "settled_payment": null,
+          "ticketing_status": "pending",
+          "counted_once": "the authorization includes the inferred IOF; neither the IOF nor the segments are added again"
+        }
+      ]
     }
   },
   "contingencies": [
     {
       "id": "C01",
       "condition": "F03 arrives before 2027-02-16",
-      "action": "derive Beijing uncovered nights; do not change Anjia"
+      "action": "derive Beijing uncovered nights; do not change Anjia",
+      "status": "triggered",
+      "resolution": "F03 (TK196) arrives 2027-02-15: night 15-16 Feb is the separate obligation H_BEIJING_02; Anjia unchanged"
     },
     {
       "id": "C02",
       "condition": "F03 departs after 2027-02-14",
-      "action": "derive Budapest extension"
+      "action": "derive Budapest extension",
+      "status": "not_triggered",
+      "resolution": "F03 departs 2027-02-14 as planned: no Budapest extension"
     },
     {
       "id": "C03",
@@ -1463,7 +1567,7 @@
     }
   },
   "monitoring": {
-    "flight_date_requests": 10,
+    "flight_date_requests": 8,
     "rail_segments": 7,
     "providers": {
       "flights": [
@@ -1483,7 +1587,10 @@
     "hotel_tracking": "shortlisted exact dates and room preferences only",
     "confirmed_hotels": "do not reprice as purchase candidates",
     "preserve_legacy_history": true,
-    "active_route_audit": true
+    "active_route_audit": true,
+    "superseded_products": [
+      "CA720 BUD-PEK"
+    ]
   },
   "integration": {
     "target_path": "config/itinerary/china_russia_2027.json",
@@ -1491,5 +1598,66 @@
     "validate_before_replace": true,
     "preserve_stable_ids": true,
     "no_automatic_merge": true
-  }
+  },
+  "revision": {
+    "from": "2026-12-07",
+    "date": "2026-12-10",
+    "authorized_by": "Helen",
+    "authorization": "ORBIX 4.0 directive 2026-12-10 (Turkish Airlines purchase replaces CA720; Beijing arrival 15 Feb, 4 nights)",
+    "archived_previous": "config/itinerary/archive/china_russia_2027.v3-2026-12-07.json"
+  },
+  "superseded_acquisitions": [
+    {
+      "id": "F03",
+      "origin": [
+        "BUD"
+      ],
+      "destination": [
+        "PEK",
+        "PKX"
+      ],
+      "dates": [
+        "2027-02-14",
+        "2027-02-15"
+      ],
+      "travelers": [
+        "Helen"
+      ],
+      "enabled": false,
+      "direct_preferred": true,
+      "price_basis": "per_person",
+      "status": "historical_superseded",
+      "checked_baggage_preference_kg": 20,
+      "preferred_flight": "CA720",
+      "preferred_date": "2027-02-14",
+      "target_price": {
+        "amount": 550,
+        "currency": "USD"
+      },
+      "preserve_history": true,
+      "priority": "critical",
+      "latest_evidence": {
+        "date": "2026-12-07",
+        "observed_low": {
+          "amount": 162000,
+          "currency": "HUF",
+          "booking_class": "T"
+        },
+        "checkout_result": "unavailable_15012-420",
+        "ticketed": false,
+        "previous_high": {
+          "amount": 226500,
+          "currency": "HUF",
+          "booking_class": "W",
+          "kind": "historical_reference"
+        }
+      },
+      "superseded_on": "2026-12-10",
+      "superseded_by": "F03 Turkish Airlines via Trip.com",
+      "product": "CA720",
+      "alerts": "disabled",
+      "collection": "disabled",
+      "history_preserved": true
+    }
+  ]
 }

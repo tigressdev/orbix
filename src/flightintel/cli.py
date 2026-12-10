@@ -237,6 +237,7 @@ def cmd_ca720(a, cfg):
     if a.check is not None:
         print(W.alerts(a.check, a.prev) or "no alert")
         return
+    W.ensure_active()                                    # retired 2026-12-10: refuses before any billed search or alert
     dates = a.dates or [W.PRIMARY]
     if len(dates) > a.max_searches:
         raise SystemExit(f"{len(dates)} dates > --max-searches {a.max_searches}")
